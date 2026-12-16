@@ -119,6 +119,8 @@ section.page-section.orcha-svc .fe-block.osv-lit{box-shadow:0 0 0 2px #ebfc72,0 
 #orcha-pkchip svg{width:13px;height:13px;transition:transform .25s}#orcha-pkchip[aria-expanded="true"] svg{transform:rotate(45deg)}
 .fe-block.orcha-h-pk{position:absolute!important;right:4px;width:256px!important;height:94px!important;grid-area:auto!important;z-index:7;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transform-origin:100% 0;transition:opacity .25s,transform .25s,visibility .25s}
 .fe-block.orcha-h-pk.orcha-open{opacity:1;visibility:visible;transform:none}}
+/* the service cards sit on a light (cream) background */
+section.page-section.orcha-svc{--orcha-ov-bg:#f4f3e8!important}section.page-section.orcha-svc>.section-border{background-color:#f4f3e8}section.page-section.orcha-svc>.section-border>.section-background{background-color:#f4f3e8!important}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -145,7 +147,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var hero=document.querySelector('main#page section.page-section'),bg=hero&&hero.querySelector('.section-background');if(!bg)return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     var v=document.createElement('video');v.className='orcha-hv';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
-    v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'yahoo-bg-phone-v2.mp4':'yahoo-bg.mp4');
+    v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'yahoo-bg-phone-v3.mp4':'yahoo-bg-v3.mp4');
     var sh=document.createElement('div');sh.className='orcha-hs';bg.appendChild(v);bg.appendChild(sh);
     v.addEventListener('playing',function(){bg.classList.add('orcha-hv-on')});
     var pl=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};pl();
