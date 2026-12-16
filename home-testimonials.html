@@ -76,17 +76,26 @@
 @media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-fi{transition:none}#orcha-testimonials .ot-watch i{animation:none}}
 /* Page-curl corner on video cards: the top-right corner peels back to show the video playing underneath, and opens wider on hover */
 #orcha-testimonials .ot-flip .ot-card{position:relative}
-#orcha-testimonials .ot-peel{position:absolute;top:-1px;right:-1px;width:74px;height:74px;border-top-right-radius:20px;overflow:hidden;pointer-events:none;z-index:2;transition:width .5s cubic-bezier(.2,.75,.2,1),height .5s cubic-bezier(.2,.75,.2,1);animation:otPeel 5s ease-in-out 1.5s infinite}
+#orcha-testimonials .ot-flip .ot-logo{padding-right:84px}
+@media (max-width:640px){#orcha-testimonials .ot-flip .ot-logo{padding-right:10px}#orcha-testimonials .ot-watch{display:none}#orcha-testimonials .ot-flip .ot-foot{padding-right:40px}}
+#orcha-testimonials .ot-peel{position:absolute;top:-1px;right:-1px;width:96px;height:96px;border-top-right-radius:20px;overflow:hidden;pointer-events:none;z-index:2;transition:width .5s cubic-bezier(.2,.75,.2,1),height .5s cubic-bezier(.2,.75,.2,1);animation:otPeel 5s ease-in-out 1.5s infinite}
 #orcha-testimonials .ot-pv{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 100%);background:#000}
-#orcha-testimonials .ot-pv video{position:absolute;top:0;right:0;width:150px;height:150px;object-fit:cover;display:block}
+#orcha-testimonials .ot-pv video{position:absolute;top:0;right:0;width:170px;height:170px;object-fit:cover;display:block}
 #orcha-testimonials .ot-pf{position:absolute;inset:0;clip-path:polygon(0 0,0 100%,100% 100%);background:linear-gradient(45deg,#b9c84f 0%,#ebfc72 34%,#f4f3e8 47%,rgba(0,0,0,.35) 50%,transparent 51%)}
 #orcha-testimonials .ot-peel i{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:rgba(235,252,114,.95);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+#orcha-testimonials .ot-peel b{position:absolute;top:11px;right:34px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 #orcha-testimonials .ot-peel i svg{width:8px;height:8px;margin-left:2px;color:#212e21}
-#orcha-testimonials .ot-flip:hover .ot-peel{width:132px;height:132px;animation:none}
-@keyframes otPeel{0%,70%,100%{width:74px;height:74px}82%{width:104px;height:104px}}
-@media (max-width:640px){#orcha-testimonials .ot-peel{width:60px;height:60px;animation-name:otPeelS}#orcha-testimonials .ot-flip:hover .ot-peel{width:60px;height:60px}}
-@keyframes otPeelS{0%,70%,100%{width:60px;height:60px}82%{width:86px;height:86px}}
+#orcha-testimonials .ot-flip:hover .ot-peel{width:150px;height:150px;animation:none}
+@keyframes otPeel{0%,65%,100%{width:96px;height:96px}80%{width:134px;height:134px}}
+@media (max-width:640px){#orcha-testimonials .ot-peel{width:72px;height:72px;animation-name:otPeelS}#orcha-testimonials .ot-flip:hover .ot-peel{width:72px;height:72px}#orcha-testimonials .ot-peel b{display:none}}
+@keyframes otPeelS{0%,65%,100%{width:72px;height:72px}80%{width:100px;height:100px}}
 @media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-peel{animation:none}}
+/* what we provided on the night */
+.ot-gave{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ot-gave span{width:100%;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:rgba(244,243,232,.7)}
+.ot-gave b{font-size:12.5px;font-weight:700;color:#ebfc72;border:1px solid rgba(235,252,114,.5);border-radius:999px;padding:3px 10px;background:rgba(235,252,114,.08)}
+#orcha-tlb .ot-gave{margin-top:6px}
+@media (max-width:640px){#orcha-testimonials .ot-card .ot-gave{order:5;width:100%}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -95,10 +104,10 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!e||document.getElementById('orcha-testimonials'))return;
   var IMG='https://images.squarespace-cdn.com/content/v1/6a731d922765f009f402b3fd/';
   var T=[
-   {who:'Senior Executive Assistant, Yahoo',short:'Yahoo',sub:'Staff party at Medley, Fleet Street',logo:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-testimonial-yahoo.png',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/yahoo-orcha.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/yahoo-orcha-poster.jpg',p:[
+   {who:'Senior Executive Assistant, Yahoo',short:'Yahoo',gave:['Trad duo','Solo musician','DJ'],sub:'Staff party at Medley, Fleet Street',logo:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-testimonial-yahoo.png',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/yahoo-orcha.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/yahoo-orcha-poster.jpg',p:[
     'Please pass on my thanks to everyone for last night. Everything was perfect, and I couldn’t be happier with how it all went.',
     'I look forward to working with Orcha Events again.']},
-   {who:'Operations Manager, Two Circles',short:'Two Circles',sub:'Flagship event at the Guinness Storehouse',logo:IMG+'a79c468d-f015-43d2-959a-7c0d990f063a/orcha-testimonial-two-circles.jpg?format=500w',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/two-circles-guinness.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/two-circles-guinness-poster.jpg',p:[
+   {who:'Operations Manager, Two Circles',short:'Two Circles',gave:['Trad band','Solo musician'],sub:'Flagship event at the Guinness Storehouse',logo:IMG+'a79c468d-f015-43d2-959a-7c0d990f063a/orcha-testimonial-two-circles.jpg?format=500w',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/two-circles-guinness.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/two-circles-guinness-poster.jpg',p:[
     'A few weeks ago, Orcha Events provided the entertainment for one of our flagship events at the Guinness Storehouse, attended by more than 500 guests. The traditional Irish band created a fantastic atmosphere. Following the band, Conor performed as a solo musician, and he was a huge hit with our guests. In fact, his performance proved so popular that one of the event spaces reached capacity as attendees gathered to watch!',
     'From the initial communication and planning through to the on-the-day logistics and performances themselves, Orcha Events were a pleasure to work with and exceeded our expectations. The combination of the traditional Irish band and Conor’s solo performance brought fantastic energy and variety to the event and played a big part in making the evening such a success.',
     'I wouldn’t hesitate to recommend Orcha Events for any event and look forward to working with them again in the future. Their professionalism, organisation and quality of entertainment made the entire experience seamless, and they delivered an unforgettable evening for our guests.']},
@@ -108,11 +117,12 @@ document.addEventListener('DOMContentLoaded',function(){
     'Thank you also for all of your help in organising everything. The entire process was seamless from start to finish.',
     'We will definitely be in touch with you again for future events.']}
   ];
+  function gave(t,c){return t.gave&&t.gave.length?'<div class="ot-gave'+(c?' '+c:'')+'"><span>We provided</span>'+t.gave.map(function(g){return '<b>'+esc(g)+'</b>'}).join('')+'</div>':''}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var s=document.createElement('section');s.id='orcha-testimonials';
   s.innerHTML='<div class="ot-wrap"><h2>Testimonials</h2><div class="ot-grid">'+T.map(function(t,i){
     var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5l15 8.5-15 8.5z"/></svg>';
-    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-flip="1" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'>'+(t.video?'<span class="ot-peel" aria-hidden="true"><span class="ot-pv"><video data-src="'+t.video+'" poster="'+(t.poster||'')+'" muted loop playsinline preload="none"></video></span><span class="ot-pf"></span><i>'+PL+'</i></span>':'')+'<div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'">'+(t.video?'<span class="ot-watch"><i>'+PL+'</i>Watch the night</span>':'')+'</div><p class="ot-tease">“'+esc(t.p[0])+'</p><div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
+    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-flip="1" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'>'+(t.video?'<span class="ot-peel" aria-hidden="true"><span class="ot-pv"><video data-src="'+t.video+'" poster="'+(t.poster||'')+'" muted loop playsinline preload="none"></video></span><span class="ot-pf"></span><i>'+PL+'</i><b>Video</b></span>':'')+'<div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'">'+(t.video?'<span class="ot-watch"><i>'+PL+'</i>Watch the night</span>':'')+'</div><p class="ot-tease">“'+esc(t.p[0])+'</p>'+gave(t)+'<div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
     if(!t.video)return card;
     return '<div class="ot-flip" data-i="'+i+'"><div class="ot-fi">'+card+'<div class="ot-back" aria-hidden="true"><div class="ot-bvid"><video src="'+t.video+'" poster="'+(t.poster||'')+'" preload="none" muted loop playsinline></video><button type="button" class="ot-bplay" data-play="'+i+'" tabindex="-1" aria-label="Play the video with sound">'+PL+'<span>Play with sound</span></button></div><div class="ot-bfoot"><strong>'+esc(t.short||t.who)+'</strong><div class="ot-bbtns"><button type="button" class="ot-read" data-read="'+i+'" tabindex="-1">Read review</button><button type="button" class="ot-unflip" tabindex="-1" aria-label="Turn the card back over">↺ Back</button></div></div></div></div></div>';
   }).join('')+'</div></div>';
@@ -123,7 +133,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.body.appendChild(lb);
   var box=lb.querySelector('.ot-box'),cnt=lb.querySelector('.ot-count'),dots=lb.querySelector('.ot-dots'),at=0;
   function show(i){at=(i+T.length)%T.length;var t=T[at];
-    box.innerHTML='<div class="ot-logo"><img src="'+t.logo+'" alt="'+esc(t.who)+'"></div><div class="ot-mark" aria-hidden="true">“</div><blockquote>'+t.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</blockquote><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div>';
+    box.innerHTML='<div class="ot-logo"><img src="'+t.logo+'" alt="'+esc(t.who)+'"></div><div class="ot-mark" aria-hidden="true">“</div><blockquote>'+t.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</blockquote>'+gave(t,'ot-gave-lb')+'<div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div>';
     box.scrollTop=0;cnt.textContent=(at+1)+' / '+T.length;dots.innerHTML=T.map(function(_,i){return '<i'+(i===at?' class="on"':'')+'></i>'}).join('')+'<span>Swipe for the next review</span>';lb.hidden=false;document.documentElement.style.overflow='hidden';}
   function hide(){lb.hidden=true;document.documentElement.style.overflow='';}
   // flip cards: size the card for the video on the back, play it, and turn it back over
