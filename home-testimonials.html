@@ -74,6 +74,19 @@
 @keyframes otPulse{0%,100%{box-shadow:0 0 0 0 rgba(235,252,114,.55)}60%{box-shadow:0 0 0 8px rgba(235,252,114,0)}}
 @media (max-width:640px){#orcha-testimonials .ot-watch{left:auto;right:-6px;bottom:-6px;padding:4px;font-size:0;gap:0}#orcha-testimonials .ot-watch i{width:22px;height:22px}#orcha-testimonials .ot-bfoot strong{font-size:15px}}
 @media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-fi{transition:none}#orcha-testimonials .ot-watch i{animation:none}}
+/* Page-curl corner on video cards: the top-right corner peels back to show the video playing underneath, and opens wider on hover */
+#orcha-testimonials .ot-flip .ot-card{position:relative}
+#orcha-testimonials .ot-peel{position:absolute;top:-1px;right:-1px;width:74px;height:74px;border-top-right-radius:20px;overflow:hidden;pointer-events:none;z-index:2;transition:width .5s cubic-bezier(.2,.75,.2,1),height .5s cubic-bezier(.2,.75,.2,1);animation:otPeel 5s ease-in-out 1.5s infinite}
+#orcha-testimonials .ot-pv{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 100%);background:#000}
+#orcha-testimonials .ot-pv video{position:absolute;top:0;right:0;width:150px;height:150px;object-fit:cover;display:block}
+#orcha-testimonials .ot-pf{position:absolute;inset:0;clip-path:polygon(0 0,0 100%,100% 100%);background:linear-gradient(45deg,#b9c84f 0%,#ebfc72 34%,#f4f3e8 47%,rgba(0,0,0,.35) 50%,transparent 51%)}
+#orcha-testimonials .ot-peel i{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:rgba(235,252,114,.95);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+#orcha-testimonials .ot-peel i svg{width:8px;height:8px;margin-left:2px;color:#212e21}
+#orcha-testimonials .ot-flip:hover .ot-peel{width:132px;height:132px;animation:none}
+@keyframes otPeel{0%,70%,100%{width:74px;height:74px}82%{width:104px;height:104px}}
+@media (max-width:640px){#orcha-testimonials .ot-peel{width:60px;height:60px;animation-name:otPeelS}#orcha-testimonials .ot-flip:hover .ot-peel{width:60px;height:60px}}
+@keyframes otPeelS{0%,70%,100%{width:60px;height:60px}82%{width:86px;height:86px}}
+@media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-peel{animation:none}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -99,7 +112,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var s=document.createElement('section');s.id='orcha-testimonials';
   s.innerHTML='<div class="ot-wrap"><h2>Testimonials</h2><div class="ot-grid">'+T.map(function(t,i){
     var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5l15 8.5-15 8.5z"/></svg>';
-    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-flip="1" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'><div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'">'+(t.video?'<span class="ot-watch"><i>'+PL+'</i>Watch the night</span>':'')+'</div><p class="ot-tease">“'+esc(t.p[0])+'</p><div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
+    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-flip="1" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'>'+(t.video?'<span class="ot-peel" aria-hidden="true"><span class="ot-pv"><video data-src="'+t.video+'" poster="'+(t.poster||'')+'" muted loop playsinline preload="none"></video></span><span class="ot-pf"></span><i>'+PL+'</i></span>':'')+'<div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'">'+(t.video?'<span class="ot-watch"><i>'+PL+'</i>Watch the night</span>':'')+'</div><p class="ot-tease">“'+esc(t.p[0])+'</p><div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
     if(!t.video)return card;
     return '<div class="ot-flip" data-i="'+i+'"><div class="ot-fi">'+card+'<div class="ot-back" aria-hidden="true"><div class="ot-bvid"><video src="'+t.video+'" poster="'+(t.poster||'')+'" preload="none" muted loop playsinline></video><button type="button" class="ot-bplay" data-play="'+i+'" tabindex="-1" aria-label="Play the video with sound">'+PL+'<span>Play with sound</span></button></div><div class="ot-bfoot"><strong>'+esc(t.short||t.who)+'</strong><div class="ot-bbtns"><button type="button" class="ot-read" data-read="'+i+'" tabindex="-1">Read review</button><button type="button" class="ot-unflip" tabindex="-1" aria-label="Turn the card back over">↺ Back</button></div></div></div></div></div>';
   }).join('')+'</div></div>';
@@ -132,6 +145,9 @@ document.addEventListener('DOMContentLoaded',function(){
     var un=ev.target.closest('.ot-unflip');if(un){flip(un.closest('.ot-flip'),false);return;}
     var c=ev.target.closest('.ot-card');if(!c)return;
     if(c.hasAttribute('data-flip'))flip(c.closest('.ot-flip'),true);else show(+c.getAttribute('data-i'));});
+  var peels=[].slice.call(s.querySelectorAll('.ot-peel video'));
+  function pv(v,on){if(on){if(!v.src)v.src=v.getAttribute('data-src');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();}
+  if('IntersectionObserver' in window){var pio=new IntersectionObserver(function(es){es.forEach(function(en){pv(en.target,en.isIntersecting)})},{rootMargin:'100px'});peels.forEach(function(v){pio.observe(v)});}
   window.addEventListener('resize',function(){[].forEach.call(s.querySelectorAll('.ot-flip.on'),function(f){flipH(f,true)})});
   lb.addEventListener('click',function(ev){if(ev.target===lb||ev.target.closest('.ot-x'))hide();else if(ev.target.closest('.ot-prev'))show(at-1);else if(ev.target.closest('.ot-next'))show(at+1);});
   document.addEventListener('keydown',function(ev){if(lb.hidden)return;if(ev.key==='Escape')hide();else if(ev.key==='ArrowRight')show(at+1);else if(ev.key==='ArrowLeft')show(at-1);});
