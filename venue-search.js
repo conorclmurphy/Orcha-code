@@ -16,7 +16,19 @@
   var root = document.getElementById('wd2-venues-root');
   if (!root) return;
 
-  // Paint the whole page section black so the search runs right up to the top, with no patterned strip above it
+  // Tapping a venue shows the blue ring for a moment before the venue page opens (phones have no hover)
+  root.addEventListener('click', function (e) {
+    var card = e.target.closest && e.target.closest('a.wdvs-card.wdvs-live');
+    if (!card || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button || card.target === '_blank') return;
+    e.preventDefault();
+    card.classList.add('wdvs-tap');
+    setTimeout(function () { location.href = card.href; }, 180);
+  });
+  window.addEventListener('pageshow', function () {
+    Array.prototype.forEach.call(root.querySelectorAll('.wdvs-tap'), function (c) { c.classList.remove('wdvs-tap'); });
+  });
+
+  // Paint the whole page section dark grey-green (same as the musician pages) so the search runs right up to the top, with no patterned strip above it
   var sec = root.closest('section');
   if (sec) {
     sec.style.backgroundColor = '#212e21';
@@ -61,7 +73,7 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
 #wd2-venues-root .wdvs-count{max-width:1600px;margin:0 auto 16px;font-size:13px;color:#b7b2a1}\
 #wd2-venues-root .wdvs-grid{max-width:1600px;margin:0 auto;display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}\
 #wd2-venues-root .wdvs-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease;aspect-ratio:auto;max-width:none;margin:0;min-height:0;width:auto;position:relative}\
-@media (hover:hover){#wd2-venues-root .wdvs-card.wdvs-live:hover{transform:translateY(-3px);border-color:#ebfc72;box-shadow:0 0 0 2px #ebfc72,0 12px 30px rgba(0,0,0,.45)}#wd2-venues-root .wdvs-card.wdvs-live:hover .wdvs-card-img{transform:scale(1.04)}}#wd2-venues-root .wdvs-card-img{transition:transform .5s}#wd2-venues-root .wdvs-card.wdvs-live:focus-visible{outline:none;box-shadow:0 0 0 3px #ebfc72}\
+@media (hover:hover){#wd2-venues-root .wdvs-card.wdvs-live:hover{transform:translateY(-3px);border-color:#ebfc72;box-shadow:0 0 0 2px #ebfc72,0 12px 30px rgba(0,0,0,.45)}#wd2-venues-root .wdvs-card.wdvs-live:hover .wdvs-card-img{transform:scale(1.04)}}#wd2-venues-root .wdvs-card-img{transition:transform .5s}#wd2-venues-root .wdvs-card.wdvs-live:active,#wd2-venues-root .wdvs-card.wdvs-live.wdvs-tap{border-color:#ebfc72;box-shadow:0 0 0 2px #ebfc72,0 12px 30px rgba(0,0,0,.45);transform:scale(.99)}#wd2-venues-root .wdvs-card.wdvs-live:focus-visible{outline:none;box-shadow:0 0 0 3px #ebfc72}\
 #wd2-venues-root .wdvs-card.wdvs-soon{cursor:default;opacity:.82}\
 #wd2-venues-root .wdvs-card>*{flex-shrink:0}\
 #wd2-venues-root .wdvs-card-imgwrap{position:relative;width:100%;height:0;padding-top:75%;overflow:hidden;background:linear-gradient(135deg,var(--sage) 0%,var(--sage-dark) 100%)}\
@@ -81,6 +93,29 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
 #wd2-venues-root .wdvs-soon-badge{margin-top:auto;font-size:12px;font-weight:600;color:var(--brass);letter-spacing:.04em;text-transform:uppercase;padding-top:6px}\
 #wd2-venues-root .wdvs-view{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--sage);letter-spacing:.03em}\
 #wd2-venues-root .wdvs-empty{max-width:1600px;margin:40px auto;text-align:center;padding:40px 20px;color:#9a9484;font-size:15px}';
+  // Movement, to match the rest of the site: the heading and filters rise in, and venue cards rise in one after
+  // another as they come into view (and again when the filters change). Skipped if the visitor has asked for less motion.
+  var calm = (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) || !('IntersectionObserver' in window);
+  css += '#wd2-venues-root .wdvs-card.wdvs-pre{opacity:0;transform:translateY(26px) scale(.96)}'
+    + '#wd2-venues-root .wdvs-card.wdvs-pre.wdvs-in{opacity:1;transform:none;transition:opacity .55s ease var(--vd,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--vd,0ms)}'
+    + '#wd2-venues-root.wdvs-anim>.wdvs-head>*{animation:wdvsRise .7s cubic-bezier(.2,.7,.2,1) both}'
+    + '#wd2-venues-root.wdvs-anim>.wdvs-head>:nth-child(2){animation-delay:.1s}#wd2-venues-root.wdvs-anim>.wdvs-head>:nth-child(3){animation-delay:.2s}'
+    + '#wd2-venues-root.wdvs-anim>.wdvs-filters{animation:wdvsRise .7s cubic-bezier(.2,.7,.2,1) .28s both}'
+    + '#wd2-venues-root.wdvs-anim>.wdvs-reset,#wd2-venues-root.wdvs-anim>.wdvs-count{animation:wdvsRise .6s ease .4s both}'
+    + '@keyframes wdvsRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}'
+    + '#wd2-venues-root .wdvs-chip{transition:background .2s,border-color .2s,color .2s,transform .15s}#wd2-venues-root .wdvs-chip:active{transform:scale(.94)}'
+    + '#wd2-venues-root .wdvs-mark{transition:transform .35s ease}@media (hover:hover){#wd2-venues-root .wdvs-card.wdvs-live:hover{transform:translateY(-6px)}#wd2-venues-root .wdvs-card.wdvs-live:hover .wdvs-mark{transform:scale(1.12) rotate(-4deg)}#wd2-venues-root .wdvs-card.wdvs-live:hover .wdvs-view{letter-spacing:.06em}}#wd2-venues-root .wdvs-view{transition:letter-spacing .3s ease}';
+  var cardIO = calm ? null : new IntersectionObserver(function (es) {
+    var hit = es.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+    hit.forEach(function (c, n) {
+      cardIO.unobserve(c);
+      var d = Math.min(n, 7) * 70;
+      c.style.setProperty('--vd', d + 'ms');
+      c.classList.add('wdvs-in');
+      // once it has arrived, hand the card back so its own hover lift works as before
+      setTimeout(function () { c.classList.remove('wdvs-pre', 'wdvs-in'); c.style.removeProperty('--vd'); }, d + 800);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
@@ -106,6 +141,8 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
           foodStyle: v.foodStyle,
           live: !!(v.live && v.url),
           url: v.url,
+          slug: v.slug,
+          thumb: pic ? (/^https?:/.test(pic) ? pic : DATA.imageBase + pic + '?format=150w') : '',
           img: pic ? (/^https?:/.test(pic) ? pic : DATA.imageBase + pic + '?format=500w') : ''
         };
       });
@@ -116,6 +153,7 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
     });
 
   function build(VENUES) {
+    if (!calm) root.classList.add('wdvs-anim');
     var counties = Array.from(new Set(VENUES.map(function (v) { return v.county; }))).sort();
     var maxCapacity = Math.max.apply(null, VENUES.map(function (v) { return v.capacity; }).concat([50]));
 
@@ -178,7 +216,7 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
       return venueFood === filter || venueFood === 'both';
     }
 
-    function render() {
+    function render(still) {  // still = true while typing or dragging the slider, so the cards don't re-animate on every change
       var q = state.search.trim().toLowerCase();
       var results = VENUES.filter(function (v) {
         return (!q || v.name.toLowerCase().indexOf(q) !== -1) &&
@@ -190,8 +228,9 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
       els.empty.style.display = results.length ? 'none' : 'block';
       els.grid.innerHTML = results.map(function (v) {
         var imgBlock = '<div class="wdvs-card-imgwrap">' + (v.img
-          ? '<img class="wdvs-card-img" src="' + esc(v.img) + '" alt="' + esc(v.name) + '" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;wdvs-card-img-fallback&quot;>' + esc(v.name.charAt(0)) + '</div>\'" />'
-          : '<div class="wdvs-card-img-fallback">' + esc(v.name.charAt(0)) + '</div>') + (v.img ? WD2_MARK_TAG : '') + '</div>';
+          ? '<img class="wdvs-card-img" src="' + esc(v.img) + '" alt="' + esc(v.name + ' event venue' + (v.area ? ', ' + v.area : '') + (v.county ? ', ' + v.county : '')) + '" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;wdvs-card-img-fallback&quot;>' + esc(v.name.charAt(0)) + '</div>\'" />'
+          : '<div class="wdvs-card-img-fallback">' + esc(v.name.charAt(0)) + '</div>') + (v.img ? WD2_MARK_TAG : '')
+          + (v.live && v.slug ? '<button type="button" class="wdvs-heart" data-key="v:' + esc(v.slug) + '" data-name="' + esc(v.name) + '" data-thumb="' + esc(v.thumb || '') + '" aria-pressed="false" aria-label="Save ' + esc(v.name) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>' : '') + '</div>';
         var inner = imgBlock +
           '<div class="wdvs-card-body">' +
             '<h3 class="wdvs-card-name">' + esc(v.name) + '</h3>' +
@@ -206,14 +245,22 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
           ? '<a class="wdvs-card wdvs-live" href="' + esc(v.url) + '">' + inner + '</a>'
           : '<div class="wdvs-card wdvs-soon">' + inner + '</div>';
       }).join('');
+      if (cardIO && still !== true) Array.prototype.forEach.call(els.grid.querySelectorAll('.wdvs-card'), function (c) { c.classList.add('wdvs-pre'); cardIO.observe(c); });
+      // safety net: if a card on screen still hasn't been shown after a moment, show it anyway
+      if (cardIO && still !== true) setTimeout(function () {
+        Array.prototype.forEach.call(els.grid.querySelectorAll('.wdvs-card.wdvs-pre:not(.wdvs-in)'), function (c) {
+          var r = c.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) { cardIO.unobserve(c); c.classList.remove('wdvs-pre'); }
+        });
+      }, 2500);
     }
 
-    els.search.addEventListener('input', function (e) { state.search = e.target.value; render(); });
+    els.search.addEventListener('input', function (e) { state.search = e.target.value; render(true); });
     els.county.addEventListener('change', function (e) { state.county = e.target.value; render(); });
     els.capacity.addEventListener('input', function (e) {
       state.minCapacity = Number(e.target.value);
       els.capacityVal.textContent = state.minCapacity === 0 ? 'Any' : state.minCapacity + '+';
-      render();
+      render(true);
     });
     els.chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -233,4 +280,50 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
 
     render();
   }
+})();
+
+;(function(){if(document.getElementById('wd2-glass-venue-search'))return;var g=document.createElement('style');g.id='wd2-glass-venue-search';g.textContent='#wd2-venues-root .wdvs-chip[aria-pressed="true"]{background:linear-gradient(135deg,rgba(240,253,160,.13),rgba(235,252,114,.04)),rgba(33,46,33,.35)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(240,253,160,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 14px rgba(0,0,0,.18)!important;color:#eef3dc!important}#wd2-venues-root .wdvs-chip[aria-pressed="true"] svg{color:inherit!important}';document.head.appendChild(g);})();
+
+/* Hearts on the venue cards: tapping one saves that venue to the couple's venue enquiry (the same list the venue
+   pages and the floating bubble use). Tap again to remove. */
+;(function () {
+  var KEY = 'orchaVenueEnquiryList';
+  var get = function () { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } };
+  var set = function (l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} if (window.wd2FloatRefresh) window.wd2FloatRefresh(); };
+  var st = document.createElement('style');
+  st.id = 'wdvs-heart-css';
+  st.textContent = '#wd2-venues-root .wdvs-heart{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(33,46,33,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(244,243,232,.35);box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .2s,border-color .25s,background .25s;-webkit-tap-highlight-color:transparent}'
+    + '#wd2-venues-root .wdvs-heart svg{width:18px;height:18px;fill:none;stroke:#f4f3e8;stroke-width:2;stroke-linejoin:round;transition:fill .25s,stroke .25s}'
+    + '#wd2-venues-root .wdvs-heart:hover{transform:scale(1.1);border-color:rgba(240,253,160,.7)}'
+    + '#wd2-venues-root .wdvs-heart.on{border-color:#ebfc72;background:rgba(33,46,33,.7)}'
+    + '#wd2-venues-root .wdvs-heart.on svg{fill:#ebfc72;stroke:#ebfc72}'
+    + '#wd2-venues-root .wdvs-heart.pop svg{animation:wdvsHeartPop .5s cubic-bezier(.3,1.6,.5,1)}'
+    + '@keyframes wdvsHeartPop{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:scale(1)}}';
+  document.head.appendChild(st);
+  var sync = function () {
+    var l = get();
+    Array.prototype.forEach.call(document.querySelectorAll('#wd2-venues-root .wdvs-heart'), function (b) {
+      var on = l.some(function (x) { return x.key === b.getAttribute('data-key'); });
+      if (b.classList.contains('on') !== on) b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#wd2-venues-root .wdvs-heart');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var key = b.getAttribute('data-key'), l = get(), was = l.some(function (x) { return x.key === key; });
+    l = l.filter(function (x) { return x.key !== key; });
+    if (!was) {
+      var card = b.closest('.wdvs-card'), href = card && card.getAttribute('href') || '';
+      l.push({ key: key, label: 'Venue: ' + b.getAttribute('data-name'), url: href.split('?')[0].replace(/^https?:\/\/[^/]+/, ''), img: b.getAttribute('data-thumb') || '' });
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    }
+    set(l); sync();
+  }, true);
+  // the cards are redrawn whenever a filter changes, so keep the hearts in step
+  var root = document.getElementById('wd2-venues-root');
+  if (root && 'MutationObserver' in window) { var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(sync, 60); }).observe(root, { childList: true, subtree: true }); }
+  window.addEventListener('pageshow', sync); window.addEventListener('storage', sync);
+  sync();
 })();

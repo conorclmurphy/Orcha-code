@@ -10,6 +10,20 @@
    Change data-venue to the venue's "slug" from venues.json.
    The page is dark by default; add data-theme="light" to the div for the light sand version. */
 (function () {
+  // After sending: show the date and email they entered so they can spot a wrong year or a typo (like on Clinch Music)
+  function doneCheck(d, e) {
+    var esc2 = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''), nice = d, past = false;
+    if (m) { var dt = new Date(+m[1], +m[2] - 1, +m[3]), t0 = new Date(); t0.setHours(0, 0, 0, 0); past = dt < t0; try { nice = dt.toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (x) {} }
+    if (!d && !e) return '';
+    return '<div class="vp-done-check"><p class="vp-done-h">Please double-check your details:</p>'
+      + (d ? '<p><strong>Event date:</strong> ' + esc2(nice) + '</p>' : '')
+      + (past ? '<p class="vp-done-warn">This date has already passed. Did you mean a different year?</p>' : '')
+      + (e ? '<p><strong>Email:</strong> ' + esc2(e) + '</p>' : '')
+      + '<p class="vp-done-s">If either of these is wrong, please send the form again with the right details.</p></div>'
+      + '<style>.vp-done-check{margin-top:16px;padding:14px 16px;border:1px solid rgba(235,252,114,.45);border-radius:12px;background:rgba(235,252,114,.07)}.vp-done-check p{margin:.3em 0;font-size:16px;line-height:1.45}.vp-done-check .vp-done-h{margin-top:0;font-weight:600}.vp-done-check .vp-done-warn{font-weight:700;color:#e8a33d}.vp-done-check .vp-done-s{margin:.7em 0 0;font-size:14px;opacity:.85}</style>';
+  }
+
   var DATA_URL = 'https://raw.githubusercontent.com/conorclmurphy/Orcha-code/main/venues-orcha.json';
   var HLS_URL = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js';
   var FORM_URL = 'https://api.web3forms.com/submit';
@@ -138,7 +152,7 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
 #venue-page .vp-status.vp-err{color:#f0a48c}\
 #venue-page .vp-done{display:grid;gap:8px}\
 #venue-page .vp-done h2{color:var(--vp-brass)}\
-#venue-page .vp-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}@media (min-width:1001px){#venue-page .vp-aside .vp-form{max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(235,252,114,.5) transparent}}@keyframes vpField{0%{box-shadow:0 0 0 0 rgba(235,252,114,0);background-color:inherit}30%{box-shadow:0 0 0 3px rgba(235,252,114,.7);background-color:rgba(235,252,114,.22)}100%{box-shadow:0 0 0 0 rgba(235,252,114,0)}}#venue-page .vp-form .vp-flashfield{animation:vpField 1.3s ease-out;border-color:var(--vp-brass)!important}#venue-page .vp-elist{border:1px dashed rgba(235,252,114,.5);background:rgba(235,252,114,.07);border-radius:14px;padding:10px 14px;margin:2px 0 6px}#venue-page .vp-elist[hidden]{display:none}#venue-page .vp-elist-t{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vp-brass);margin-bottom:6px}#venue-page .vp-elist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}#venue-page .vp-elist li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:14px;color:var(--vp-on-dark);line-height:1.35}#venue-page .vp-elist li button{font:inherit;background:none;border:0;color:var(--vp-muted);cursor:pointer;padding:0 2px;font-size:13px}#venue-page .vp-add{font:inherit;cursor:pointer;width:100%;margin:0;padding:11px 18px;font-size:15px;text-align:center;background:transparent;color:var(--vp-brass);border:1.5px solid var(--vp-brass);border-radius:999px}#venue-page .vp-add-note{margin:0;font-size:13px;color:var(--vp-muted);line-height:1.45}#venue-page .vp-add-note a{color:var(--vp-brass)}#venue-page .vp-add-note[hidden]{display:none}\
+#venue-page .vp-choose{display:grid;gap:10px}#venue-page .vp-choose .vp-add{margin:0;width:100%;font:inherit;font-weight:600;cursor:pointer;padding:14px 26px;background:var(--vp-brass);color:#212e21;border:0}#venue-page .vp-choose .vp-add[disabled]{opacity:.6}#venue-page .vp-choose .vp-add-note{color:var(--vp-muted);font-size:14.5px}#venue-page .vp-choose .vp-add-note a{color:var(--vp-brass)}#venue-page .vp-elist .vp-el-who{display:flex;align-items:center;gap:10px;min-width:0}#venue-page .vp-elist li.vp-el-m{align-items:center}#venue-page .vp-elist .vp-el-who img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #ebfc72}#venue-page .vp-el-bubbles{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 2px}#venue-page .vp-el-bubbles:empty{display:none}#venue-page .vp-el-bub{position:relative;width:60px;height:60px;flex:none}#venue-page .vp-el-bub img{width:60px;height:60px;border-radius:50%;object-fit:cover;display:block;border:2px solid #ebfc72}#venue-page .vp-el-bub button{position:absolute;top:-4px;right:-4px;width:22px;height:22px;border-radius:50%;border:0;background:#182218;color:#f4f3e8;font-size:11px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 0 0 2px #ebfc72}#venue-page .vp-el-bub button:hover{background:#ebfc72;color:#212e21}#venue-page .vp-elist ul:empty{display:none}#venue-page .vp-el-bubbles:not(:empty)+ul:not(:empty){margin-top:10px}#venue-page .vp-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}@media (min-width:1001px){#venue-page .vp-aside .vp-form{max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(235,252,114,.5) transparent}}@keyframes vpField{0%{box-shadow:0 0 0 0 rgba(235,252,114,0);background-color:inherit}30%{box-shadow:0 0 0 3px rgba(235,252,114,.7);background-color:rgba(235,252,114,.22)}100%{box-shadow:0 0 0 0 rgba(235,252,114,0)}}#venue-page .vp-form .vp-flashfield{animation:vpField 1.3s ease-out;border-color:var(--vp-brass)!important}#venue-page .vp-elist{border:1px dashed rgba(235,252,114,.5);background:rgba(235,252,114,.07);border-radius:14px;padding:10px 14px;margin:2px 0 6px}#venue-page .vp-elist[hidden]{display:none}#venue-page .vp-elist-t{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vp-brass);margin-bottom:6px}#venue-page .vp-elist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}#venue-page .vp-elist li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:14px;color:var(--vp-on-dark);line-height:1.35}#venue-page .vp-elist li button{font:inherit;background:none;border:0;color:var(--vp-muted);cursor:pointer;padding:0 2px;font-size:13px}#venue-page .vp-add{font:inherit;cursor:pointer;width:100%;margin:0;padding:11px 18px;font-size:15px;text-align:center;background:transparent;color:var(--vp-brass);border:1.5px solid var(--vp-brass);border-radius:999px}#venue-page .vp-add-note{margin:0;font-size:13px;color:var(--vp-muted);line-height:1.45}#venue-page .vp-add-note a{color:var(--vp-brass)}#venue-page .vp-add-note[hidden]{display:none}\
 @container (max-width:640px){#venue-page .vp-space.vp-has-video,#venue-page .vp-split{grid-template-columns:1fr}}\
 #venue-page .vp-sheet-bar{display:none}\
 @media (max-width:1000px){\
@@ -215,7 +229,10 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
   load();
 
   function render(DATA, v) {
-    var img = function (p, w) { return /^https?:/.test(p) ? p : DATA.imageBase + p + '?format=' + w + 'w'; };  // full web addresses are used as they are
+    var img = function (p, w) { return /^https?:/.test(p) ? p : DATA.imageBase + p + '?format=' + w + 'w'; };
+    // Heart button: saves this venue to the couple's enquiry and lets them keep browsing (tap again to remove)
+    var HEART = '<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></i>';
+    var heartBtn = function (extra, text) { return '<button type="button" class="vp-add vp-heart' + (extra ? ' ' + extra : '') + '" aria-pressed="false" aria-label="Save this venue">' + HEART + (text ? '<span class="vp-heart-t">Save this venue</span>' : '') + '</button>'; };  // full web addresses are used as they are
     var sets = [];  // each photo set (a room's gallery, or the venue's) gets its own viewer
     var rooms = v.rooms || [];
     var vids = v.videos || [];
@@ -226,13 +243,13 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
     if (rooms.length) facts.push(['Private spaces', String(rooms.length)]);
 
     var h = '';
-    h += '<header class="vp-hero"><img src="' + img(v.heroImg || v.cardImg, 2500) + '" alt="' + esc(v.name) + '"' + (v.heroPos ? ' style="object-position:' + esc(v.heroPos) + '"' : '') + '>';
+    h += '<header class="vp-hero"><img src="' + img(v.heroImg || v.cardImg, 2500) + '" alt="' + esc(v.name + ' event venue' + (v.area ? ', ' + v.area : '') + (v.county ? ', ' + v.county : '')) + '"' + (v.heroPos ? ' style="object-position:' + esc(v.heroPos) + '"' : '') + '>';
     h += '<div class="vp-hero-in vp-pad"><div class="vp-eyebrow">' + esc(area) + ' · Co. ' + esc(v.county) + '</div>';
     h += '<h1>' + esc(v.name) + '</h1><p class="vp-lede">' + esc(firstSentence(v.intro)) + '</p></div></header>';
 
     h += '<div class="vp-facts vp-pad">';
     facts.forEach(function (f) { h += '<div class="vp-fact"><span>' + f[0] + '</span><strong>' + esc(f[1]) + '</strong></div>'; });
-    h += '<a class="vp-btn" href="#vp-enquire">Get a quote</a></div>';
+    h += '<a class="vp-btn" href="#vp-enquire">Get a quote</a>' + heartBtn('vp-heart-hero', false) + '</div>';
 
     var allVideos = [];
     function videoTag(x, label) {
@@ -253,7 +270,7 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
       var si = sets.push(list) - 1, n = list.length;
       var g = '<div class="vp-slider" data-set="' + si + '"><div class="vp-sl-track">';
       list.forEach(function (p, i) {
-        g += '<button type="button" class="vp-sl-slide" data-set="' + si + '" data-i="' + i + '" aria-label="Open photo ' + (i + 1) + ' of ' + n + ' of ' + esc(label) + '"><img src="' + img(p, 1000) + '" alt="' + esc(label) + ' photo ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + ' decoding="async">' + WM_TAG + '</button>';
+        g += '<button type="button" class="vp-sl-slide" data-set="' + si + '" data-i="' + i + '" aria-label="Open photo ' + (i + 1) + ' of ' + n + ' of ' + esc(label) + '"><img src="' + img(p, 1000) + '" alt="' + esc(label === v.name ? v.name + ' event venue' + (v.county ? ', ' + v.county : '') : label + ' at ' + v.name + ', private event space' + (v.county ? ' in ' + v.county : '')) + ', photo ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + ' decoding="async">' + WM_TAG + '</button>';
       });
       g += '</div>';
       if (n > 1) g += '<button type="button" class="vp-sl-arr vp-sl-prev" aria-label="Previous photo">' + ARW_L + '</button><button type="button" class="vp-sl-arr vp-sl-next" aria-label="Next photo">' + ARW_R + '</button><span class="vp-sl-count">1 / ' + n + '</span>';
@@ -283,6 +300,7 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
     }
 
     if (v.gallery && v.gallery.length) h += '<section><h2>Gallery</h2>' + galleryTag(v.gallery, v.name) + '</section>';
+    h += '<section class="vp-choose">' + heartBtn('', true) + '<p class="vp-add-note" hidden></p></section>';
 
     var q = encodeURIComponent(v.mapQuery || (v.name + ', ' + (v.area || '') + ', ' + v.county));
     h += '<section class="vp-loc"><h2>Location</h2><p>' + esc(v.name) + ', ' + esc(area) + '</p>';
@@ -305,7 +323,7 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
     if (others.length) {
       h += '<section><h2>Similar venues</h2><div class="vp-similar">';
       others.forEach(function (o) {
-        h += '<a class="vp-card" href="' + esc(o.url) + '"><div class="vp-card-img"><img loading="lazy" src="' + img(o.heroImg || o.cardImg, 750) + '" alt="' + esc(o.name) + '"></div>'
+        h += '<a class="vp-card" href="' + esc(o.url) + '"><div class="vp-card-img"><img loading="lazy" src="' + img(o.heroImg || o.cardImg, 750) + '" alt="' + esc(o.name + ' event venue' + (o.area ? ', ' + o.area : '') + (o.county ? ', ' + o.county : '')) + '"></div>'
           + '<h3>' + esc(o.name) + '</h3><p>' + esc(o.area || ('Co. ' + o.county)) + '</p><div class="vp-cap">Up to ' + esc(o.capacity) + ' guests</div></a>';
       });
       h += '</div></section>';
@@ -330,7 +348,7 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
       + '<div class="vp-field"><label for="vp-heard">How did you hear about us?</label><select id="vp-heard" name="How they heard about us"><option value="">Select an option</option><option>Instagram</option><option>Google Search</option><option>Musician referral</option><option>Friends or family</option><option>Other</option></select></div>'
       + '<div class="vp-field"><label for="vp-msg">Let us know how we can help <i>(optional)</i></label><textarea id="vp-msg" name="Message" placeholder="Guest numbers, questions, anything else"></textarea></div>'
       + '<input type="checkbox" name="botcheck" class="vp-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
-      + '<button class="vp-btn" type="submit">Send enquiry</button><button type="button" class="vp-btn vp-btn-ghost vp-add">+ Add to my enquiry and keep browsing</button><p class="vp-add-note" hidden></p><p class="vp-status" role="status" aria-live="polite"></p>'
+      + '<button class="vp-btn" type="submit">Send enquiry</button>' + heartBtn('vp-heart-form', true) + '<p class="vp-add-note" hidden></p><p class="vp-status" role="status" aria-live="polite"></p>'
       + '</form></div></aside>';
     h += '</div>';  // end of body
 
@@ -342,6 +360,59 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
       if (blk.classList && blk.classList.contains('sqs-block')) { blk.wd2Wired = true; break; }
     }
     root.innerHTML = h;
+
+    // Movement, to match the rest of the site: the top photo settles in and the heading rises, then each part of the
+    // page rises in as it is scrolled to. Skipped for people who have asked their device for less motion.
+    (function () {
+      if ((window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) || !('IntersectionObserver' in window)) return;
+      if (!document.getElementById('vpv-motion-css')) {
+        var ms = document.createElement('style');
+        ms.id = 'vpv-motion-css';
+        ms.textContent = '#venue-page.vp-anim .vp-hero>img:first-child{animation:vpvSettle 1.8s cubic-bezier(.2,.7,.2,1) both}'
+          + '#venue-page.vp-anim .vp-hero-in>*{animation:vpvRise .75s cubic-bezier(.2,.7,.2,1) both}'
+          + '#venue-page.vp-anim .vp-hero-in>:nth-child(2){animation-delay:.12s}#venue-page.vp-anim .vp-hero-in>:nth-child(3){animation-delay:.26s}#venue-page.vp-anim .vp-hero-in>:nth-child(4){animation-delay:.38s}'
+          + '@keyframes vpvSettle{from{transform:scale(1.1);opacity:0}to{transform:none;opacity:1}}'
+          + '@keyframes vpvRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}'
+          + '#venue-page .vp-rv{opacity:0;transform:translateY(28px)}'
+          + '#venue-page .vp-rv.vp-rv-z{transform:translateY(24px) scale(.96)}'
+          + '#venue-page .vp-rv.vp-rv-in{opacity:1;transform:none;transition:opacity .6s ease var(--vd,0ms),transform .75s cubic-bezier(.2,.7,.2,1) var(--vd,0ms)}';
+        document.head.appendChild(ms);
+      }
+      root.classList.add('vp-anim');
+      var free = function (el, d) { setTimeout(function () { el.classList.remove('vp-rv', 'vp-rv-z', 'vp-rv-in'); el.style.removeProperty('--vd'); }, d + 900); };
+      var mio = new IntersectionObserver(function (es) {
+        var hit = es.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+        hit.forEach(function (el, i) {
+          mio.unobserve(el);
+          var d = Math.min(i, 5) * 90;
+          el.style.setProperty('--vd', d + 'ms');
+          el.classList.add('vp-rv-in');
+          free(el, d);  // once it has arrived, hand the element back so its own hover effects work as before
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      var add = function (sel, zoom) {
+        Array.prototype.forEach.call(root.querySelectorAll(sel), function (el) {
+          if (el.classList.contains('vp-rv') || el.closest('.vp-hero,.vp-aside,.vp-lb,[hidden]') || (el.parentElement && el.parentElement.closest('.vp-rv')) || el.querySelector('.vp-rv')) return;
+          el.classList.add('vp-rv');
+          if (zoom) el.classList.add('vp-rv-z');
+          mio.observe(el);
+        });
+      };
+      add('.vp-slider', true);
+      add('.vp-vwrap', true);
+      add('.vp-map', true);
+      add('.vp-space');
+      add('.vp-card', true);
+      add('.vp-elist');
+      add('.vp-about>*');
+      // safety net: anything on screen that still hasn't appeared after a moment is shown anyway
+      setTimeout(function () {
+        Array.prototype.forEach.call(root.querySelectorAll('.vp-rv:not(.vp-rv-in)'), function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) { mio.unobserve(el); el.classList.remove('vp-rv', 'vp-rv-z'); }
+        });
+      }, 3000);
+    })();
 
     // Slide the main photo up to the very top of the page, underneath the site's see-through header.
     var hero = root.querySelector('.vp-hero');
@@ -439,6 +510,11 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
       sheetBar.setAttribute('aria-label', open ? 'Close the enquiry form' : openLabel);
     }
     sheetBar.addEventListener('click', function () { setSheet(!aside.classList.contains('vp-open')); });
+    // Arriving from the floating "Send my enquiry" button: open the form straight away
+    if (/[?&]enquire=1/.test(location.search)) setTimeout(function () {
+      if (mobileQ.matches) setSheet(true);
+      else { var f = root.querySelector('.vp-form'); if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); var i = f.querySelector('input:not([type=hidden])'); if (i) try { i.focus({ preventScroll: true }); } catch (x) {} } }
+    }, 700);
     // Phones: keep the open form sitting above the keyboard, and keep the box being typed in visible
     (function () {
       var vv = window.visualViewport;
@@ -456,7 +532,11 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
       aside.addEventListener('focusout', function () { setTimeout(fit, 200); });
       window.__vpKbFit = fit;
     })();
-    root.querySelector('.vp-facts .vp-btn').addEventListener('click', function (e) { if (mobileQ.matches) { e.preventDefault(); setSheet(true); } });
+    root.querySelector('.vp-facts .vp-btn').addEventListener('click', function (e) {
+      if (mobileQ.matches) { e.preventDefault(); setSheet(true); return; }
+      // computers: the form comes to the middle of the screen, bigger, with the page dimmed behind
+      if (window.wd2VenueFormModal) { e.preventDefault(); window.wd2VenueFormModal(true); var ff = root.querySelector('#vp-fname'); if (ff) setTimeout(function () { try { ff.focus({ preventScroll: true }); } catch (x) { ff.focus(); } }, 400); }
+    });
     fitSticky();
     if (!window.__vpFitBound) { window.__vpFitBound = true; window.addEventListener('resize', function () { if (window.__vpFit) window.__vpFit(); }); }
     window.__vpFit = fitSticky;
@@ -488,30 +568,51 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
     // ===== Enquiry list: couples add several musicians / packages / venues and send ONE enquiry =====
     var ELIST = 'orchaVenueEnquiryList';  // venues have their own list, separate from musicians and packages
     var getList = function () { try { return JSON.parse(localStorage.getItem(ELIST) || '[]') || []; } catch (e) { return []; } };
-    var setList = function (l) { try { localStorage.setItem(ELIST, JSON.stringify(l)); } catch (e) {} };
-    var curItem = function () { return { key: 'v:' + v.slug, label: 'Venue: ' + v.name, url: location.pathname }; };
-    var elistBox = root.querySelector('.vp-elist'), addBtn = root.querySelector('.vp-add'), addNote = root.querySelector('.vp-add-note');
+    var setList = function (l) { try { localStorage.setItem(ELIST, JSON.stringify(l)); } catch (e) {} if (window.wd2FloatRefresh) window.wd2FloatRefresh(); };
+    var curItem = function () { var vi = v.cardImg || v.heroImg; return { key: 'v:' + v.slug, label: 'Venue: ' + v.name, url: location.pathname, img: vi ? img(vi, 150) : '' }; };
+    var elistBox = root.querySelector('.vp-elist'), addBtns = Array.prototype.slice.call(root.querySelectorAll('.vp-add')), addNotes = Array.prototype.slice.call(root.querySelectorAll('.vp-add-note'));
     var renderList = function () {
       var me = curItem(), others = getList().filter(function (x) { return !me || x.key !== me.key; });
       elistBox.hidden = !others.length;
-      elistBox.querySelector('ul').innerHTML = others.map(function (x) { return '<li><span>' + esc(x.label) + '</span><button type="button" data-key="' + esc(x.key) + '" aria-label="Remove ' + esc(x.label) + '">✕</button></li>'; }).join('');
+      var anon = others.filter(function (x) { return /^Musician: Musician [A-Z]$/.test(x.label); }), anonN = 0;
+      var shown = function (x) { if (!/^Musician: Musician [A-Z]$/.test(x.label)) return x.label; anonN++; return 'Your chosen musician'; };
+      // Hidden-name musicians show as photo bubbles only; everything else keeps its name
+      var isAnonM = function (x) { return /^Musician: Musician [A-Z]$/.test(x.label) && !!x.img; };
+      elistBox.querySelector('.vp-el-bubbles').innerHTML = others.filter(isAnonM).map(function (x) {
+        var t = shown(x);
+        return '<span class="vp-el-bub"><img src="' + esc(x.img) + '" alt="' + esc(t) + '"' + (x.pos ? ' style="object-position:' + esc(x.pos) + '"' : '') + '><button type="button" data-key="' + esc(x.key) + '" aria-label="Remove ' + esc(t) + '">✕</button></span>';
+      }).join('');
+      elistBox.querySelector('ul').innerHTML = others.filter(function (x) { return !isAnonM(x); }).map(function (x) {
+        var t = shown(x);
+        return '<li' + (x.img ? ' class="vp-el-m"' : '') + '><span class="vp-el-who">' + (x.img ? '<img src="' + esc(x.img) + '" alt=""' + (x.pos ? ' style="object-position:' + esc(x.pos) + '"' : '') + '>' : '') + '<span>' + esc(t) + '</span></span><button type="button" data-key="' + esc(x.key) + '" aria-label="Remove ' + esc(t) + '">✕</button></li>';
+      }).join('');
       Array.prototype.forEach.call(elistBox.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { setList(getList().filter(function (x) { return x.key !== b.getAttribute('data-key'); })); renderList(); }); });
       var inList = me && getList().some(function (x) { return x.key === me.key; });
-      addBtn.disabled = !me;
-      addBtn.textContent = inList ? '✓ In your enquiry. Keep browsing' : '+ Add to my enquiry and keep browsing';
+      addBtns.forEach(function (b) { b.disabled = !me; });
+      addBtns.forEach(function (b) {
+        if (!b.classList.contains('vp-heart')) { b.textContent = inList ? '✓ In your enquiry. Keep browsing' : '+ Add to my enquiry and keep browsing'; return; }
+        b.classList.toggle('vp-on', !!inList); b.setAttribute('aria-pressed', inList ? 'true' : 'false');
+        b.setAttribute('aria-label', inList ? 'Venue saved. Tap to remove' : 'Save this venue');
+        var ht = b.querySelector('.vp-heart-t'); if (ht) ht.textContent = inList ? 'Venue saved' : 'Save this venue';
+      });
       var bar = root.querySelector('.vp-sheet-bar span');
       if (bar && !bar.parentNode.classList.contains('vp-bar-msg')) {
         var base = bar.getAttribute('data-base') || bar.textContent; bar.setAttribute('data-base', base);
         bar.textContent = base + (others.length ? ' + ' + others.length + ' more' : ''); bar.setAttribute('data-label', bar.textContent);
       }
     };
-    addBtn.addEventListener('click', function () {
+    addBtns.forEach(function (ab) { ab.addEventListener('click', function () {
       var me = curItem(); if (!me) return;
-      var l = getList().filter(function (x) { return x.key !== me.key; }); l.push(me); setList(l);
+      var was = getList().some(function (x) { return x.key === me.key; });
+      var l = getList().filter(function (x) { return x.key !== me.key; });
+      // the heart is a switch: tap again to take the venue back out
+      if (was && ab.classList.contains('vp-heart')) { setList(l); renderList(); addNotes.forEach(function (n) { n.hidden = true; }); return; }
+      l.push(me); setList(l);
       renderList();
-      addNote.hidden = false;
-      addNote.innerHTML = 'Added. Have a look at our other <a href="/venues">venues</a>, then send one enquiry for all of them. Your details are saved.';
-    });
+      if (ab.classList.contains('vp-heart')) { ab.classList.remove('vp-pop'); void ab.offsetWidth; ab.classList.add('vp-pop'); }
+      var noteHtml = 'Saved. Have a look at our other <a href="/venues">venues</a>, then send one enquiry for all of them. Your details are saved.';
+      addNotes.forEach(function (n) { n.hidden = false; n.innerHTML = noteHtml; });
+    }); });
     window.addEventListener('pageshow', renderList);
     renderList();
     var form = root.querySelector('.vp-form'), status = form.querySelector('.vp-status'), sendBtn = form.querySelector('button[type=submit]');
@@ -545,7 +646,7 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
           setList([]);
           // tell the Meta pixel a lead came in (for Instagram/Facebook ads)
           try { if (window.fbq) window.fbq('track', 'Lead', { content_name: v.name, content_category: 'Venue' }); } catch (x) {}
-          form.innerHTML = '<div class="vp-done"><h2>Thanks, ' + esc(payload['First name']) + '</h2><p>We have your enquiry' + (all.length > 1 ? ' about ' + all.length + ' options' : ' about ' + esc(v.name)) + ' and will be in touch soon by email.</p></div>';
+          form.innerHTML = '<div class="vp-done"><h2>Thanks, ' + esc(payload['First name']) + '</h2><p>We have your enquiry' + (all.length > 1 ? ' about ' + all.length + ' options' : ' about ' + esc(v.name)) + ' and will be in touch soon by email.</p>' + doneCheck(payload['Event date'], payload['email'] || payload['Email']) + '</div>';
         })
         .catch(function () {
           sendBtn.disabled = false; sendBtn.textContent = 'Send enquiry';
@@ -577,10 +678,9 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
             // Start buffering the first few seconds as the video scrolls near the screen, so it plays straight away when tapped
             var started = false, kick = function () { if (!started) { started = true; hls._want = 1; if (hls._ok) hls.startLoad(-1); } };
             el.addEventListener('play', kick, { once: true });
-            if ('IntersectionObserver' in window) {
-              var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { kick(); io.disconnect(); } }); }, { rootMargin: '300px 0px' });
-              io.observe(el);
-            }
+            // Only start downloading the video when someone shows they want it (mouse moves over it, or a finger touches it),
+            // not just because it is on screen: an HD video is several MB, and most visitors never press play on every one.
+            ['pointerenter', 'pointerdown', 'touchstart', 'focusin'].forEach(function (ev) { (el.parentNode || el).addEventListener(ev, kick, { once: true, passive: true }); });
           } else { el.src = src; }
         });
       };
@@ -588,4 +688,34 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
       else { var s = document.createElement('script'); s.src = HLS_URL; s.onload = setup; s.onerror = setup; document.head.appendChild(s); }
     }
   }
+})();
+
+;(function(){if(document.getElementById('wd2-glass-venue-page'))return;var g=document.createElement('style');g.id='wd2-glass-venue-page';g.textContent='#venue-page:not([data-theme="light"]) .vp-btn:not(.vp-btn-ghost),#venue-page:not([data-theme="light"]) .vp-btn.vp-btn-ghost:hover,#venue-page:not([data-theme="light"]) .vp-play,#venue-page:not([data-theme="light"]) .vp-choose .vp-add,#venue-page:not([data-theme="light"]) .vp-el-bub button:hover,#venue-page:not([data-theme="light"]) .vp-sheet-bar{background:linear-gradient(135deg,rgba(240,253,160,.13),rgba(235,252,114,.04)),rgba(33,46,33,.35)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(240,253,160,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 14px rgba(0,0,0,.18)!important;color:#eef3dc!important}#venue-page:not([data-theme="light"]) .vp-btn:not(.vp-btn-ghost):hover,#venue-page:not([data-theme="light"]) .vp-play:hover,#venue-page:not([data-theme="light"]) .vp-choose .vp-add:hover,#venue-page:not([data-theme="light"]) .vp-sheet-bar:hover{background:linear-gradient(135deg,rgba(240,253,160,.22),rgba(235,252,114,.08)),rgba(33,46,33,.35)!important;border-color:rgba(240,253,160,.42)!important}#venue-page:not([data-theme="light"]) .vp-btn:not(.vp-btn-ghost) svg,#venue-page:not([data-theme="light"]) .vp-btn.vp-btn-ghost:hover svg,#venue-page:not([data-theme="light"]) .vp-play svg,#venue-page:not([data-theme="light"]) .vp-choose .vp-add svg,#venue-page:not([data-theme="light"]) .vp-el-bub button:hover svg,#venue-page:not([data-theme="light"]) .vp-sheet-bar svg{color:inherit!important}';document.head.appendChild(g);})();
+
+;(function(){var g=document.createElement('style');g.id='vp-heart-css-v';g.textContent='#venue-page#venue-page:not(.x) .vp-add.vp-heart.vp-heart{display:inline-flex!important;align-items:center;gap:11px;margin:0!important;padding:0!important;width:auto!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;color:var(--vp-on-dark,#f4f3e8)!important;font:inherit;font-weight:600;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent}#venue-page .vp-add.vp-heart[disabled]{opacity:.5}#venue-page .vp-heart i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(240,253,160,.13),rgba(235,252,114,.04)),rgba(33,46,33,.45);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(240,253,160,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.2);transition:border-color .25s,background .25s,transform .2s}#venue-page .vp-heart svg{width:22px;height:22px;fill:none;stroke:#eef3dc;stroke-width:1.9;stroke-linejoin:round;transition:fill .25s,stroke .25s}#venue-page .vp-heart:hover i{border-color:rgba(240,253,160,.6);transform:scale(1.06)}#venue-page .vp-heart.vp-on i{border-color:#ebfc72;background:linear-gradient(135deg,rgba(240,253,160,.28),rgba(235,252,114,.12)),rgba(33,46,33,.45)}#venue-page .vp-heart.vp-on svg{fill:#ebfc72;stroke:#ebfc72}#venue-page .vp-heart.vp-pop svg{animation:vpHeartPop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes vpHeartPop{0%{transform:scale(.6)}55%{transform:scale(1.3)}100%{transform:scale(1)}}#venue-page .vp-heart-hero{margin-left:-24px!important}#venue-page .vp-heart-form{margin-top:12px!important}#venue-page .vp-heart-form i{width:42px;height:42px}#venue-page .vp-choose .vp-heart{justify-self:start}#venue-page[data-theme="light"] .vp-heart svg{stroke:#212e21}@media (prefers-reduced-motion:reduce){#venue-page .vp-heart.vp-pop svg{animation:none}}#venue-page .vp-facts .vp-btn{margin-left:auto}#venue-page .vp-heart-hero{margin-left:-24px!important}';document.head.appendChild(g);})();
+/* Computers: "Get a quote" brings the enquiry form to the middle of the screen, a bit bigger, with the page
+   dimmed behind it. Close with the X, the Escape key, or a click on the dimmed page. Phones keep their slide-up sheet. */
+;(function () {
+  var st = document.createElement('style'); st.id = 'vp-modal-css-v'; st.textContent = '@media (min-width:1001px){#venue-page .vp-aside.vp-modal{position:fixed!important;inset:0!important;top:0!important;z-index:99990;display:grid;place-items:center;padding:24px;opacity:1!important;visibility:visible!important;pointer-events:auto!important}#venue-page .vp-aside.vp-modal:before{content:"";position:fixed;inset:0;background:rgba(6,12,6,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:vpDimIn .3s ease}#venue-page .vp-aside.vp-modal .vp-sheet{position:relative;width:min(620px,100%);animation:vpModalIn .38s cubic-bezier(.2,.8,.2,1)}#venue-page .vp-aside.vp-modal .vp-form{max-height:calc((100vh - 48px) / 1.08);overflow-y:auto;padding:30px 32px 28px;gap:12px;zoom:1.08;box-shadow:0 30px 80px rgba(0,0,0,.55);border-color:rgba(240,253,160,.3)}#venue-page .vp-aside.vp-modal .vp-form h2{font-size:30px;padding-right:44px}#venue-page .vp-modal-x{display:none}#venue-page .vp-aside.vp-modal .vp-modal-x{display:grid;place-items:center;position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(240,253,160,.3);background:rgba(33,46,33,.6);color:#f4f3e8;font-size:22px;line-height:1;cursor:pointer;transition:border-color .2s,transform .2s}#venue-page .vp-aside.vp-modal .vp-modal-x:hover{border-color:#ebfc72;transform:scale(1.06)}}@media (max-width:1000px){#venue-page .vp-modal-x{display:none!important}}html.vp-modal-on #header,html.vp-modal-on header#header,html.vp-modal-on .grb,html.vp-modal-on #wd2-float{opacity:0!important;pointer-events:none!important;transition:opacity .2s}@keyframes vpDimIn{from{opacity:0}to{opacity:1}}@keyframes vpModalIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#venue-page .vp-aside.vp-modal .vp-sheet,#venue-page .vp-aside.vp-modal:before{animation:none}}'; document.head.appendChild(st);
+  var wide = function () { return window.matchMedia('(min-width:1001px)').matches; };
+  var get = function () { return document.querySelector('#venue-page .vp-aside'); };
+  var prevOverflow = null;
+  window.wd2VenueFormModal = function (open) {
+    var a = get(); if (!a) return;
+    if (open && !wide()) return;
+    var sheet = a.querySelector('.vp-sheet');
+    if (open && sheet && !sheet.querySelector('.vp-modal-x')) {
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'vp-modal-x'; x.setAttribute('aria-label', 'Close the form'); x.textContent = '×';
+      x.addEventListener('click', function () { window.wd2VenueFormModal(false); });
+      sheet.appendChild(x);
+    }
+    var was = a.classList.contains('vp-modal');
+    a.classList.toggle('vp-modal', !!open);
+    document.documentElement.classList.toggle('vp-modal-on', !!open);
+    if (open && !was) { prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; var f = a.querySelector('.vp-form'); if (f) f.scrollTop = 0; }
+    if (!open && was) { document.documentElement.style.overflow = prevOverflow || ''; }
+  };
+  document.addEventListener('click', function (e) { var a = get(); if (a && a.classList.contains('vp-modal') && e.target === a) window.wd2VenueFormModal(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var a = get(); if (a && a.classList.contains('vp-modal')) window.wd2VenueFormModal(false); } });
+  window.addEventListener('resize', function () { var a = get(); if (a && a.classList.contains('vp-modal') && !wide()) window.wd2VenueFormModal(false); });
 })();

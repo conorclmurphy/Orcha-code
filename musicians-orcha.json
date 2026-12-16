@@ -540,7 +540,24 @@
     "showband"
    ],
    "relatedTitle": "Our bands",
-   "cardText": "Current songs, Irish favourites and trad instrumentals."
+   "cardText": "Current songs, Irish favourites and trad instrumentals.",
+   "addpk": {
+    "title": "Want more music?",
+    "text": "Add a solo musician or a DJ.",
+    "href": "/packages?band=trad"
+   },
+   "addon": {
+    "title": "Add the céilí package",
+    "text": "We can add our céilí package before the band's set, with an Irish dancer to get your guests up on the floor together.",
+    "options": [
+     "Céilí package"
+    ],
+    "short": "Before the band's set, with an Irish dancer.",
+    "video": {
+     "mp4": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/video/house-of-trad-DgAfCm4oCMW.mp4",
+     "poster": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/house-of-trad/DgAfCm4oCMW-poster.jpg"
+    }
+   }
   },
   {
    "live": true,
@@ -593,7 +610,12 @@
      "shape": "tall",
      "base": "https://video.squarespace-cdn.com/content/v1/6a731d922765f009f402b3fd/"
     }
-   ]
+   ],
+   "addpk": {
+    "title": "Want more music?",
+    "text": "Add a solo musician or a DJ.",
+    "href": "/packages?band=jazz"
+   }
   },
   {
    "live": true,
@@ -640,7 +662,12 @@
      "shape": "tall",
      "base": "https://video.squarespace-cdn.com/content/v1/6a731d922765f009f402b3fd/"
     }
-   ]
+   ],
+   "addpk": {
+    "title": "Want more music?",
+    "text": "Add a solo musician or a DJ.",
+    "href": "/packages?band=show"
+   }
   },
   {
    "slug": "packages",
@@ -796,7 +823,8 @@
       "kind": "show",
       "from": null
      }
-    ]
+    ],
+    "ceiliPrice": 325
    },
    "videos": [],
    "gallery": [],
@@ -939,7 +967,16 @@
     "It includes fully licensed karaoke software with thousands of high-quality backing tracks across every genre, plus professional sound equipment, microphones and everything needed for a smooth, fun karaoke session.",
     "Karaoke can be added to any DJ booking."
    ],
-   "videos": [],
+   "videos": [
+    {
+     "id": "karaoke-promo",
+     "seconds": 22,
+     "shape": "tall",
+     "title": "Karaoke night",
+     "mp4": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/video/karaoke-promo.mp4",
+     "posterUrl": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/karaoke/karaoke-promo-poster.jpg"
+    }
+   ],
    "theme": "dj"
   }
  ],
