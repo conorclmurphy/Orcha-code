@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var hero=document.querySelector('main#page section.page-section'),bg=hero&&hero.querySelector('.section-background');if(!bg)return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     var v=document.createElement('video');v.className='orcha-hv';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
-    v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'yahoo-bg-phone.mp4':'yahoo-bg.mp4');
+    v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'yahoo-bg-phone-v2.mp4':'yahoo-bg.mp4');
     var sh=document.createElement('div');sh.className='orcha-hs';bg.appendChild(v);bg.appendChild(sh);
     v.addEventListener('playing',function(){bg.classList.add('orcha-hv-on')});
     var pl=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};pl();
