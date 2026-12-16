@@ -88,14 +88,14 @@
 #orcha-testimonials .ot-logo .ot-wm{right:7px;bottom:7px;width:20px;height:21px;z-index:auto}
 @keyframes otWmShine{0%{background-position:100% 0}25%,100%{background-position:0 0}}@media (prefers-reduced-motion:reduce){.ot-wm:after{animation:none;opacity:0}}
 /* the four service cards: tall photo cards with a number, title, one line and an Explore row; they rise in one after another as the part scrolls into view */
-section.page-section.orcha-svc .fluid-engine{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:none!important;gap:14px;padding:2.6vw 4% 2.2vw!important}
+section.page-section.orcha-svc .fluid-engine{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:none!important;gap:14px;padding:2.6vw 4% 2.2vw!important}
 section.page-section.orcha-svc .fe-block{grid-area:auto!important;position:relative;aspect-ratio:2/3;min-width:0;overflow:hidden;border-radius:0;cursor:pointer;background:#182218;opacity:0;transform:translateY(46px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .3s;-webkit-tap-highlight-color:transparent}
-section.page-section.orcha-svc.orcha-svc-in .fe-block{opacity:1;transform:none}section.page-section.orcha-svc.orcha-svc-in .fe-block:nth-child(2){transition-delay:.12s}section.page-section.orcha-svc.orcha-svc-in .fe-block:nth-child(3){transition-delay:.24s}section.page-section.orcha-svc.orcha-svc-in .fe-block:nth-child(4){transition-delay:.36s}
+section.page-section.orcha-svc.orcha-svc-in .fe-block{opacity:1;transform:none}section.page-section.orcha-svc.orcha-svc-in .fe-block:nth-child(2){transition-delay:.12s}section.page-section.orcha-svc.orcha-svc-in .fe-block:nth-child(3){transition-delay:.24s}section.page-section.orcha-svc.orcha-svc-in .fe-block:nth-child(4){transition-delay:.36s}section.page-section.orcha-svc.orcha-svc-in .fe-block:nth-child(5){transition-delay:.48s}section.page-section.orcha-svc a.fe-block.osv-extra{display:block;color:inherit;text-decoration:none}
 section.page-section.orcha-svc .fe-block .sqs-block,section.page-section.orcha-svc .fe-block .sqs-block-content,section.page-section.orcha-svc .fe-block .fluid-image-component-root,section.page-section.orcha-svc .fe-block .fluid-image-animation-wrapper,section.page-section.orcha-svc .fe-block .fluid-image-container,section.page-section.orcha-svc .fe-block .js-content-mode-element-wrapper,section.page-section.orcha-svc .fe-block .js-content-mode-element{width:100%!important;height:100%!important;padding:0!important;margin:0!important}
 section.page-section.orcha-svc .fe-block img.osv-p{position:absolute;inset:0;z-index:1;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 30%!important;pointer-events:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 section.page-section.orcha-svc .osv{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,1.7vw,24px);color:#f4f3e8;font-family:"Nunito Sans",sans-serif;background:linear-gradient(180deg,rgba(16,24,16,.35) 0%,rgba(16,24,16,0) 18%,rgba(16,24,16,.05) 40%,rgba(16,24,16,.82) 66%,rgba(12,18,12,.96) 100%)}
 section.page-section.orcha-svc .osv-n{position:absolute;left:clamp(14px,1.7vw,24px);top:clamp(14px,1.6vw,22px);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
-section.page-section.orcha-svc .osv-t{font-family:"Sansita",sans-serif;font-weight:700;font-size:clamp(22px,2.5vw,36px);line-height:1.05;margin:0 0 10px;color:#f4f3e8;transition:color .3s}
+section.page-section.orcha-svc .osv-t{font-family:"Sansita",sans-serif;font-weight:700;font-size:clamp(20px,2.15vw,31px);line-height:1.05;margin:0 0 10px;color:#f4f3e8;transition:color .3s}
 section.page-section.orcha-svc .osv-d{font-size:clamp(13px,1.05vw,15.5px);line-height:1.45;margin:0 0 clamp(12px,1.4vw,20px);color:rgba(244,243,232,.9)}
 section.page-section.orcha-svc .osv-x{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(244,243,232,.4);padding-top:12px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:color .25s,border-color .25s}section.page-section.orcha-svc .osv-x svg{width:20px;height:20px;transition:transform .3s}
 @media (hover:hover){section.page-section.orcha-svc .fe-block:hover{box-shadow:0 0 0 2px #ebfc72,0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block:hover img.osv-p{transform:scale(1.06)}section.page-section.orcha-svc .fe-block:hover .osv-x{color:#ebfc72;border-color:#ebfc72}section.page-section.orcha-svc .fe-block:hover .osv-t{color:#ebfc72}section.page-section.orcha-svc .fe-block:hover .osv-x svg{transform:translate(3px,-3px)}}
@@ -113,12 +113,8 @@ section.page-section.orcha-svc .fe-block.osv-lit{box-shadow:0 0 0 2px #ebfc72,0 
 .orcha-hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;z-index:1;pointer-events:none}
 .orcha-hs{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,16,10,.6),rgba(10,16,10,.42) 45%,rgba(10,16,10,.62));opacity:0;transition:opacity .9s;pointer-events:none}
 .orcha-hv-on .orcha-hv,.orcha-hv-on .orcha-hs{opacity:1}
-/* phones: "Build your entertainment package" is a small button in the top right corner; tapping it opens the full box underneath */
-#orcha-pkchip{display:none}
-@media (max-width:767px){#orcha-pkchip{display:inline-flex;position:absolute;right:14px;z-index:7;align-items:center;gap:7px;margin:0;padding:9px 14px;border-radius:999px;border:1px solid rgba(235,252,114,.75);background:rgba(24,34,24,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ebfc72;font:700 12.5px/1 "Nunito Sans",sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#orcha-pkchip svg{width:13px;height:13px;transition:transform .25s}#orcha-pkchip[aria-expanded="true"] svg{transform:rotate(45deg)}
-.fe-block.orcha-h-pk{position:absolute!important;right:4px;width:256px!important;height:94px!important;grid-area:auto!important;z-index:7;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transform-origin:100% 0;transition:opacity .25s,transform .25s,visibility .25s}
-.fe-block.orcha-h-pk.orcha-open{opacity:1;visibility:visible;transform:none}}
+/* the "Build your entertainment package" box is not shown any more; the Package Builder card in the row of service cards does its job */
+.fe-block.orcha-h-pk{display:none!important}
 /* the service cards sit on a light (cream) background */
 section.page-section.orcha-svc{--orcha-ov-bg:#f4f3e8!important}section.page-section.orcha-svc>.section-border{background-color:#f4f3e8}section.page-section.orcha-svc>.section-border>.section-background{background-color:#f4f3e8!important}
 </style>
@@ -129,7 +125,9 @@ document.addEventListener('DOMContentLoaded',function(){
   (function(){
     var S=document.querySelectorAll('main#page section.page-section');if(S.length<3)return;var cs=S[1],bl=[].slice.call(cs.querySelectorAll('.fe-block'));
     if(bl.length!==4||cs.querySelectorAll('.fe-block .sqs-block-image').length!==4)return;
-    var C=[['Entertainment','Solo musicians, bands and DJs for corporate events and private parties.'],['Venue Hire','Private venues across Dublin for your next event.'],['AV Hire','Sound, lighting and visuals for your event.'],['Catering Services','Food and drink for your event.']];
+    var C=[['Entertainment','Solo musicians, bands and DJs for corporate events and private parties.'],['Venue Hire','Private venues across Dublin for your next event.'],['AV Hire','Sound, lighting and visuals for your event.'],['Catering Services','Food and drink for your event.'],['Package Builder','Pick your musician, add a band or DJ, and get an estimated price.']];
+    // a fifth card, Package Builder, is added after the four from the page; it is a plain link to the packages page
+    var pb=document.createElement('a');pb.className='fe-block osv-extra';pb.href='/packages';pb.setAttribute('aria-label','Package Builder');cs.querySelector('.fluid-engine').appendChild(pb);bl.push(pb);
     bl.forEach(function(b,i){var o=document.createElement('div');o.className='osv';o.innerHTML='<h3 class="osv-t">'+C[i][0]+'</h3><p class="osv-d">'+C[i][1]+'</p><span class="osv-x">Explore<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';b.appendChild(o);
       // the photos without the printed words (Conor's own files, kept in img/cards) sit over the page's own picture, which stays in place for its click
       var ph=document.createElement('img');ph.className='osv-p';ph.alt='';ph.loading='lazy';ph.decoding='async';ph.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/cards/'+(i+1)+'.jpg';b.appendChild(ph);b.appendChild(o);});
@@ -147,7 +145,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var hero=document.querySelector('main#page section.page-section'),bg=hero&&hero.querySelector('.section-background');if(!bg)return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     var v=document.createElement('video');v.className='orcha-hv';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
-    v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'yahoo-bg-phone-v3.mp4':'yahoo-bg-v3.mp4');
+    v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'yahoo-bg-phone-v4.mp4':'yahoo-bg-v4.mp4');
     var sh=document.createElement('div');sh.className='orcha-hs';bg.appendChild(v);bg.appendChild(sh);
     v.addEventListener('playing',function(){bg.classList.add('orcha-hv-on')});
     var pl=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};pl();
@@ -309,25 +307,14 @@ document.addEventListener('DOMContentLoaded',function(){
       }
     }
   }catch(x){}
-  // Phones: the "Build your entertainment package" box becomes a small button in the top right corner of the photo; tapping it opens the box underneath.
+  // The "Build your entertainment package" box in the top photo is hidden (the Package Builder card replaces it). On phones the rows it used to fill are left empty, so that space is taken back.
   (function(){
     var hero=document.querySelector('main#page section.page-section'),fe=hero&&hero.querySelector('.fluid-engine');if(!fe)return;
     var pk=[].slice.call(fe.children).filter(function(b){return b.querySelector('.sqs-block-code')})[0];if(!pk)return;
     pk.classList.add('orcha-h-pk');
-    var chip=document.createElement('button');chip.type='button';chip.id='orcha-pkchip';chip.setAttribute('aria-expanded','false');
-    chip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Build a package';
-    hero.appendChild(chip);
-    function open(on){pk.classList.toggle('orcha-open',on);chip.setAttribute('aria-expanded',on?'true':'false');}
-    function place(){
-      if(window.innerWidth>=768){pk.style.top='';fe.style.marginBottom='';open(false);return;}
-      var hd=document.getElementById('header'),top=(hd?Math.min(hd.offsetHeight,160):110)+2,hr=hero.getBoundingClientRect(),fr=fe.getBoundingClientRect();
-      chip.style.top=top+'px';pk.style.top=Math.round(top+44-(fr.top-hr.top))+'px';
-      // the rows the box used to fill are left empty at the bottom of the photo, so that space is taken back
-      fe.style.marginBottom='';var last=document.getElementById('orcha-tline')||fe.querySelector('.sqs-block-button');
-      if(last){var gap=fe.getBoundingClientRect().bottom-(last.closest('.fe-block')||last).getBoundingClientRect().bottom;if(gap>8)fe.style.marginBottom=-Math.round(gap-4)+'px';}
-    }
-    chip.addEventListener('click',function(ev){ev.stopPropagation();open(!pk.classList.contains('orcha-open'));});
-    document.addEventListener('click',function(ev){if(pk.classList.contains('orcha-open')&&!pk.contains(ev.target))open(false);});
+    function place(){fe.style.marginBottom='';if(window.innerWidth>=768)return;
+      var last=document.getElementById('orcha-tline')||fe.querySelector('.sqs-block-button');
+      if(last){var gap=fe.getBoundingClientRect().bottom-(last.closest('.fe-block')||last).getBoundingClientRect().bottom;if(gap>8)fe.style.marginBottom=-Math.round(gap-4)+'px';}}
     var pt=0;window.addEventListener('resize',function(){clearTimeout(pt);pt=setTimeout(place,120);});
     place();[500,1500,3500].forEach(function(ms){setTimeout(place,ms)});
   })();
