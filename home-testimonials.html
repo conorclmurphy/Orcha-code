@@ -68,34 +68,28 @@
 #orcha-testimonials .ot-bbtns button.ot-read{background:#ebfc72;color:#212e21}
 #orcha-testimonials .ot-bbtns button:hover{background:#ebfc72;color:#212e21}
 #orcha-testimonials .ot-logo{position:relative}
-#orcha-testimonials .ot-watch{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;border-radius:999px;background:#212e21;color:#ebfc72;font-size:12.5px;font-weight:700;letter-spacing:.02em;box-shadow:0 3px 12px rgba(0,0,0,.25)}
-#orcha-testimonials .ot-watch i{width:20px;height:20px;border-radius:50%;background:#ebfc72;display:grid;place-items:center;animation:otPulse 2.2s ease-in-out infinite}
-#orcha-testimonials .ot-watch svg{width:9px;height:9px;margin-left:2px;color:#212e21}
-@keyframes otPulse{0%,100%{box-shadow:0 0 0 0 rgba(235,252,114,.55)}60%{box-shadow:0 0 0 8px rgba(235,252,114,0)}}
-@media (max-width:640px){#orcha-testimonials .ot-watch{left:auto;right:-6px;bottom:-6px;padding:4px;font-size:0;gap:0}#orcha-testimonials .ot-watch i{width:22px;height:22px}#orcha-testimonials .ot-bfoot strong{font-size:15px}}
-@media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-fi{transition:none}#orcha-testimonials .ot-watch i{animation:none}}
-/* Page-curl corner on video cards: the top-right corner peels back to show the video playing underneath, and opens wider on hover */
-#orcha-testimonials .ot-flip .ot-card{position:relative}
-#orcha-testimonials .ot-flip .ot-logo{padding-right:84px}
-@media (max-width:640px){#orcha-testimonials .ot-flip .ot-logo{padding-right:10px}#orcha-testimonials .ot-watch{display:none}#orcha-testimonials .ot-flip .ot-foot{padding-right:40px}}
-#orcha-testimonials .ot-peel{position:absolute;top:-1px;right:-1px;width:96px;height:96px;border-top-right-radius:20px;overflow:hidden;pointer-events:none;z-index:2;transition:width .5s cubic-bezier(.2,.75,.2,1),height .5s cubic-bezier(.2,.75,.2,1);animation:otPeel 5s ease-in-out 1.5s infinite}
-#orcha-testimonials .ot-pv{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 100%);background:#000}
-#orcha-testimonials .ot-pv video{position:absolute;top:0;right:0;width:170px;height:170px;object-fit:cover;display:block}
-#orcha-testimonials .ot-pf{position:absolute;inset:0;clip-path:polygon(0 0,0 100%,100% 100%);background:linear-gradient(45deg,#b9c84f 0%,#ebfc72 34%,#f4f3e8 47%,rgba(0,0,0,.35) 50%,transparent 51%)}
-#orcha-testimonials .ot-peel i{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:rgba(235,252,114,.95);display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.5)}
-#orcha-testimonials .ot-peel b{position:absolute;top:11px;right:34px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
-#orcha-testimonials .ot-peel i svg{width:8px;height:8px;margin-left:2px;color:#212e21}
-#orcha-testimonials .ot-flip:hover .ot-peel{width:150px;height:150px;animation:none}
-@keyframes otPeel{0%,65%,100%{width:96px;height:96px}80%{width:134px;height:134px}}
-@media (max-width:640px){#orcha-testimonials .ot-peel{width:72px;height:72px;animation-name:otPeelS}#orcha-testimonials .ot-flip:hover .ot-peel{width:72px;height:72px}#orcha-testimonials .ot-peel b{display:none}}
-@keyframes otPeelS{0%,65%,100%{width:72px;height:72px}80%{width:100px;height:100px}}
-@media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-peel{animation:none}}
+@media (max-width:640px){#orcha-testimonials .ot-bfoot strong{font-size:15px}}
+@media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-fi{transition:none}}
+/* Video cards: the corner of the white logo panel curls back to show the event video playing underneath; it lifts further on hover */
+@property --c{syntax:'<length>';inherits:true;initial-value:0px}
+#orcha-testimonials .ot-flip .ot-logo{position:relative;padding:0;background:#0c120c;--c:54px;transition:--c .7s cubic-bezier(.2,.75,.2,1);animation:otCurl 6s ease-in-out 1.2s infinite}
+#orcha-testimonials .ot-flip:hover .ot-logo{--c:104px;animation:none}
+#orcha-testimonials .ot-lv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#orcha-testimonials .ot-paper{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,0 100%)}
+#orcha-testimonials .ot-paper img{max-width:min(100%,260px);max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+#orcha-testimonials .ot-foldw{position:absolute;top:0;right:0;width:var(--c);height:var(--c);filter:drop-shadow(-4px 5px 5px rgba(0,0,0,.35));pointer-events:none}
+#orcha-testimonials .ot-fold{display:block;width:100%;height:100%;clip-path:polygon(0 0,0 100%,100% 100%);background:linear-gradient(225deg,#cfcfc6 0%,#f4f4ef 22%,#e2e2da 60%,#b9b9ae 100%)}
+#orcha-testimonials .ot-cplay{position:absolute;top:9px;right:10px;width:13px;height:13px;color:#ebfc72;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));}
+@keyframes otCurl{0%,62%,100%{--c:54px}78%{--c:80px}}
+@media (max-width:640px){#orcha-testimonials .ot-flip .ot-logo{--c:30px;animation-name:otCurlS}#orcha-testimonials .ot-flip:hover .ot-logo{--c:30px}#orcha-testimonials .ot-paper{padding:10px}#orcha-testimonials .ot-cplay{top:5px;right:5px;width:9px;height:9px;opacity:1}}
+@keyframes otCurlS{0%,62%,100%{--c:30px}78%{--c:46px}}
+@media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-flip .ot-logo{animation:none;transition:none}}
 /* what we provided on the night */
-.ot-gave{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.ot-gave span{width:100%;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:rgba(244,243,232,.7)}
-.ot-gave b{font-size:12.5px;font-weight:700;color:#ebfc72;border:1px solid rgba(235,252,114,.5);border-radius:999px;padding:3px 10px;background:rgba(235,252,114,.08)}
-#orcha-tlb .ot-gave{margin-top:6px}
-@media (max-width:640px){#orcha-testimonials .ot-card .ot-gave{order:5;width:100%}}
+#orcha-testimonials .ot-gave,#orcha-tlb .ot-gave{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#f4f3e8;line-height:1.35}
+#orcha-testimonials .ot-gave svg,#orcha-tlb .ot-gave svg{flex:none;width:16px;height:16px;color:#ebfc72}
+#orcha-testimonials .ot-gave em,#orcha-tlb .ot-gave em{font-style:normal;color:rgba(244,243,232,.45);margin:0 2px}
+#orcha-tlb .ot-gave{margin-top:4px}
+@media (max-width:640px){#orcha-testimonials .ot-card .ot-gave{order:5;width:100%;font-size:13.5px}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -117,12 +111,13 @@ document.addEventListener('DOMContentLoaded',function(){
     'Thank you also for all of your help in organising everything. The entire process was seamless from start to finish.',
     'We will definitely be in touch with you again for future events.']}
   ];
-  function gave(t,c){return t.gave&&t.gave.length?'<div class="ot-gave'+(c?' '+c:'')+'"><span>We provided</span>'+t.gave.map(function(g){return '<b>'+esc(g)+'</b>'}).join('')+'</div>':''}
+  var NOTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12.5a3 3 0 1 1-2-2.83V7.1l-8 1.7z"/></svg>';
+  function gave(t,c){return t.gave&&t.gave.length?'<div class="ot-gave'+(c?' '+c:'')+'" aria-label="What we provided: '+esc(t.gave.join(', '))+'">'+NOTE+'<span>'+t.gave.map(esc).join('<em>·</em>')+'</span></div>':''}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var s=document.createElement('section');s.id='orcha-testimonials';
   s.innerHTML='<div class="ot-wrap"><h2>Testimonials</h2><div class="ot-grid">'+T.map(function(t,i){
     var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5l15 8.5-15 8.5z"/></svg>';
-    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-flip="1" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'>'+(t.video?'<span class="ot-peel" aria-hidden="true"><span class="ot-pv"><video data-src="'+t.video+'" poster="'+(t.poster||'')+'" muted loop playsinline preload="none"></video></span><span class="ot-pf"></span><i>'+PL+'</i><b>Video</b></span>':'')+'<div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'">'+(t.video?'<span class="ot-watch"><i>'+PL+'</i>Watch the night</span>':'')+'</div><p class="ot-tease">“'+esc(t.p[0])+'</p>'+gave(t)+'<div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
+    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-flip="1" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'>'+(t.video?'<div class="ot-logo"><video class="ot-lv" data-src="'+t.video+'" poster="'+(t.poster||'')+'" muted loop playsinline preload="none" aria-hidden="true"></video><div class="ot-paper"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div><span class="ot-foldw" aria-hidden="true"><span class="ot-fold"></span></span><svg class="ot-cplay" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3l16 9-16 9z"/></svg></div>':'<div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div>')+'<p class="ot-tease">“'+esc(t.p[0])+'</p>'+gave(t)+'<div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
     if(!t.video)return card;
     return '<div class="ot-flip" data-i="'+i+'"><div class="ot-fi">'+card+'<div class="ot-back" aria-hidden="true"><div class="ot-bvid"><video src="'+t.video+'" poster="'+(t.poster||'')+'" preload="none" muted loop playsinline></video><button type="button" class="ot-bplay" data-play="'+i+'" tabindex="-1" aria-label="Play the video with sound">'+PL+'<span>Play with sound</span></button></div><div class="ot-bfoot"><strong>'+esc(t.short||t.who)+'</strong><div class="ot-bbtns"><button type="button" class="ot-read" data-read="'+i+'" tabindex="-1">Read review</button><button type="button" class="ot-unflip" tabindex="-1" aria-label="Turn the card back over">↺ Back</button></div></div></div></div></div>';
   }).join('')+'</div></div>';
@@ -155,7 +150,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var un=ev.target.closest('.ot-unflip');if(un){flip(un.closest('.ot-flip'),false);return;}
     var c=ev.target.closest('.ot-card');if(!c)return;
     if(c.hasAttribute('data-flip'))flip(c.closest('.ot-flip'),true);else show(+c.getAttribute('data-i'));});
-  var peels=[].slice.call(s.querySelectorAll('.ot-peel video'));
+  var peels=[].slice.call(s.querySelectorAll('.ot-lv'));
   function pv(v,on){if(on){if(!v.src)v.src=v.getAttribute('data-src');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();}
   if('IntersectionObserver' in window){var pio=new IntersectionObserver(function(es){es.forEach(function(en){pv(en.target,en.isIntersecting)})},{rootMargin:'100px'});peels.forEach(function(v){pio.observe(v)});}
   window.addEventListener('resize',function(){[].forEach.call(s.querySelectorAll('.ot-flip.on'),function(f){flipH(f,true)})});
