@@ -99,6 +99,8 @@ section.page-section.orcha-svc .osv-t{font-family:"Sansita",sans-serif;font-weig
 section.page-section.orcha-svc .osv-d{font-size:clamp(13px,1.05vw,15.5px);line-height:1.45;margin:0 0 clamp(12px,1.4vw,20px);color:rgba(244,243,232,.9)}
 section.page-section.orcha-svc .osv-x{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(244,243,232,.4);padding-top:12px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:color .25s,border-color .25s}section.page-section.orcha-svc .osv-x svg{width:20px;height:20px;transition:transform .3s}
 @media (hover:hover){section.page-section.orcha-svc .fe-block:hover{box-shadow:0 0 0 2px #ebfc72,0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block:hover img.osv-p{transform:scale(1.06)}section.page-section.orcha-svc .fe-block:hover .osv-x{color:#ebfc72;border-color:#ebfc72}section.page-section.orcha-svc .fe-block:hover .osv-t{color:#ebfc72}section.page-section.orcha-svc .fe-block:hover .osv-x svg{transform:translate(3px,-3px)}}
+/* a tapped card lights up the same way (phones have no pointer to hover with) */
+section.page-section.orcha-svc .fe-block.osv-lit{box-shadow:0 0 0 2px #ebfc72,0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block.osv-lit img.osv-p{transform:scale(1.06)}section.page-section.orcha-svc .fe-block.osv-lit .osv-x{color:#ebfc72;border-color:#ebfc72}section.page-section.orcha-svc .fe-block.osv-lit .osv-x svg{transform:translate(3px,-3px)}section.page-section.orcha-svc .fe-block.osv-lit .osv-t{color:#ebfc72}
 @media (max-width:767px){section.page-section.orcha-svc .fluid-engine{display:flex!important;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:26px 5vw 22px!important;scroll-padding-left:5vw}section.page-section.orcha-svc .fluid-engine::-webkit-scrollbar{display:none}section.page-section.orcha-svc .fe-block{flex:0 0 64vw;aspect-ratio:3/4;scroll-snap-align:start}section.page-section.orcha-svc .osv-t{font-size:24px;margin-bottom:8px}section.page-section.orcha-svc .osv-d{font-size:13.5px;margin-bottom:12px}section.page-section.orcha-svc .osv-x{font-size:12px;padding-top:10px}section.page-section.orcha-svc .osv{padding:16px}}
 @media (prefers-reduced-motion:reduce){section.page-section.orcha-svc .fe-block{opacity:1;transform:none;transition:none}}
 /* Trusted By: one still line of white logos under the Contact Us button in the top photo */
@@ -130,6 +132,12 @@ document.addEventListener('DOMContentLoaded',function(){
       // the photos without the printed words (Conor's own files, kept in img/cards) sit over the page's own picture, which stays in place for its click
       var ph=document.createElement('img');ph.className='osv-p';ph.alt='';ph.loading='lazy';ph.decoding='async';ph.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/cards/'+(i+1)+'.jpg';b.appendChild(ph);b.appendChild(o);});
     cs.classList.add('orcha-svc');
+    // a tap lights the card up straight away (a sideways swipe along the row does not)
+    bl.forEach(function(b){var t=0,sx=0,sy=0,mv=false;
+      b.addEventListener('touchstart',function(ev){var p=ev.touches[0];sx=p.clientX;sy=p.clientY;mv=false;clearTimeout(t);t=setTimeout(function(){b.classList.add('osv-lit')},70);},{passive:true});
+      b.addEventListener('touchmove',function(ev){var p=ev.touches[0];if(Math.abs(p.clientX-sx)>10||Math.abs(p.clientY-sy)>10){mv=true;clearTimeout(t);b.classList.remove('osv-lit');}},{passive:true});
+      var off=function(){clearTimeout(t);setTimeout(function(){b.classList.remove('osv-lit')},900);};
+      b.addEventListener('touchend',function(){if(mv){clearTimeout(t);return;}b.classList.add('osv-lit');off();},{passive:true});b.addEventListener('touchcancel',function(){clearTimeout(t);b.classList.remove('osv-lit');},{passive:true});});
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){cs.classList.add('orcha-svc-in');io.disconnect();}})},{threshold:.42});io.observe(cs);}else cs.classList.add('orcha-svc-in');
   })();
   // The top photo gives way to the Yahoo night video (no sound, looping) under a dark overlay. Visitors who have asked their device for less motion keep the photo.
