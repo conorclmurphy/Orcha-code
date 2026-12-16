@@ -216,6 +216,8 @@ document.addEventListener('DOMContentLoaded',function(){
         var tiles=logos.map(function(l){return '<div class="otb-t"><img loading="lazy" src="'+l.u+'?format=500w" alt="'+esc(l.alt)+'"></div>'}).join('');
         var w=document.createElement('div');w.id='orcha-trusted';w.innerHTML='<div class="otb-row">'+tiles+tiles+tiles+'</div>';
         car.style.display='none';car.parentNode.insertBefore(w,car.nextSibling);var tsec=w.closest&&w.closest('section');if(tsec)tsec.style.backgroundColor='#212e21';
+        // Trusted By sits straight under the top photo, above the four service cards, so visitors see it without scrolling down
+        if(tsec&&tsec.classList.contains('page-section')){var top1=document.querySelector('main#page section.page-section');if(top1&&top1!==tsec&&top1.nextElementSibling!==tsec&&top1.parentNode===tsec.parentNode){var z1=top1.nextElementSibling;top1.parentNode.insertBefore(tsec,z1);try{var za=getComputedStyle(z1).zIndex,zb=getComputedStyle(tsec).zIndex;if(za!=='auto'&&zb!=='auto'&&+zb<+za){tsec.style.zIndex=za;z1.style.zIndex=zb;}}catch(x){}}}
         var row=w.firstChild,hold=0,pos=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
         var third=function(){return row.scrollWidth/3};
         var wait=function(){hold=Date.now()+2500};
