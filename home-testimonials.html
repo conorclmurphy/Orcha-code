@@ -252,6 +252,8 @@ document.addEventListener('DOMContentLoaded',function(){
         var hero1=document.querySelector('main#page section.page-section');
         if(hero1&&tsec&&tsec!==hero1&&tsec.classList.contains('page-section')){
           var line=document.createElement('div');line.id='orcha-tline';line.innerHTML='<span class="otl-l">Trusted by</span><div class="otl-r"></div>';
+          // Yahoo is added here (its logo file is kept with this code) unless a Yahoo logo has been added in the page editor
+          if(!logos.some(function(l){return /yahoo/i.test(l.u+' '+l.alt)}))logos.unshift({u:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-testimonial-yahoo.png',alt:'Yahoo'});
           logos.forEach(function(l){var slot=document.createElement('img');slot.alt=l.alt||'';slot.hidden=true;line.lastChild.appendChild(slot);
             var im=new Image();im.crossOrigin='anonymous';
             im.onload=function(){try{var W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0);
