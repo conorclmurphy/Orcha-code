@@ -82,10 +82,19 @@
 #orcha-testimonials .ot-gave em,#orcha-tlb .ot-gave em{font-style:normal;color:rgba(244,243,232,.45);margin:0 2px}
 #orcha-tlb .ot-gave{margin-top:4px}
 @media (max-width:640px){#orcha-testimonials .ot-gave{font-size:13.5px}}
+/* shimmering Orcha logo on the testimonial videos (the same mark the musician and venue videos carry) */
+.ot-wm{position:absolute;right:12px;bottom:66px;width:34px;height:35px;z-index:2;pointer-events:none;background:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;opacity:.9;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.ot-wm:after{content:"";position:absolute;inset:0;-webkit-mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;background:linear-gradient(115deg,transparent 34%,#ebfc72 50%,transparent 66%) 0 0/300% 100% no-repeat;filter:drop-shadow(0 0 3px rgba(235,252,114,.55));animation:otWmShine 10s ease-in-out infinite}
+#orcha-testimonials .ot-logo .ot-wm{right:7px;bottom:7px;width:20px;height:21px;z-index:auto}
+@keyframes otWmShine{0%{background-position:100% 0}25%,100%{background-position:0 0}}@media (prefers-reduced-motion:reduce){.ot-wm:after{animation:none;opacity:0}}
+/* the part with the four service cards is cream */
+section.page-section.orcha-cream{--orcha-ov-bg:#f4f3e8!important}section.page-section.orcha-cream>.section-border{background-color:#f4f3e8}section.page-section.orcha-cream>.section-border>.section-background{background-color:#f4f3e8!important}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   if(location.pathname!=='/'&&location.pathname!=='/home')return;
+  // the part with the four service cards is cream (see the styles above)
+  var ks=document.querySelectorAll('main#page section.page-section');if(ks.length>2&&ks[1])ks[1].classList.add('orcha-cream');
   var e=document.getElementById('enquiremain');
   if(!e||document.getElementById('orcha-testimonials'))return;
   var IMG='https://images.squarespace-cdn.com/content/v1/6a731d922765f009f402b3fd/';
@@ -109,7 +118,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var s=document.createElement('section');s.id='orcha-testimonials';
   s.innerHTML='<div class="ot-wrap"><h2>Testimonials</h2><div class="ot-grid">'+T.map(function(t,i){
     var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5l15 8.5-15 8.5z"/></svg>';
-    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-play="'+i+'" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'>'+(t.video?'<div class="ot-logo"><video class="ot-lv" data-src="'+t.video+'" poster="'+(t.poster||'')+'" muted loop playsinline preload="none" aria-hidden="true"></video><div class="ot-paper"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div><span class="ot-foldw" aria-hidden="true"><span class="ot-fold"></span></span><svg class="ot-cplay" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3l16 9-16 9z"/></svg></div>':'<div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div>')+'<p class="ot-tease">“'+esc(t.p[0])+'</p>'+gave(t)+'<div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
+    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-play="'+i+'" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'>'+(t.video?'<div class="ot-logo"><video class="ot-lv" data-src="'+t.video+'" poster="'+(t.poster||'')+'" muted loop playsinline preload="none" aria-hidden="true"></video><i class="ot-wm" aria-hidden="true"></i><div class="ot-paper"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div><span class="ot-foldw" aria-hidden="true"><span class="ot-fold"></span></span><svg class="ot-cplay" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3l16 9-16 9z"/></svg></div>':'<div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div>')+'<p class="ot-tease">“'+esc(t.p[0])+'</p>'+gave(t)+'<div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
     return card;
   }).join('')+'</div><div class="ot-sdots" aria-hidden="true">'+T.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></div>';
   s.insertAdjacentHTML('beforeend','<svg class="ot-div" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 C0,0 .25,1 .5,1 S1,0 1,0 Z" fill="#212e21"/><path d="M0,0 C0,0 .25,1 .5,1 S1,0 1,0" fill="none" stroke="#ebfc72" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>');
@@ -125,7 +134,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function hide(){lb.hidden=true;document.documentElement.style.overflow='';}
   // full player (like the musician pages): opens at the video's own shape, tall or wide, with sound
   var vp=document.createElement('div');vp.id='orcha-tvp';vp.hidden=true;vp.setAttribute('role','dialog');vp.setAttribute('aria-modal','true');vp.setAttribute('aria-label','Event video');
-  vp.innerHTML='<button type="button" class="ot-vx" aria-label="Close">&times;</button><div class="ot-vbox"><video playsinline controls></video><div class="ot-vrev" hidden><div class="ot-vrin"></div></div></div><div class="ot-vcap"><strong></strong><button type="button" class="ot-vread">Read review</button></div>';
+  vp.innerHTML='<button type="button" class="ot-vx" aria-label="Close">&times;</button><div class="ot-vbox"><video playsinline controls></video><i class="ot-wm" aria-hidden="true"></i><div class="ot-vrev" hidden><div class="ot-vrin"></div></div></div><div class="ot-vcap"><strong></strong><button type="button" class="ot-vread">Read review</button></div>';
   document.body.appendChild(vp);
   var vpv=vp.querySelector('video'),vpAt=0;
   var vbox=vp.querySelector('.ot-vbox'),vpFrom=null;
