@@ -68,18 +68,14 @@
 #orcha-testimonials .ot-logo{position:relative}
 /* Video cards: the corner of the white logo panel curls back to show the event video playing underneath; it lifts further on hover */
 @property --c{syntax:'<length>';inherits:true;initial-value:0px}
-#orcha-testimonials .ot-card[data-play] .ot-logo{position:relative;padding:0;background:#0c120c;--c:54px;overflow:hidden;transition:--c 2.2s cubic-bezier(.45,0,.2,1);animation:otCurl 11s ease-in-out 1.5s infinite}
-#orcha-testimonials .ot-card[data-play]:hover .ot-logo{--c:560px;animation:none}
+#orcha-testimonials .ot-card[data-play] .ot-logo{position:relative;padding:0;background:#0c120c;--c:54px;overflow:hidden}
 #orcha-testimonials .ot-lv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #orcha-testimonials .ot-paper{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;clip-path:polygon(var(--c) 0,100% 0,100% 100%,0 100%,0 var(--c))}
 #orcha-testimonials .ot-paper img{max-width:min(100%,260px);max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 #orcha-testimonials .ot-foldw{position:absolute;top:0;left:0;width:var(--c);height:var(--c);filter:drop-shadow(4px 5px 5px rgba(0,0,0,.35));pointer-events:none}
 #orcha-testimonials .ot-fold{display:block;width:100%;height:100%;clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#cfcfc6 0%,#f4f4ef 22%,#e2e2da 60%,#b9b9ae 100%)}
 #orcha-testimonials .ot-cplay{position:absolute;top:9px;left:11px;width:13px;height:13px;color:#ebfc72;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));}
-@keyframes otCurl{0%,30%,100%{--c:54px}52%,74%{--c:560px}}
-@media (max-width:640px){#orcha-testimonials .ot-card[data-play] .ot-logo{--c:44px;animation-name:otCurlS}#orcha-testimonials .ot-card[data-play]:hover .ot-logo{--c:44px;animation:otCurlS 11s ease-in-out 1.5s infinite}#orcha-testimonials .ot-paper{padding:12px}#orcha-testimonials .ot-cplay{top:7px;left:8px;width:11px;height:11px}}
-@keyframes otCurlS{0%,30%,100%{--c:44px}52%,74%{--c:480px}}
-@media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-card[data-play] .ot-logo{animation:none;transition:none}}
+@media (max-width:640px){#orcha-testimonials .ot-card[data-play] .ot-logo{--c:44px}#orcha-testimonials .ot-paper{padding:12px}#orcha-testimonials .ot-cplay{top:7px;left:8px;width:11px;height:11px}}
 /* what we provided on the night */
 #orcha-testimonials .ot-gave,#orcha-tlb .ot-gave{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#f4f3e8;line-height:1.35}
 #orcha-testimonials .ot-gave svg,#orcha-tlb .ot-gave svg{flex:none;width:16px;height:16px;color:#ebfc72}
@@ -160,6 +156,39 @@ document.addEventListener('DOMContentLoaded',function(){
   // phone swipe dots follow the card in view
   var grid=s.querySelector('.ot-grid'),sd=[].slice.call(s.querySelectorAll('.ot-sdots i'));
   grid.addEventListener('scroll',function(){var cs=grid.children,best=0,bd=1e9,mid=grid.scrollLeft+grid.clientWidth/2;for(var k=0;k<cs.length;k++){var d=Math.abs(cs[k].offsetLeft+cs[k].offsetWidth/2-mid);if(d<bd){bd=d;best=k;}}sd.forEach(function(x,k){x.classList.toggle('on',k===best)});},{passive:true});
+  // The corner peel is run from here rather than left to the browser's own animation, so it rolls back every time the pointer goes over a card
+  // and lays flat again when it leaves. Left alone, each card still peels open and closed by itself every few seconds.
+  (function(){
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var mouse=window.matchMedia&&matchMedia('(hover:hover)').matches;
+    [].slice.call(s.querySelectorAll('.ot-card[data-play]')).forEach(function(card){
+      var logo=card.querySelector('.ot-logo'),cur=0,raf=0,idle=0,hov=false;
+      function rest(){return window.innerWidth<=640?44:54}
+      function full(){return Math.ceil(logo.offsetWidth+logo.offsetHeight)+24}
+      function set(v){cur=v;logo.style.setProperty('--c',v.toFixed(1)+'px')}
+      function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+      function go(to,ms){
+        cancelAnimationFrame(raf);
+        var from=cur,span=Math.max(1,full()-rest()),dur=Math.max(250,ms*Math.min(1,Math.abs(to-from)/span)),t0=0;
+        if(still||Math.abs(to-from)<1){set(to);return;}
+        raf=requestAnimationFrame(function tick(now){if(!t0)t0=now;var k=Math.min(1,(now-t0)/dur);set(from+(to-from)*ease(k));raf=k<1?requestAnimationFrame(tick):0;});
+      }
+      function loop(wait){
+        clearTimeout(idle);if(still)return;
+        idle=setTimeout(function(){
+          if(hov)return;
+          go(full(),2400);
+          idle=setTimeout(function(){if(hov)return;go(rest(),2800);loop(2800+3300);},2400+2400);
+        },wait);
+      }
+      set(rest());loop(1500+3300);
+      if(mouse){
+        card.addEventListener('pointerenter',function(ev){if(ev.pointerType&&ev.pointerType!=='mouse')return;hov=true;clearTimeout(idle);go(full(),1500);});
+        card.addEventListener('pointerleave',function(){if(!hov)return;hov=false;go(rest(),1500);loop(1500+3300);});
+      }
+      window.addEventListener('resize',function(){if(!hov&&!raf&&cur<60)set(rest());});
+    });
+  })();
   var peels=[].slice.call(s.querySelectorAll('.ot-lv'));
   function pv(v,on){if(on){if(!v.src)v.src=v.getAttribute('data-src');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();}
   if('IntersectionObserver' in window){var pio=new IntersectionObserver(function(es){es.forEach(function(en){pv(en.target,en.isIntersecting)})},{rootMargin:'100px'});peels.forEach(function(v){pio.observe(v)});}
@@ -192,4 +221,137 @@ document.addEventListener('DOMContentLoaded',function(){
     }
   }catch(x){}
 });
+/* Home page: each part of the page rolls up over the one before it, led by its lime curved line (the same effect as the Wedding Day 2 home page).
+   The photo stays where it is while the next part slides up over it; when that part reaches the top it stays too, and so on down to the enquiry form.
+   It uses the browser's own "sticky" positioning, so nothing runs while scrolling. To see the page without it, add ?stack=off to the address. */
+(function () {
+  if (window.orchaStack) return;
+  window.orchaStack = true;
+  if (location.pathname !== '/' && location.pathname !== '/home') return;
+  if (/[?&]stack=off\b/.test(location.search)) return;
+  if (window.top !== window.self && !/[?&]stack=on\b/.test(location.search)) return; // not inside the Squarespace editor
+  if (!window.CSS || !CSS.supports || !CSS.supports('top', 'min(0px, calc(100svh - 10px))') || !window.IntersectionObserver) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var st = document.createElement('style');
+  st.id = 'orcha-stack-css';
+  st.textContent = '.orcha-st-line,.orcha-st-mark,.orcha-st-bg{display:none}'
+    // a part taller than the screen scrolls until its end is in view, then stays; a shorter one stays as soon as it reaches the top
+    + 'html.orcha-stack-on .orcha-st{position:-webkit-sticky!important;position:sticky!important;top:min(0px,calc(100svh - var(--orcha-st-h,0px)))!important}'
+    + 'html.orcha-stack-on .orcha-z1{z-index:2!important}html.orcha-stack-on .orcha-z2{z-index:4!important}html.orcha-stack-on .orcha-z3{z-index:6!important}html.orcha-stack-on .orcha-z4{z-index:8!important}html.orcha-stack-on .orcha-z5{z-index:10!important}html.orcha-stack-on .orcha-z6{z-index:12!important}'
+    // the top edge of each part is cut to the shape of the lime line above it, and carries that line with it
+    + 'html.orcha-stack-on .orcha-ov>.section-border{background-color:transparent!important}'
+    + 'html.orcha-stack-on .orcha-ov>.section-border>.section-background,html.orcha-stack-on .orcha-ov>.orcha-st-bg>i{background-color:var(--orcha-ov-bg,transparent);-webkit-clip-path:var(--orcha-ov-clip);clip-path:var(--orcha-ov-clip)}'
+    + 'html.orcha-stack-on #orcha-testimonials.orcha-ov{background:transparent!important}'
+    + 'html.orcha-stack-on .orcha-ov>.orcha-st-bg{display:block;position:absolute;left:0;right:0;bottom:0;z-index:-1;pointer-events:none}html.orcha-stack-on .orcha-ov>.orcha-st-bg>i{display:block;position:absolute;left:0;top:0;width:100%;height:100%}'
+    + 'html.orcha-stack-on .orcha-ov>.orcha-st-line{display:block;position:absolute;left:0;width:100%;overflow:visible;z-index:6;pointer-events:none}'
+    + 'html.orcha-stack-on .orcha-st-src>.section-divider-display .section-divider-stroke,html.orcha-stack-on .orcha-st-src>.ot-div path[stroke]{visibility:hidden}'
+    + 'html.orcha-stack-on .orcha-st-mark{display:block;position:absolute;left:0;top:0;width:1px;height:100%;pointer-events:none}'
+    // a part that is completely covered is switched off so the phone is not drawing it for nothing
+    + 'html.orcha-stack-on .orcha-st.orcha-st-off{visibility:hidden}'
+    // the menu bar stays with the photo and is covered along with it
+    + 'html.orcha-stack-on main#page{z-index:auto!important}html.orcha-stack-on #header{position:fixed!important;z-index:3!important}html.orcha-stack-on body.header--menu-open #header{z-index:9999!important}';
+  document.head.appendChild(st);
+  var secs = [], obs = [], timer = 0, lab = null;
+  // the shape of a part's lime line, as points across the page: [how far across (0 to 1), how many pixels below the bottom of that part]
+  function curve(prev) {
+    var stroke = prev.querySelector('.section-divider-display .section-divider-stroke, .ot-div path[stroke]');
+    var svg = stroke && stroke.ownerSVGElement; if (!svg) return null;
+    var d = stroke.getAttribute('d') || '', i = d.lastIndexOf('M'); if (i < 0) return null;
+    var box = svg.getBoundingClientRect(), base = prev.getBoundingClientRect().bottom; if (!(box.height > 0)) return null;
+    if (!lab) { lab = document.createElementNS(NS, 'svg'); lab.setAttribute('width', '0'); lab.setAttribute('height', '0'); lab.setAttribute('aria-hidden', 'true'); lab.style.cssText = 'position:absolute;left:-9px;top:0;visibility:hidden;pointer-events:none'; document.body.appendChild(lab); }
+    var tmp = document.createElementNS(NS, 'path'), out = [];
+    tmp.setAttribute('d', d.slice(i)); lab.appendChild(tmp);
+    try {
+      var L = tmp.getTotalLength(), N = 270;
+      for (var k = 0; k <= N; k++) { var p = tmp.getPointAtLength(L * k / N), last = out[out.length - 1]; if (!last || p.x > last[0] + 1e-5) out.push([p.x, box.top + p.y * box.height - base]); }
+    } catch (e) { out = []; }
+    lab.removeChild(tmp);
+    var cs = window.getComputedStyle(stroke);
+    return out.length > 1 ? { pts: out, stroke: cs.stroke && cs.stroke !== 'none' ? cs.stroke : '#ebfc72', width: parseFloat(cs.strokeWidth) || 2 } : null;
+  }
+  // keep only the stretch of the line between two sides
+  function cut(p, a, b) {
+    var out = [];
+    for (var i = 0; i < p.length - 1; i++) {
+      var p0 = p[i], p1 = p[i + 1], dx = p1[0] - p0[0];
+      if (dx <= 0 || p1[0] < a || p0[0] > b) continue;
+      var q0 = p0[0] < a ? [a, p0[1] + (p1[1] - p0[1]) * (a - p0[0]) / dx] : p0;
+      var q1 = p1[0] > b ? [b, p0[1] + (p1[1] - p0[1]) * (b - p0[0]) / dx] : p1;
+      if (!out.length) out.push(q0);
+      out.push(q1);
+    }
+    return out.length > 1 ? out : null;
+  }
+  function r2(n) { return Math.round(n * 100) / 100; }
+  function layout() {
+    if (!secs.length) return;
+    var vh = window.innerHeight, i;
+    for (i = 0; i < secs.length - 1; i++) secs[i].style.setProperty('--orcha-st-h', secs[i].offsetHeight + 'px');
+    for (i = 1; i < secs.length; i++) {
+      var s = secs[i], prev = secs[i - 1], ok = false, sb = null, own = false, k;
+      for (k = 0; k < s.children.length; k++) { var cl = s.children[k].classList; if (cl.contains('section-border') || cl.contains('orcha-st-bg')) { sb = s.children[k]; own = cl.contains('orcha-st-bg'); } }
+      var c = curve(prev), p = c && cut(c.pts, -0.01, 1.01);
+      if (p) {
+        var ys = p.map(function (q) { return q[1]; }), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), D = y1 - y0;
+        if (D > 1 && D < 200) {
+          // the testimonials part is not a Squarespace section, so it is given a background layer of its own that can be cut to shape
+          if (!sb && s.id === 'orcha-testimonials') { sb = document.createElement('span'); sb.className = 'orcha-st-bg'; sb.setAttribute('aria-hidden', 'true'); sb.appendChild(document.createElement('i')); s.insertBefore(sb, s.firstChild); own = true; if (!s.orchaBg) s.orchaBg = window.getComputedStyle(s).backgroundColor; }
+          if (sb) {
+            var up;
+            if (own) { up = Math.min(0, Math.floor(y0) - 2); sb.style.top = up + 'px'; }
+            else up = sb.getBoundingClientRect().top - s.getBoundingClientRect().top; // how far the background starts above the part (negative)
+            // the part's own colour sits on a layer that cannot be cut to shape, so it is moved onto the one that can
+            if (!s.orchaBg) s.orchaBg = window.getComputedStyle(sb).backgroundColor || 'transparent';
+            s.style.setProperty('--orcha-ov-bg', s.orchaBg);
+            var wide = cut(c.pts, -0.5, 1.5) || p;
+            s.style.setProperty('--orcha-ov-clip', 'polygon(' + wide.map(function (q) { return r2(q[0] * 100) + '% ' + r2(q[1] - up) + 'px'; }).join(',') + ',150% 100%,-50% 100%)');
+            var line = s.querySelector('.orcha-st-line');
+            if (!line) {
+              line = document.createElementNS(NS, 'svg');
+              line.setAttribute('class', 'orcha-st-line'); line.setAttribute('viewBox', '0 0 1 1'); line.setAttribute('preserveAspectRatio', 'none'); line.setAttribute('aria-hidden', 'true');
+              var path = document.createElementNS(NS, 'path');
+              path.setAttribute('fill', 'none'); path.setAttribute('vector-effect', 'non-scaling-stroke');
+              line.appendChild(path); s.appendChild(line);
+            }
+            var pe = line.firstChild;
+            pe.setAttribute('stroke', c.stroke); pe.setAttribute('stroke-width', c.width);
+            pe.setAttribute('d', p.map(function (q, n) { return (n ? 'L' : 'M') + Math.round(q[0] * 1000) / 1000 + ',' + Math.round((q[1] - y0) / D * 1000) / 1000; }).join(' '));
+            line.style.top = r2(y0) + 'px'; line.style.height = r2(D) + 'px';
+            ok = true;
+          }
+        }
+      }
+      s.classList.toggle('orcha-ov', ok); prev.classList.toggle('orcha-st-src', ok);
+    }
+    // switch a part off once the part two below it has rolled well up over the one in between (so it is long out of sight), and back on before it can show again
+    obs.forEach(function (o) { o.disconnect(); }); obs = [];
+    for (i = 0; i < secs.length - 2; i++) (function (hide, mid, mark) {
+      var T = Math.min(mid.offsetHeight, vh) - 140;
+      if (!mark || T < 80) { hide.classList.remove('orcha-st-off'); return; }
+      var o = new IntersectionObserver(function (en) { hide.classList.toggle('orcha-st-off', en[en.length - 1].isIntersecting); }, { rootMargin: '0px 0px -' + Math.round(vh - T) + 'px 0px' });
+      o.observe(mark); obs.push(o);
+    })(secs[i], secs[i + 1], secs[i + 2].querySelector('.orcha-st-mark'));
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(layout, 120); }
+  function start() {
+    var art = document.querySelector('#page-regions, main#page');
+    var list = art ? [].slice.call(art.querySelectorAll('section.page-section, #orcha-testimonials')) : [];
+    if (list.length < 2 || list.length > 6) return list.length > 6;
+    if (document.readyState === 'loading') return false;
+    secs = list;
+    secs.forEach(function (s, i) {
+      s.classList.add('orcha-z' + (i + 1));
+      if (i < secs.length - 1) s.classList.add('orcha-st');
+      if (i > 1) { var mk = document.createElement('span'); mk.className = 'orcha-st-mark'; mk.setAttribute('aria-hidden', 'true'); s.appendChild(mk); }
+    });
+    document.documentElement.classList.add('orcha-stack-on');
+    layout();
+    window.addEventListener('resize', soon);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(soon); secs.forEach(function (s) { ro.observe(s); }); }
+    [600, 1500, 3500].forEach(function (ms) { setTimeout(layout, ms); });
+    return true;
+  }
+  function boot() { var n = 0, t = setInterval(function () { if (start() || ++n > 20) clearInterval(t); }, 300); if (start()) clearInterval(t); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
 </script>
