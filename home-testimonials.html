@@ -104,7 +104,7 @@ section.page-section.orcha-svc .osv-x{display:flex;align-items:center;justify-co
 /* Trusted By: one still line of white logos under the Contact Us button in the top photo */
 #orcha-tline{grid-area:9/1/10/-1;position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:clamp(12px,1.8vw,26px);min-width:0}
 #orcha-tline .otl-l{font:700 11px/1 "Nunito Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,243,232,.85)}
-#orcha-tline .otl-r{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px clamp(20px,2.8vw,42px);max-width:1080px}
+#orcha-tline .otl-r{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px clamp(16px,2.2vw,34px);max-width:min(96vw,1340px)}
 #orcha-tline .otl-r img{display:block;height:calc(var(--h,26) * 1px);width:auto;object-fit:contain;opacity:.93;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}#orcha-tline .otl-r img[hidden]{display:none}
 @media (max-width:767px){#orcha-tline{grid-area:12/1/13/-1;gap:9px;margin-top:14px}#orcha-tline .otl-l{font-size:10px}#orcha-tline .otl-r{gap:10px 18px}#orcha-tline .otl-r img{height:calc(var(--h,26) * .62px)}}
 </style>
@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded',function(){
               if(x1<=x0||y1<=y0)return;x.putImageData(d,0,0);
               var o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
               // each logo is given a height to suit its shape, so wide and compact logos look about the same size
-              slot.style.setProperty('--h',Math.max(17,Math.min(40,Math.sqrt(3100/(o.width/o.height)))).toFixed(1));slot.src=o.toDataURL('image/png');slot.hidden=false;}catch(er){}};
+              slot.style.setProperty('--h',Math.max(16,Math.min(38,Math.sqrt(2700/(o.width/o.height)))).toFixed(1));slot.src=o.toDataURL('image/png');slot.hidden=false;}catch(er){}};
             im.src=l.u+'?format=500w';});
           (hero1.querySelector('.fluid-engine')||hero1).appendChild(line);tsec.style.display='none';}
         var row=w.firstChild,hold=0,pos=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
