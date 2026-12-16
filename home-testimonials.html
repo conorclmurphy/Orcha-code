@@ -2,9 +2,9 @@
 <style>
 #orcha-testimonials{background:#212e21;padding:clamp(40px,6vw,80px) clamp(18px,5vw,64px);font-family:"Nunito Sans",sans-serif;color:#f4f3e8;position:relative;z-index:1}
 #orcha-testimonials *,#orcha-tlb *{box-sizing:border-box}
-#orcha-testimonials .ot-wrap{max-width:860px;margin:0 auto}
+#orcha-testimonials .ot-wrap{max-width:1080px;margin:0 auto}
 #orcha-testimonials h2{font-family:"Sansita",sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,48px);line-height:1.1;color:#ebfc72;text-align:center;margin:0 0 clamp(22px,3.4vw,36px)}
-#orcha-testimonials .ot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+#orcha-testimonials .ot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}@media (max-width:900px) and (min-width:641px){#orcha-testimonials .ot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #orcha-testimonials .ot-card{font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:14px;padding:16px;margin:0;border-radius:20px;background:rgba(244,243,232,.05);border:1px solid rgba(235,252,114,.28);transition:border-color .2s,transform .2s,background .2s}
 #orcha-testimonials .ot-card:hover{border-color:#ebfc72;background:rgba(244,243,232,.09);transform:translateY(-2px)}
 #orcha-testimonials .ot-logo{height:120px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
@@ -42,6 +42,38 @@
 /* Review viewer on phones: swipe between reviews (dots show where you are), no arrow buttons */
 #orcha-tlb .ot-dots{display:none}
 @media (max-width:820px){#orcha-tlb .ot-arr,#orcha-tlb .ot-count{display:none}#orcha-tlb{padding-bottom:52px}#orcha-tlb .ot-dots{display:flex;gap:8px;align-items:center;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:13px;color:rgba(244,243,232,.8)}#orcha-tlb .ot-dots i{width:8px;height:8px;border-radius:50%;background:rgba(244,243,232,.35)}#orcha-tlb .ot-dots i.on{background:#ebfc72;width:22px;border-radius:99px}#orcha-tlb .ot-dots span{margin-left:6px}}
+/* Flip card: the front is the usual review card; tapping it turns the card over to play the event video */
+#orcha-testimonials .ot-flip{position:relative;perspective:1400px;transition:height .45s ease}
+#orcha-testimonials .ot-fi{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+#orcha-testimonials .ot-flip.on .ot-fi{transform:rotateY(180deg)}
+#orcha-testimonials .ot-flip .ot-card{width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#orcha-testimonials .ot-back{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:20px;background:#182218;border:1px solid #ebfc72;box-shadow:0 0 34px rgba(235,252,114,.18);transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#orcha-testimonials .ot-bvid{position:relative;flex:1;min-height:0;border-radius:12px;overflow:hidden;background:#000}
+#orcha-testimonials .ot-bvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#orcha-testimonials .ot-bplay{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:#f4f3e8;font:inherit;font-size:13px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+#orcha-testimonials .ot-bplay svg{box-sizing:content-box;width:22px;height:22px;padding:17px 15px 17px 19px;border-radius:50%;background:rgba(235,252,114,.92);color:#212e21;box-shadow:0 0 0 6px rgba(235,252,114,.25);transition:transform .2s}
+#orcha-testimonials .ot-bplay:hover svg{transform:scale(1.08)}
+#orcha-tvp{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 14px 20px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:"Nunito Sans",sans-serif}
+#orcha-tvp[hidden]{display:none}
+#orcha-tvp video{display:block;max-width:min(92vw,1100px);max-height:calc(100dvh - 140px);width:auto;height:auto;border-radius:14px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#orcha-tvp .ot-vx{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;color:#f4f3e8;background:rgba(0,0,0,.45);border:1px solid rgba(244,243,232,.35)}
+#orcha-tvp .ot-vx:hover{background:rgba(235,252,114,.25);border-color:#ebfc72}
+#orcha-tvp .ot-vcap{display:flex;align-items:center;gap:14px;color:#f4f3e8;font-size:14px}
+#orcha-tvp .ot-vcap strong{font-family:"Sansita",sans-serif;font-size:18px;color:#ebfc72}
+#orcha-tvp .ot-vcap button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;padding:7px 14px;border:0;background:#ebfc72;color:#212e21}
+#orcha-testimonials .ot-bfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#orcha-testimonials .ot-bfoot strong{font-family:"Sansita",sans-serif;font-weight:700;font-size:17px;color:#ebfc72;line-height:1.2}
+#orcha-testimonials .ot-bbtns{display:flex;gap:8px;flex:none}
+#orcha-testimonials .ot-bbtns button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;padding:7px 13px;white-space:nowrap;border:1px solid #ebfc72;background:transparent;color:#ebfc72;transition:background .2s,color .2s}
+#orcha-testimonials .ot-bbtns button.ot-read{background:#ebfc72;color:#212e21}
+#orcha-testimonials .ot-bbtns button:hover{background:#ebfc72;color:#212e21}
+#orcha-testimonials .ot-logo{position:relative}
+#orcha-testimonials .ot-watch{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;border-radius:999px;background:#212e21;color:#ebfc72;font-size:12.5px;font-weight:700;letter-spacing:.02em;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+#orcha-testimonials .ot-watch i{width:20px;height:20px;border-radius:50%;background:#ebfc72;display:grid;place-items:center;animation:otPulse 2.2s ease-in-out infinite}
+#orcha-testimonials .ot-watch svg{width:9px;height:9px;margin-left:2px;color:#212e21}
+@keyframes otPulse{0%,100%{box-shadow:0 0 0 0 rgba(235,252,114,.55)}60%{box-shadow:0 0 0 8px rgba(235,252,114,0)}}
+@media (max-width:640px){#orcha-testimonials .ot-watch{left:auto;right:-6px;bottom:-6px;padding:4px;font-size:0;gap:0}#orcha-testimonials .ot-watch i{width:22px;height:22px}#orcha-testimonials .ot-bfoot strong{font-size:15px}}
+@media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-fi{transition:none}#orcha-testimonials .ot-watch i{animation:none}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -50,12 +82,15 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!e||document.getElementById('orcha-testimonials'))return;
   var IMG='https://images.squarespace-cdn.com/content/v1/6a731d922765f009f402b3fd/';
   var T=[
+   {who:'Yahoo',short:'Yahoo',sub:'Event at Medley, Fleet Street',logo:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-testimonial-yahoo.png',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/yahoo-orcha.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/yahoo-orcha-poster.jpg',p:[
+    'Please pass on my thanks to everyone for last night. Everything was perfect, and I couldn’t be happier with how it all went.',
+    'I look forward to working with Orcha Events again.']},
    {who:'Executive Assistant, Arthur Cox',sub:'Summer party',logo:IMG+'a9213756-0d3c-475b-9103-09b18757c2bb/orcha-testimonial-arthur-cox.jpg?format=750w',p:[
     'I just wanted to drop you a note to say that our musician was absolutely amazing at our summer party. Everyone had a fantastic time, and the music was a huge hit with the group.',
     'The atmosphere was exactly what we had hoped for, and we received lots of positive feedback from attendees throughout the evening.',
     'Thank you also for all of your help in organising everything. The entire process was seamless from start to finish.',
     'We will definitely be in touch with you again for future events.']},
-   {who:'Operations Manager, Two Circles',sub:'Flagship event at the Guinness Storehouse',logo:IMG+'a79c468d-f015-43d2-959a-7c0d990f063a/orcha-testimonial-two-circles.jpg?format=500w',p:[
+   {who:'Operations Manager, Two Circles',short:'Two Circles',sub:'Flagship event at the Guinness Storehouse',logo:IMG+'a79c468d-f015-43d2-959a-7c0d990f063a/orcha-testimonial-two-circles.jpg?format=500w',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/two-circles-orcha.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/two-circles-orcha-poster.jpg',p:[
     'A few weeks ago, Orcha Events provided the entertainment for one of our flagship events at the Guinness Storehouse, attended by more than 500 guests. The traditional Irish band created a fantastic atmosphere. Following the band, Conor performed as a solo musician, and he was a huge hit with our guests. In fact, his performance proved so popular that one of the event spaces reached capacity as attendees gathered to watch!',
     'From the initial communication and planning through to the on-the-day logistics and performances themselves, Orcha Events were a pleasure to work with and exceeded our expectations. The combination of the traditional Irish band and Conor’s solo performance brought fantastic energy and variety to the event and played a big part in making the evening such a success.',
     'I wouldn’t hesitate to recommend Orcha Events for any event and look forward to working with them again in the future. Their professionalism, organisation and quality of entertainment made the entire experience seamless, and they delivered an unforgettable evening for our guests.']}
@@ -63,7 +98,10 @@ document.addEventListener('DOMContentLoaded',function(){
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var s=document.createElement('section');s.id='orcha-testimonials';
   s.innerHTML='<div class="ot-wrap"><h2>Testimonials</h2><div class="ot-grid">'+T.map(function(t,i){
-    return '<button type="button" class="ot-card" data-i="'+i+'" aria-label="Read the review from '+esc(t.who)+'"><div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div><p class="ot-tease">“'+esc(t.p[0])+'</p><div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more">Read review</span></div></button>';
+    var PL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5l15 8.5-15 8.5z"/></svg>';
+    var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-flip="1" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'><div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'">'+(t.video?'<span class="ot-watch"><i>'+PL+'</i>Watch the night</span>':'')+'</div><p class="ot-tease">“'+esc(t.p[0])+'</p><div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
+    if(!t.video)return card;
+    return '<div class="ot-flip" data-i="'+i+'"><div class="ot-fi">'+card+'<div class="ot-back" aria-hidden="true"><div class="ot-bvid"><video src="'+t.video+'" poster="'+(t.poster||'')+'" preload="none" muted loop playsinline></video><button type="button" class="ot-bplay" data-play="'+i+'" tabindex="-1" aria-label="Play the video with sound">'+PL+'<span>Play with sound</span></button></div><div class="ot-bfoot"><strong>'+esc(t.short||t.who)+'</strong><div class="ot-bbtns"><button type="button" class="ot-read" data-read="'+i+'" tabindex="-1">Read review</button><button type="button" class="ot-unflip" tabindex="-1" aria-label="Turn the card back over">↺ Back</button></div></div></div></div></div>';
   }).join('')+'</div></div>';
   e.parentNode.insertBefore(s,e);
   var AL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -75,7 +113,26 @@ document.addEventListener('DOMContentLoaded',function(){
     box.innerHTML='<div class="ot-logo"><img src="'+t.logo+'" alt="'+esc(t.who)+'"></div><div class="ot-mark" aria-hidden="true">“</div><blockquote>'+t.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</blockquote><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div>';
     box.scrollTop=0;cnt.textContent=(at+1)+' / '+T.length;dots.innerHTML=T.map(function(_,i){return '<i'+(i===at?' class="on"':'')+'></i>'}).join('')+'<span>Swipe for the next review</span>';lb.hidden=false;document.documentElement.style.overflow='hidden';}
   function hide(){lb.hidden=true;document.documentElement.style.overflow='';}
-  s.addEventListener('click',function(ev){var c=ev.target.closest('.ot-card');if(c)show(+c.getAttribute('data-i'));});
+  // flip cards: size the card for the video on the back, play it, and turn it back over
+  function flipH(f,on){var fr=f.querySelector('.ot-card'),w=f.offsetWidth;f.style.height=fr.offsetHeight+'px';if(on){var need=Math.round(w*9/16)+24+12+44;if(need>fr.offsetHeight)f.style.height=need+'px';}}
+  function flip(f,on){var v=f.querySelector('video'),bk=f.querySelector('.ot-back');flipH(f,on);f.classList.toggle('on',on);bk.setAttribute('aria-hidden',on?'false':'true');[].forEach.call(bk.querySelectorAll('button'),function(b){b.tabIndex=on?0:-1});f.querySelector('.ot-card').tabIndex=on?-1:0;
+    if(on){v.preload='auto';v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else{v.pause();setTimeout(function(){if(!f.classList.contains('on'))f.style.height='';},500);}}
+  // full player (like the musician pages): opens at the video's own shape, tall or wide, with sound
+  var vp=document.createElement('div');vp.id='orcha-tvp';vp.hidden=true;vp.setAttribute('role','dialog');vp.setAttribute('aria-modal','true');vp.setAttribute('aria-label','Event video');
+  vp.innerHTML='<button type="button" class="ot-vx" aria-label="Close">&times;</button><video playsinline controls></video><div class="ot-vcap"><strong></strong><button type="button" class="ot-vread">Read review</button></div>';
+  document.body.appendChild(vp);
+  var vpv=vp.querySelector('video'),vpAt=0;
+  function play(i){var t=T[i];vpAt=i;vpv.poster=t.poster||'';vpv.src=t.video;vpv.muted=false;vp.querySelector('strong').textContent=t.short||t.who;vp.hidden=false;document.documentElement.style.overflow='hidden';var pr=vpv.play();if(pr&&pr.catch)pr.catch(function(){});}
+  function vpHide(){vpv.pause();vpv.removeAttribute('src');vpv.load();vp.hidden=true;document.documentElement.style.overflow='';}
+  vp.addEventListener('click',function(ev){if(ev.target===vp||ev.target.closest('.ot-vx'))vpHide();else if(ev.target.closest('.ot-vread')){vpHide();show(vpAt);}});
+  document.addEventListener('keydown',function(ev){if(!vp.hidden&&ev.key==='Escape')vpHide();});
+  s.addEventListener('click',function(ev){
+    var rd=ev.target.closest('[data-read]');if(rd){var ff=ev.target.closest('.ot-flip.on');if(ff)flip(ff,false);show(+rd.getAttribute('data-read'));return;}
+    var pb=ev.target.closest('[data-play]');if(pb){var bv=pb.parentNode.querySelector('video');if(bv)bv.pause();play(+pb.getAttribute('data-play'));return;}
+    var un=ev.target.closest('.ot-unflip');if(un){flip(un.closest('.ot-flip'),false);return;}
+    var c=ev.target.closest('.ot-card');if(!c)return;
+    if(c.hasAttribute('data-flip'))flip(c.closest('.ot-flip'),true);else show(+c.getAttribute('data-i'));});
+  window.addEventListener('resize',function(){[].forEach.call(s.querySelectorAll('.ot-flip.on'),function(f){flipH(f,true)})});
   lb.addEventListener('click',function(ev){if(ev.target===lb||ev.target.closest('.ot-x'))hide();else if(ev.target.closest('.ot-prev'))show(at-1);else if(ev.target.closest('.ot-next'))show(at+1);});
   document.addEventListener('keydown',function(ev){if(lb.hidden)return;if(ev.key==='Escape')hide();else if(ev.key==='ArrowRight')show(at+1);else if(ev.key==='ArrowLeft')show(at-1);});
   var ts=null;
