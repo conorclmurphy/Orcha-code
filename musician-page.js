@@ -1877,7 +1877,7 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
     if (allVideos.length) {
       var setup = function () {
         allVideos.forEach(function (x, i) {
-          var el = root.querySelector('video[data-v="' + i + '"]'), src = x.mp4 || DATA.videoBase + x.id + '/playlist.m3u8';
+          var el = root.querySelector('video[data-v="' + i + '"]'), src = x.mp4 || (x.base || DATA.videoBase) + x.id + '/playlist.m3u8';
           if (!el || el.getAttribute('data-ready')) return;  // page re-drawn or already set up
           el.setAttribute('data-ready', '1');
           var wrap = el.parentNode, btn = wrap.querySelector('.vp-play');

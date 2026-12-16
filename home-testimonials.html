@@ -87,14 +87,10 @@
 .ot-wm:after{content:"";position:absolute;inset:0;-webkit-mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;background:linear-gradient(115deg,transparent 34%,#ebfc72 50%,transparent 66%) 0 0/300% 100% no-repeat;filter:drop-shadow(0 0 3px rgba(235,252,114,.55));animation:otWmShine 10s ease-in-out infinite}
 #orcha-testimonials .ot-logo .ot-wm{right:7px;bottom:7px;width:20px;height:21px;z-index:auto}
 @keyframes otWmShine{0%{background-position:100% 0}25%,100%{background-position:0 0}}@media (prefers-reduced-motion:reduce){.ot-wm:after{animation:none;opacity:0}}
-/* the part with the four service cards is cream */
-section.page-section.orcha-cream{--orcha-ov-bg:#f4f3e8!important}section.page-section.orcha-cream>.section-border{background-color:#f4f3e8}section.page-section.orcha-cream>.section-border>.section-background{background-color:#f4f3e8!important}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   if(location.pathname!=='/'&&location.pathname!=='/home')return;
-  // the part with the four service cards is cream (see the styles above)
-  var ks=document.querySelectorAll('main#page section.page-section');if(ks.length>2&&ks[1])ks[1].classList.add('orcha-cream');
   var e=document.getElementById('enquiremain');
   if(!e||document.getElementById('orcha-testimonials'))return;
   var IMG='https://images.squarespace-cdn.com/content/v1/6a731d922765f009f402b3fd/';
