@@ -106,11 +106,17 @@ section.page-section.orcha-svc .osv-x{display:flex;align-items:center;justify-co
 #orcha-tline .otl-l{font:700 11px/1 "Nunito Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,243,232,.85)}
 #orcha-tline .otl-r{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px clamp(16px,2.2vw,34px);max-width:min(96vw,1340px)}
 #orcha-tline .otl-r img{display:block;height:calc(var(--h,26) * 1px);width:auto;object-fit:contain;opacity:.93;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}#orcha-tline .otl-r img[hidden]{display:none}
-@media (max-width:767px){#orcha-tline{grid-area:12/1/13/-1;gap:9px;margin-top:14px}#orcha-tline .otl-l{font-size:10px}#orcha-tline .otl-r{gap:10px 18px}#orcha-tline .otl-r img{height:calc(var(--h,26) * .62px)}}
+@media (max-width:767px){#orcha-tline{grid-area:9/1/10/-1;gap:9px;margin-top:6px}#orcha-tline .otl-l{font-size:10px}#orcha-tline .otl-r{gap:10px 18px}#orcha-tline .otl-r img{height:calc(var(--h,26) * .62px)}}
 /* the top of the page plays the Yahoo night video silently on a loop under a dark overlay; the photo stays underneath until the video is running */
 .orcha-hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;z-index:1;pointer-events:none}
-.orcha-hs{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,16,10,.66),rgba(10,16,10,.52) 45%,rgba(10,16,10,.7));opacity:0;transition:opacity .9s;pointer-events:none}
+.orcha-hs{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,16,10,.6),rgba(10,16,10,.42) 45%,rgba(10,16,10,.62));opacity:0;transition:opacity .9s;pointer-events:none}
 .orcha-hv-on .orcha-hv,.orcha-hv-on .orcha-hs{opacity:1}
+/* phones: "Build your entertainment package" is a small button in the top right corner; tapping it opens the full box underneath */
+#orcha-pkchip{display:none}
+@media (max-width:767px){#orcha-pkchip{display:inline-flex;position:absolute;right:14px;z-index:7;align-items:center;gap:7px;margin:0;padding:9px 14px;border-radius:999px;border:1px solid rgba(235,252,114,.75);background:rgba(24,34,24,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ebfc72;font:700 12.5px/1 "Nunito Sans",sans-serif;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#orcha-pkchip svg{width:13px;height:13px;transition:transform .25s}#orcha-pkchip[aria-expanded="true"] svg{transform:rotate(45deg)}
+.fe-block.orcha-h-pk{position:absolute!important;right:4px;width:256px!important;height:94px!important;grid-area:auto!important;z-index:7;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transform-origin:100% 0;transition:opacity .25s,transform .25s,visibility .25s}
+.fe-block.orcha-h-pk.orcha-open{opacity:1;visibility:visible;transform:none}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -293,6 +299,28 @@ document.addEventListener('DOMContentLoaded',function(){
       }
     }
   }catch(x){}
+  // Phones: the "Build your entertainment package" box becomes a small button in the top right corner of the photo; tapping it opens the box underneath.
+  (function(){
+    var hero=document.querySelector('main#page section.page-section'),fe=hero&&hero.querySelector('.fluid-engine');if(!fe)return;
+    var pk=[].slice.call(fe.children).filter(function(b){return b.querySelector('.sqs-block-code')})[0];if(!pk)return;
+    pk.classList.add('orcha-h-pk');
+    var chip=document.createElement('button');chip.type='button';chip.id='orcha-pkchip';chip.setAttribute('aria-expanded','false');
+    chip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Build a package';
+    hero.appendChild(chip);
+    function open(on){pk.classList.toggle('orcha-open',on);chip.setAttribute('aria-expanded',on?'true':'false');}
+    function place(){
+      if(window.innerWidth>=768){pk.style.top='';fe.style.marginBottom='';open(false);return;}
+      var hd=document.getElementById('header'),top=(hd?Math.min(hd.offsetHeight,160):110)+2,hr=hero.getBoundingClientRect(),fr=fe.getBoundingClientRect();
+      chip.style.top=top+'px';pk.style.top=Math.round(top+44-(fr.top-hr.top))+'px';
+      // the rows the box used to fill are left empty at the bottom of the photo, so that space is taken back
+      fe.style.marginBottom='';var last=document.getElementById('orcha-tline')||fe.querySelector('.sqs-block-button');
+      if(last){var gap=fe.getBoundingClientRect().bottom-(last.closest('.fe-block')||last).getBoundingClientRect().bottom;if(gap>8)fe.style.marginBottom=-Math.round(gap-4)+'px';}
+    }
+    chip.addEventListener('click',function(ev){ev.stopPropagation();open(!pk.classList.contains('orcha-open'));});
+    document.addEventListener('click',function(ev){if(pk.classList.contains('orcha-open')&&!pk.contains(ev.target))open(false);});
+    var pt=0;window.addEventListener('resize',function(){clearTimeout(pt);pt=setTimeout(place,120);});
+    place();[500,1500,3500].forEach(function(ms){setTimeout(place,ms)});
+  })();
 });
 /* Home page: each part of the page rolls up over the one before it, led by its lime curved line (the same effect as the Wedding Day 2 home page).
    The photo stays where it is while the next part slides up over it; when that part reaches the top it stays too, and so on down to the enquiry form.
