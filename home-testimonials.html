@@ -87,64 +87,10 @@
 .ot-wm:after{content:"";position:absolute;inset:0;-webkit-mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;background:linear-gradient(115deg,transparent 34%,#ebfc72 50%,transparent 66%) 0 0/300% 100% no-repeat;filter:drop-shadow(0 0 3px rgba(235,252,114,.55));animation:otWmShine 10s ease-in-out infinite}
 #orcha-testimonials .ot-logo .ot-wm{right:7px;bottom:7px;width:20px;height:21px;z-index:auto}
 @keyframes otWmShine{0%{background-position:100% 0}25%,100%{background-position:0 0}}@media (prefers-reduced-motion:reduce){.ot-wm:after{animation:none;opacity:0}}
-/* The four service cards live inside the top photo as a fanned deck (a hand of cards) under the heading; their own part of the page is gone.
-   Computers: all four fanned out, the one pointed at lifts; Contact Us sits on the right under the package box.
-   Phones: the deck is a wheel - swipe it round, tap the middle card to open it; the package box sits top right. */
-section.page-section.orcha-cards-gone{display:none!important}
-.orcha-deck{position:relative;z-index:3;grid-area:7/3/9/25;min-width:0;align-self:start}
-.orcha-deck-in{position:relative;height:calc(var(--cw)*1.25 + 46px);--cw:clamp(140px,12.6vw,184px);--r:calc(var(--cw)*5.6);touch-action:pan-y;-webkit-user-select:none;user-select:none}
-.orcha-deck .fe-block.orcha-card{position:absolute!important;left:50%;top:6px;width:var(--cw)!important;height:calc(var(--cw)*1.25)!important;margin:0 0 0 calc(var(--cw)/-2)!important;grid-area:auto!important;border-radius:14px;overflow:hidden;border:2px solid rgba(235,252,114,.55);box-shadow:0 14px 30px rgba(0,0,0,.5);background:#182218;cursor:pointer;transform-origin:50% var(--r);transform:rotate(var(--a,0deg)) translateY(var(--lift,0px)) scale(var(--s,1));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;-webkit-tap-highlight-color:transparent}
-.orcha-deck.orcha-drag .fe-block.orcha-card{transition:box-shadow .3s,border-color .3s}
-.orcha-deck .orcha-card .sqs-block,.orcha-deck .orcha-card .sqs-block-content,.orcha-deck .orcha-card .fluid-image-component-root,.orcha-deck .orcha-card .fluid-image-animation-wrapper,.orcha-deck .orcha-card .fluid-image-container,.orcha-deck .orcha-card .js-content-mode-element-wrapper,.orcha-deck .orcha-card .js-content-mode-element{width:100%!important;height:100%!important;padding:0!important;margin:0!important}
-.orcha-deck .orcha-card img{width:100%!important;height:100%!important;object-fit:cover!important;pointer-events:none}
-@media (min-width:768px){section.orcha-hero-deck>.content-wrapper{padding-top:clamp(96px,8.2vw,132px)!important;padding-bottom:clamp(30px,3.4vw,52px)!important}
-.orcha-hero-deck .fe-block.orcha-h-btn{grid-area:7/22/9/26!important;align-self:start;z-index:4;height:58px!important;min-height:58px;margin-top:14px}.orcha-hero-deck .fe-block.orcha-h-btn .sqs-block,.orcha-hero-deck .fe-block.orcha-h-btn .sqs-block-content,.orcha-hero-deck .fe-block.orcha-h-btn .sqs-block-button-container{height:100%!important}
-.orcha-hero-deck .fe-block.orcha-h-pk{z-index:4}}
-@media (min-width:768px) and (hover:hover){.orcha-deck .fe-block.orcha-card:hover{--lift:-18px;--s:1.07;z-index:9!important;border-color:#ebfc72;box-shadow:0 22px 44px rgba(0,0,0,.6)}}
-@media (max-width:767px){.orcha-deck{grid-area:9/1/12/-1;margin:0 -6vw}.orcha-deck-in{--cw:40vw;--r:calc(var(--cw)*3.5);height:calc(var(--cw)*1.25 + 44px);overflow:hidden;overflow:clip}
-.orcha-deck .fe-block.orcha-card{border-radius:12px}
-.orcha-hero-deck .fe-block.orcha-h-pk{position:absolute!important;right:10px;width:250px!important;height:auto!important;grid-area:auto!important;transform:scale(.74);transform-origin:100% 0;z-index:5}
-section.orcha-hero-deck>.content-wrapper{padding-bottom:26px!important}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   if(location.pathname!=='/'&&location.pathname!=='/home')return;
-  // The four service cards move up into the top photo as a fanned deck (see the styles above). Each card keeps its own click, so they open what they always did.
-  (function(){
-    var S=document.querySelectorAll('main#page section.page-section');if(S.length<3)return;
-    var hero=S[0],cs=S[1],fe=hero.querySelector('.fluid-engine');
-    var cards=[].slice.call(cs.querySelectorAll('.fe-block'));
-    if(!fe||cards.length!==4||cs.querySelectorAll('.fe-block .sqs-block-image').length!==4)return;
-    var hb=[].slice.call(fe.children),btn=hb.filter(function(b){return b.querySelector('.sqs-block-button')})[0],pk=hb.filter(function(b){return b.querySelector('.sqs-block-code')})[0];
-    if(btn)btn.classList.add('orcha-h-btn');if(pk)pk.classList.add('orcha-h-pk');
-    var deck=document.createElement('div');deck.className='orcha-deck';var inn=document.createElement('div');inn.className='orcha-deck-in';deck.appendChild(inn);
-    cards.forEach(function(b){b.classList.add('orcha-card');inn.appendChild(b);});
-    fe.appendChild(deck);hero.classList.add('orcha-hero-deck');cs.classList.add('orcha-cards-gone');
-    var pos=0,raf=0,N=cards.length;
-    function phone(){return window.innerWidth<768}
-    function off(i){if(!phone())return i-(N-1)/2;var o=i-pos;return ((o+N/2)%N+N)%N-N/2;}
-    function draw(){var ph=phone(),st=ph?17:10;cards.forEach(function(b,i){var o=off(i),d=Math.abs(o);b.style.setProperty('--a',(o*st).toFixed(2)+'deg');
-      if(ph){b.style.zIndex=String(20-Math.round(d*4));b.style.opacity=d>1.5?'0':'1';b.style.visibility=d>1.5?'hidden':'';b.style.setProperty('--s',(1-Math.min(d,1)*.1).toFixed(3));}
-      else{b.style.zIndex='';b.style.opacity='';b.style.visibility='';b.style.removeProperty('--s');}});
-      // phones: the package box sits top right, under the menu button
-      if(pk){if(ph){var hd=document.getElementById('header'),top=(hd?Math.min(hd.offsetHeight,150):110)-6;pk.style.top=Math.round(top-(fe.getBoundingClientRect().top-hero.getBoundingClientRect().top))+'px';}else pk.style.top='';}}
-    function go(to,ms){cancelAnimationFrame(raf);var from=pos,t0=0;deck.classList.add('orcha-drag');raf=requestAnimationFrame(function tick(now){if(!t0)t0=now;var k=Math.min(1,(now-t0)/(ms||320)),e=1-Math.pow(1-k,3);pos=from+(to-from)*e;draw();if(k<1)raf=requestAnimationFrame(tick);else{pos=to;draw();deck.classList.remove('orcha-drag');}});}
-    var drag=null,dragged=0;
-    inn.addEventListener('pointerdown',function(ev){if(!phone()||(ev.pointerType==='mouse'&&ev.button))return;cancelAnimationFrame(raf);drag={x:ev.clientX,p:pos,t:Date.now(),lx:ev.clientX,lt:Date.now(),v:0,moved:false,id:ev.pointerId};});
-    inn.addEventListener('pointermove',function(ev){if(!drag||ev.pointerId!==drag.id)return;var dx=ev.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<8)return;
-      if(!drag.moved){drag.moved=true;deck.classList.add('orcha-drag');try{inn.setPointerCapture(ev.pointerId)}catch(x){}}
-      var w=cards[0].offsetWidth||150,now=Date.now();drag.v=(ev.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=ev.clientX;drag.lt=now;pos=drag.p-dx/w;draw();});
-    function end(ev){if(!drag||(ev&&ev.pointerId!==drag.id))return;var d=drag;drag=null;if(!d.moved)return;dragged=Date.now();var w=cards[0].offsetWidth||150;go(Math.round(pos-d.v*140/w),300);}
-    inn.addEventListener('pointerup',end);inn.addEventListener('pointercancel',end);
-    // phones: a swipe never opens a card, and tapping a side card brings it to the middle first
-    inn.addEventListener('click',function(ev){if(!phone())return;var c=ev.target.closest&&ev.target.closest('.orcha-card');
-      if(Date.now()-dragged<350){ev.stopPropagation();ev.preventDefault();return;}
-      if(c){var o=Math.round(off(cards.indexOf(c)));if(o!==0){ev.stopPropagation();ev.preventDefault();go(Math.round(pos)+o,320);}}},true);
-    var wt=0;window.addEventListener('resize',function(){clearTimeout(wt);wt=setTimeout(function(){if(!phone())pos=Math.round(pos);draw();},100);});
-    draw();[400,1200,3000].forEach(function(ms){setTimeout(draw,ms)});
-    // phones: a small nudge when the page opens shows the deck can be swiped
-    if(phone()&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){pos=.45;draw();setTimeout(function(){go(0,700)},1100);}
-  })();
   var e=document.getElementById('enquiremain');
   if(!e||document.getElementById('orcha-testimonials'))return;
   var IMG='https://images.squarespace-cdn.com/content/v1/6a731d922765f009f402b3fd/';
@@ -398,7 +344,6 @@ document.addEventListener('DOMContentLoaded',function(){
   function start() {
     var art = document.querySelector('#page-regions, main#page');
     var list = art ? [].slice.call(art.querySelectorAll('section.page-section, #orcha-testimonials')) : [];
-    list = list.filter(function (s) { return window.getComputedStyle(s).display !== 'none'; }); // the old cards part is hidden now that the cards sit in the top photo
     if (list.length < 2 || list.length > 6) return list.length > 6;
     if (document.readyState === 'loading') return false;
     secs = list;
