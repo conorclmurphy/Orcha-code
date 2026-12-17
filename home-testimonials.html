@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded',function(){
     (function(){var cw=hero.querySelector('.content-wrapper');if(!cw)return;var tk=false,last=-1,lh=-1;function up(){tk=false;var on=document.documentElement.classList.contains('orcha-stack-on'),o=on?Math.max(0,1-(window.pageYOffset||0)/(window.innerHeight*.3)):1;o=Math.round(o*50)/50;if(o!==last){last=o;cw.style.opacity=o;cw.style.pointerEvents=o<.3?'none':'';}var hd=document.querySelector('header#header'),ho=on?Math.max(0,Math.min(1,(hero.offsetHeight-40-(window.pageYOffset||0))/100)):1;ho=Math.round(ho*50)/50;if(hd&&ho!==lh){lh=ho;hd.style.opacity=ho;hd.style.pointerEvents=ho<.3?'none':'';}}window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up);}},{passive:true});window.addEventListener('resize',up);setTimeout(up,600);up();})();
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     var v=document.createElement('video');v.className='orcha-hv';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
-    v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'home-bg-phone-hq.mp4':'home-bg.mp4');
+    v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'home-bg-phone-hq.mp4':'home-bg-hd.mp4');
     var sh=document.createElement('div');sh.className='orcha-hs';bg.appendChild(v);bg.appendChild(sh);
     v.addEventListener('playing',function(){bg.classList.add('orcha-hv-on')});
     var pl=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};pl();
