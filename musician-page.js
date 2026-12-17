@@ -439,6 +439,9 @@ background:var(--vp-bg);color:var(--vp-ink);font-family:var(--vp-body);font-size
       .then(function (DATA) {
         var m = null;
         for (var i = 0; i < DATA.musicians.length; i++) if (DATA.musicians[i].slug === slug) m = DATA.musicians[i];
+        // a page copied from another musician's page shows the musician whose address it sits at, even if its code block still names the old one
+        var pth = location.pathname.replace(/\/+$/, '').toLowerCase(), own = function (x) { try { return new URL(x.url).pathname.replace(/\/+$/, '').toLowerCase() === pth; } catch (e) { return false; } };
+        if (pth && !(m && own(m))) for (var j = 0; j < DATA.musicians.length; j++) if (DATA.musicians[j].live !== false && own(DATA.musicians[j])) { m = DATA.musicians[j]; slug = m.slug; break; }
         if (!m) { root.innerHTML = '<div class="vp-msg">No musician called "' + esc(slug) + '" in musicians.json. Check the data-musician name in this code block.</div>'; return; }
         render(DATA, m);
       })
