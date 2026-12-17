@@ -202,7 +202,8 @@
    "name": "Alan",
    "live": true,
    "url": "https://www.orchaevents.com/alan",
-   "photo": "e9c88448-3601-4f1d-a4ed-97fac294db67/DSC00499_Original.jpg",
+   "photo": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/musicians/alan-2.jpg",
+   "photoPosition": "50% 22%",
    "bio": [
     "Alan is a singer-songwriter and multi-instrumentalist who has won two National Song Contests as well as an IMRO award.",
     "Alan has played with some of the biggest acts in Ireland and the UK, including The Coronas, Mundy, 5ive and Aslan, and has been playing music all over the world for the past 15 years.",
