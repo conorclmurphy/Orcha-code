@@ -487,6 +487,35 @@
    "gallery": []
   },
   {
+   "slug": "tony",
+   "name": "Tony",
+   "live": true,
+   "url": "https://www.orchaevents.com/tony",
+   "photo": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/musicians/tony.jpg",
+   "photoPosition": "50% 38%",
+   "cardPhoto": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/musicians/tony-card.jpg",
+   "cardPosition": "50% 30%",
+   "bio": [
+    "Tony O'Donovan has been playing on the live music circuit in Ireland for the last 10 years.",
+    "Known for his genre and era spanning sets, he can cater for any crowd.",
+    "Tony has an ear for playing to the room and knows when the crowd wants to dance the night away or if they just want to chill out and enjoy his songs."
+   ],
+   "events": [],
+   "tradBand": false,
+   "duo": false,
+   "videos": [
+    {
+     "id": "tony-showreel",
+     "seconds": 170,
+     "shape": "tall",
+     "title": "Showreel",
+     "mp4": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/video/tony-showreel.mp4",
+     "posterUrl": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/musicians/tony-showreel-poster.jpg"
+    }
+   ],
+   "gallery": []
+  },
+  {
    "slug": "trad",
    "name": "Modern Trad Band",
    "live": true,
