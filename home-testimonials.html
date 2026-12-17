@@ -148,6 +148,15 @@ section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 #orcha-testimonials .ot-card,#orcha-testimonials .ot-logo,#orcha-testimonials .ot-more,#orcha-tlb .ot-box,#orcha-tlb .ot-logo,#orcha-tvp .ot-vbox,#orcha-tvp .ot-vcap button{border-radius:0}
 /* on phones the logo over the playing video is smaller and sits just above the controls */
 @media (max-width:640px){#orcha-tvp .ot-wm{width:18px;height:19px;right:10px;bottom:60px}}
+/* testimonials without boxes: three columns split by thin lines, with outlined buttons */
+#orcha-testimonials .ot-card{background:none;border:0;border-left:1px solid rgba(244,243,232,.3);padding:6px clamp(16px,2vw,26px)}
+#orcha-testimonials .ot-card:first-child{border-left:0}
+#orcha-testimonials .ot-card:hover{background:none;box-shadow:none;transform:none;border-color:rgba(244,243,232,.3)}
+#orcha-testimonials .ot-more{background:transparent;color:#f4f3e8;border:1.5px solid #f4f3e8;transition:background .2s,color .2s}
+#orcha-testimonials .ot-card:hover .ot-more{background:#f4f3e8;color:#212e21}
+@media (min-width:641px){#orcha-testimonials .ot-grid{column-gap:0;row-gap:28px}}
+@media (max-width:900px) and (min-width:641px){#orcha-testimonials .ot-card:nth-child(odd){border-left:0}}
+@media (max-width:640px){#orcha-testimonials .ot-grid{gap:0}#orcha-testimonials .ot-card{padding:6px 16px}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
