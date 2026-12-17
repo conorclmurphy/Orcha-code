@@ -506,10 +506,10 @@
    "videos": [
     {
      "id": "tony-showreel",
-     "seconds": 170,
+     "seconds": 162,
      "shape": "tall",
      "title": "Showreel",
-     "mp4": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/video/tony-showreel.mp4",
+     "mp4": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/video/tony-showreel-2.mp4",
      "posterUrl": "https://cdn.jsdelivr.net/gh/conorclmurphy/wd2-venues@main/img/musicians/tony-showreel-poster.jpg"
     }
    ],
