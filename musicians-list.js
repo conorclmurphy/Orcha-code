@@ -302,7 +302,7 @@
       if (fresh.length) vs = fresh;
       var v = vs[Math.floor(Math.random() * vs.length)], card = root.querySelector('.ml-venue');
       card.href = v.url;
-      card.innerHTML = '<span class="ml-xi"><img src="' + esc((V.imageBase || IMG) + (v.cardImg || v.heroImg) + '?format=750w') + '" alt="' + esc(v.name + ' event venue' + (v.county ? ', ' + v.county : '')) + '" loading="lazy">' + WM + '</span><strong>' + esc(v.name) + '</strong><span class="ml-xp">' + esc(v.area || v.county || '') + '</span>';
+      card.innerHTML = '<span class="ml-xi"><img src="' + esc(/^https?:/.test(v.cardImg || v.heroImg) ? (v.cardImg || v.heroImg) + (/squarespace/.test(v.cardImg || v.heroImg) ? '?format=750w' : '') : (V.imageBase || IMG) + (v.cardImg || v.heroImg) + '?format=750w') + '" alt="' + esc(v.name + ' event venue' + (v.county ? ', ' + v.county : '')) + '" loading="lazy">' + WM + '</span><strong>' + esc(v.name) + '</strong><span class="ml-xp">' + esc(v.area || v.county || '') + '</span>';
       claim();
     }).catch(function () {});
 
