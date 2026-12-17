@@ -144,6 +144,8 @@ section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 @keyframes otGo{0%{box-shadow:0 0 0 0 rgba(244,243,232,.55)}70%,100%{box-shadow:0 0 0 13px rgba(244,243,232,0)}}
 /* square corners on the testimonial cards, their logo panels, buttons and pop-ups */
 #orcha-testimonials .ot-card,#orcha-testimonials .ot-logo,#orcha-testimonials .ot-more,#orcha-tlb .ot-box,#orcha-tlb .ot-logo,#orcha-tvp .ot-vbox,#orcha-tvp .ot-vcap button{border-radius:0}
+/* on phones the logo over the playing video is smaller and sits just above the controls */
+@media (max-width:640px){#orcha-tvp .ot-wm{width:22px;height:23px;right:9px;bottom:46px}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -186,10 +188,10 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!e||document.getElementById('orcha-testimonials'))return;
   var IMG='https://images.squarespace-cdn.com/content/v1/6a731d922765f009f402b3fd/';
   var T=[
-   {who:'Senior Executive Assistant, Yahoo',short:'Yahoo',ratio:16/9,sub:'Staff party at Medley, Fleet Street',logo:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-testimonial-yahoo.png',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/yahoo-orcha-v3.mp4',preview:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/yahoo-orcha-preview.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/yahoo-orcha-poster.jpg',p:[
+   {who:'Senior Executive Assistant, Yahoo',short:'Yahoo',ratio:16/9,sub:'Staff party at Medley, Fleet Street',logo:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-testimonial-yahoo.png',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/yahoo-orcha-v2.mp4',preview:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/yahoo-orcha-preview.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/yahoo-orcha-poster.jpg',p:[
     'Please pass on my thanks to everyone for last night. Everything was perfect, and I couldn’t be happier with how it all went.',
     'I look forward to working with Orcha Events again.']},
-   {who:'Operations Manager, Two Circles',short:'Two Circles',ratio:9/16,sub:'Flagship event at the Guinness Storehouse',logo:IMG+'a79c468d-f015-43d2-959a-7c0d990f063a/orcha-testimonial-two-circles.jpg?format=500w',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/two-circles-guinness-v3.mp4',preview:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/two-circles-guinness-preview.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/two-circles-guinness-poster.jpg',p:[
+   {who:'Operations Manager, Two Circles',short:'Two Circles',ratio:9/16,sub:'Flagship event at the Guinness Storehouse',logo:IMG+'a79c468d-f015-43d2-959a-7c0d990f063a/orcha-testimonial-two-circles.jpg?format=500w',video:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/two-circles-guinness-v2.mp4',preview:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/two-circles-guinness-preview.mp4',poster:'https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/two-circles-guinness-poster.jpg',p:[
     'A few weeks ago, Orcha Events provided the entertainment for one of our flagship events at the Guinness Storehouse, attended by more than 500 guests. The traditional Irish band created a fantastic atmosphere. Following the band, Conor performed as a solo musician, and he was a huge hit with our guests. In fact, his performance proved so popular that one of the event spaces reached capacity as attendees gathered to watch!',
     'From the initial communication and planning through to the on-the-day logistics and performances themselves, Orcha Events were a pleasure to work with and exceeded our expectations. The combination of the traditional Irish band and Conor’s solo performance brought fantastic energy and variety to the event and played a big part in making the evening such a success.',
     'I wouldn’t hesitate to recommend Orcha Events for any event and look forward to working with them again in the future. Their professionalism, organisation and quality of entertainment made the entire experience seamless, and they delivered an unforgettable evening for our guests.']},
@@ -221,7 +223,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function hide(){lb.hidden=true;document.documentElement.style.overflow='';}
   // full player (like the musician pages): opens at the video's own shape, tall or wide, with sound
   var vp=document.createElement('div');vp.id='orcha-tvp';vp.hidden=true;vp.setAttribute('role','dialog');vp.setAttribute('aria-modal','true');vp.setAttribute('aria-label','Event video');
-  vp.innerHTML='<button type="button" class="ot-vx" aria-label="Close">&times;</button><div class="ot-vbox"><video playsinline controls></video><div class="ot-vrev" hidden><div class="ot-vrin"></div></div></div><div class="ot-vcap"><strong></strong><button type="button" class="ot-vread">Read review</button></div>';
+  vp.innerHTML='<button type="button" class="ot-vx" aria-label="Close">&times;</button><div class="ot-vbox"><video playsinline controls></video><i class="ot-wm" aria-hidden="true"></i><div class="ot-vrev" hidden><div class="ot-vrin"></div></div></div><div class="ot-vcap"><strong></strong><button type="button" class="ot-vread">Read review</button></div>';
   document.body.appendChild(vp);
   var vpv=vp.querySelector('video'),vpAt=0;
   var vbox=vp.querySelector('.ot-vbox'),vpFrom=null;
