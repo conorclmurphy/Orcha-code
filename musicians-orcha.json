@@ -327,7 +327,8 @@
   {
    "slug": "andrew",
    "name": "Andrew",
-   "live": true,
+   "live": false,
+   "listed": false,
    "url": "https://www.orchaevents.com/andrew",
    "photo": "4b2e06cc-842b-4683-8bba-0a63a7883d11/The+INEC%2C+Killarney.It+was+an+honour+to+perform+this+weekend+on+the+same+stage+as+so+many+of+Ire.jpg",
    "bio": [
