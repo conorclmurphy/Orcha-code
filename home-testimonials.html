@@ -157,6 +157,11 @@ section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 @media (min-width:641px){#orcha-testimonials .ot-grid{column-gap:0;row-gap:28px}}
 @media (max-width:900px) and (min-width:641px){#orcha-testimonials .ot-card:nth-child(odd){border-left:0}}
 @media (max-width:640px){#orcha-testimonials .ot-grid{gap:0}#orcha-testimonials .ot-card{padding:6px 16px}}
+/* video player: a clean black surround with no glow or edge line, and off-white in place of lime */
+#orcha-tvp{background:rgba(0,0,0,.97)}
+#orcha-tvp .ot-vbox{box-shadow:none;outline:1px solid #000;outline-offset:-1px}
+#orcha-tvp .ot-vcap strong,#orcha-tvp .ot-vrin strong,#orcha-tvp .ot-vrin .ot-mark{color:#f4f3e8}
+#orcha-tvp .ot-vcap button{background:transparent;color:#f4f3e8;border:1.5px solid #f4f3e8}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -246,6 +251,8 @@ document.addEventListener('DOMContentLoaded',function(){
     // start the video inside the tap (phones only allow sound then), hold it while the panel grows, then play from the start
     var pr=vpv.play();
     vbox.style.background=t.poster?'#000 url("'+t.poster+'") center/cover':'#000';
+    // once the video is actually playing, the still picture behind it is dropped so none of it can show as a thin edge around the video
+    if(!vpv.orchaBgOff){vpv.orchaBgOff=1;vpv.addEventListener('playing',function(){vbox.style.background='#000';});}
     if(anim){var hold=true;vpv.controls=false;vpv.style.opacity='0';vp.classList.add('ot-in');grow(from,true);if(pr&&pr.then)pr.then(function(){if(hold)vpv.pause();}).catch(function(){});else vpv.pause();
       requestAnimationFrame(function(){requestAnimationFrame(function(){vp.classList.remove('ot-in');vbox.style.transform='none';})});
       setTimeout(function(){hold=false;vpv.controls=true;vpv.style.opacity='';if(vp.hidden)return;try{vpv.currentTime=0}catch(x){}var p2=vpv.play();if(p2&&p2.catch)p2.catch(function(){});},470);}
