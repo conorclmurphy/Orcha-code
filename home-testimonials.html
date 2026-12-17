@@ -124,14 +124,16 @@ section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 /* video cards: the clip plays behind a see-through dark layer carrying the company's logo in white, a short label and a pulsing play button (no corner peel) */
 #orcha-testimonials .ot-card[data-play] .ot-paper{-webkit-clip-path:none!important;clip-path:none!important;background:rgba(8,12,8,.52);flex-direction:column;gap:7px;transition:background .3s}
 #orcha-testimonials .ot-card[data-play]:hover .ot-paper{background:rgba(8,12,8,.3)}
-#orcha-testimonials .ot-card[data-play] .ot-paper img{max-height:58%;max-width:min(70%,230px);filter:grayscale(1) invert(1) contrast(4);mix-blend-mode:screen}
+#orcha-testimonials .ot-card[data-play] .ot-paper img{max-height:58%;max-width:min(70%,230px);opacity:0;transition:opacity .3s}
 #orcha-testimonials .ot-ev{font-family:"Nunito Sans",sans-serif;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#f4f3e8;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 #orcha-testimonials .ot-go{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#ebfc72;color:#212e21;display:grid;place-items:center;animation:otGo 2s ease-out infinite;transition:transform .25s}
 #orcha-testimonials .ot-go svg{width:15px;height:15px;display:block}
 #orcha-testimonials .ot-card[data-play]:hover .ot-go{transform:scale(1.15)}
 #orcha-testimonials .ot-card[data-play] .ot-logo .ot-wm{display:none}
 #orcha-testimonials .ot-card:not([data-play]) .ot-logo{background:#0c120c}
-#orcha-testimonials .ot-card:not([data-play]) .ot-logo img{filter:grayscale(1) invert(1) contrast(4);mix-blend-mode:screen;max-height:52%}
+#orcha-testimonials .ot-card:not([data-play]) .ot-logo img{max-height:52%;opacity:0;transition:opacity .3s}
+#orcha-testimonials .ot-card .ot-logo img.ot-white{opacity:1}
+#orcha-testimonials .ot-card .ot-logo img.ot-fb{opacity:1;filter:grayscale(1) invert(1) contrast(4);mix-blend-mode:screen}
 @keyframes otGo{0%{box-shadow:0 0 0 0 rgba(235,252,114,.6)}70%,100%{box-shadow:0 0 0 13px rgba(235,252,114,0)}}
 @media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-go{animation:none}}
 /* testimonials in the site's off-white in place of lime (the curved lines stay lime, like the rest of the page) */
@@ -288,6 +290,19 @@ document.addEventListener('DOMContentLoaded',function(){
       window.addEventListener('resize',function(){if(!hov&&!raf&&cur<60)set(rest());});
     });
   })();
+  // The card logos are redrawn in white on a clear background (the same way as the Trusted By line), so they sit cleanly over the video on every phone and browser.
+  [].slice.call(s.querySelectorAll('.ot-card .ot-logo img')).forEach(function(el){
+    var im=new Image(),done=false;im.crossOrigin='anonymous';
+    function fb(){if(!done){done=true;el.classList.add('ot-fb');}}
+    im.onload=function(){try{var W=im.naturalWidth,H=im.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(im,0,0);
+      var d=x.getImageData(0,0,W,H),p=d.data,x0=W,y0=H,x1=0,y1=0;
+      for(var k=0;k<p.length;k+=4){var a=Math.max(255-p[k],255-p[k+1],255-p[k+2])/255*(p[k+3]/255);a=Math.min(1,Math.max(0,(a-.06)*2.1));p[k]=p[k+1]=p[k+2]=255;p[k+3]=Math.round(a*255);
+        if(a>.2){var px=(k/4)%W,py=(k/4-px)/W;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;}}
+      if(x1<=x0||y1<=y0){fb();return;}x.putImageData(d,0,0);
+      var o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+      done=true;el.removeAttribute('loading');el.src=o.toDataURL('image/png');el.classList.add('ot-white');}catch(er){fb();}};
+    im.onerror=fb;setTimeout(fb,6000);im.src=el.getAttribute('src');
+  });
   // the full video starts loading as soon as the pointer or a finger lands on a video card, so it is ready by the time the player has opened
   function warm(ev){var c=ev.target.closest&&ev.target.closest('.ot-card[data-play]');if(!c||!vp.hidden)return;var i=c.getAttribute('data-play');if(vpv.getAttribute('data-for')===i)return;vpv.setAttribute('data-for',i);vpv.preload='auto';vpv.poster=T[+i].poster||'';vpv.src=T[+i].video;}
   s.addEventListener('pointerover',warm);s.addEventListener('touchstart',warm,{passive:true});
