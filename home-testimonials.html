@@ -103,6 +103,12 @@ section.page-section.orcha-svc .osv-x{display:flex;align-items:center;justify-co
 section.page-section.orcha-svc .fe-block.osv-lit{box-shadow:0 0 0 2px #ebfc72,0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block.osv-lit img.osv-p{transform:scale(1.06)}section.page-section.orcha-svc .fe-block.osv-lit .osv-x{color:#ebfc72;border-color:#ebfc72}section.page-section.orcha-svc .fe-block.osv-lit .osv-x svg{transform:translate(3px,-3px)}section.page-section.orcha-svc .fe-block.osv-lit .osv-t{color:#ebfc72}
 @media (max-width:767px){section.page-section.orcha-svc .fluid-engine{display:flex!important;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:26px 5vw 22px!important;scroll-padding-left:5vw}section.page-section.orcha-svc .fluid-engine::-webkit-scrollbar{display:none}section.page-section.orcha-svc .fe-block{flex:0 0 64vw;aspect-ratio:3/4;scroll-snap-align:start}section.page-section.orcha-svc .osv-t{font-size:24px;margin-bottom:8px}section.page-section.orcha-svc .osv-d{font-size:13.5px;margin-bottom:12px}section.page-section.orcha-svc .osv-x{font-size:12px;padding-top:10px}section.page-section.orcha-svc .osv{padding:16px}}
 @media (prefers-reduced-motion:reduce){section.page-section.orcha-svc .fe-block{opacity:1;transform:none;transition:none}}
+/* the cards sit on the top video: this part has a see-through dark tint, so the video carries on behind it, and it has no lime line of its own */
+html.orcha-stack-on section.page-section.orcha-svc>.orcha-st-line{display:none!important}
+html:not(.orcha-stack-on) section.page-section.orcha-svc .section-background{background-color:#070a12!important}
+html.orcha-stack-on main#page{background:#05070f!important}
+@media (min-width:768px){html.orcha-stack-on main#page section.page-section:first-child{min-height:100svh!important}}
+section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 /* Trusted By: one still line of white logos under the Contact Us button in the top photo */
 #orcha-tline{grid-area:9/1/10/-1;position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:clamp(12px,1.8vw,26px);min-width:0}
 #orcha-tline .otl-l{font:700 11px/1 "Nunito Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,243,232,.85)}
@@ -130,6 +136,8 @@ document.addEventListener('DOMContentLoaded',function(){
       // the photos without the printed words (Conor's own files, kept in img/cards) sit over the page's own picture, which stays in place for its click
       var ph=document.createElement('img');ph.className='osv-p';ph.alt='';ph.loading='lazy';ph.decoding='async';ph.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/cards/'+(i+1)+'.jpg';b.appendChild(ph);b.appendChild(o);});
     cs.classList.add('orcha-svc');
+    // see-through tint in place of the green, so the top video shows behind the cards
+    cs.orchaBg='rgba(5,7,16,.74)';cs.orchaSee=true;cs.style.setProperty('--orcha-ov-bg',cs.orchaBg);
     // a tap lights the card up straight away (a sideways swipe along the row does not)
     bl.forEach(function(b){var t=0,sx=0,sy=0,mv=false;
       b.addEventListener('touchstart',function(ev){var p=ev.touches[0];sx=p.clientX;sy=p.clientY;mv=false;clearTimeout(t);t=setTimeout(function(){b.classList.add('osv-lit')},70);},{passive:true});
@@ -141,6 +149,8 @@ document.addEventListener('DOMContentLoaded',function(){
   // The top photo gives way to the Yahoo night video (no sound, looping) under a dark overlay. Visitors who have asked their device for less motion keep the photo.
   (function(){
     var hero=document.querySelector('main#page section.page-section'),bg=hero&&hero.querySelector('.section-background');if(!bg)return;
+    // the heading, button and logos fade out as the cards roll up over them, so they do not show through the tint
+    (function(){var cw=hero.querySelector('.content-wrapper');if(!cw)return;var tk=false,last=-1,lh=-1;function up(){tk=false;var on=document.documentElement.classList.contains('orcha-stack-on'),o=on?Math.max(0,1-(window.pageYOffset||0)/(window.innerHeight*.3)):1;o=Math.round(o*50)/50;if(o!==last){last=o;cw.style.opacity=o;cw.style.pointerEvents=o<.3?'none':'';}var hd=document.querySelector('header#header'),ho=on?Math.max(0,Math.min(1,(hero.offsetHeight-40-(window.pageYOffset||0))/100)):1;ho=Math.round(ho*50)/50;if(hd&&ho!==lh){lh=ho;hd.style.opacity=ho;hd.style.pointerEvents=ho<.3?'none':'';}}window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up);}},{passive:true});window.addEventListener('resize',up);setTimeout(up,600);up();})();
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     var v=document.createElement('video');v.className='orcha-hv';v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
     v.src='https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/video/'+(window.innerWidth<768?'home-bg-phone-hq.mp4':'home-bg.mp4');
@@ -423,7 +433,7 @@ document.addEventListener('DOMContentLoaded',function(){
     obs.forEach(function (o) { o.disconnect(); }); obs = [];
     for (i = 0; i < secs.length - 2; i++) (function (hide, mid, mark) {
       var T = Math.min(mid.offsetHeight, vh) - 140;
-      if (!mark || T < 80) { hide.classList.remove('orcha-st-off'); return; }
+      if (!mark || T < 80 || mid.orchaSee) { hide.classList.remove('orcha-st-off'); return; }
       var o = new IntersectionObserver(function (en) { hide.classList.toggle('orcha-st-off', en[en.length - 1].isIntersecting); }, { rootMargin: '0px 0px -' + Math.round(vh - T) + 'px 0px' });
       o.observe(mark); obs.push(o);
     })(secs[i], secs[i + 1], secs[i + 2].querySelector('.orcha-st-mark'));
