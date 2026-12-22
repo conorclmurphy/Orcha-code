@@ -1,37 +1,35 @@
 <!-- Orcha Events home page: Testimonials (compact logo cards above the enquiry form; tapping one opens the full review) and the slim Trusted By logo strip -->
 <style>
-/* Trial colour, 22 Dec 2026: coral instead of the bright yellow on every page. To go back to yellow, delete this line and the ORCHA_ACCENT lines at the top of the script below. */
-:root,html,body{--accent-hsl:9.02,100%,70%!important;--safeLightAccent-hsl:9.02,100%,70%!important}
 #orcha-testimonials{background:#131813;padding:clamp(24px,3vw,40px) clamp(18px,5vw,64px) clamp(26px,3.4vw,46px);font-family:"Nunito Sans",sans-serif;color:#f4f3e8;position:relative;z-index:3}
 /* lime curved divider under the section, the same shape as the other section dividers on the page */
 #orcha-testimonials .ot-div{position:absolute;left:0;top:100%;width:100%;height:2vw;min-height:14px;display:block;overflow:visible;pointer-events:none}
 #orcha-testimonials *,#orcha-tlb *{box-sizing:border-box}
 #orcha-testimonials .ot-wrap{max-width:1280px;margin:0 auto}
-#orcha-testimonials h2{font-family:"Sansita",sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,48px);line-height:1.1;color:#ff7d66;text-align:center;margin:0 0 clamp(14px,2vw,24px)}
+#orcha-testimonials h2{font-family:"Sansita",sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,48px);line-height:1.1;color:#ebfc72;text-align:center;margin:0 0 clamp(14px,2vw,24px)}
 #orcha-testimonials .ot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}@media (max-width:900px) and (min-width:641px){#orcha-testimonials .ot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#orcha-testimonials .ot-card{font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:14px;padding:16px;margin:0;border-radius:20px;background:rgba(244,243,232,.05);border:1px solid rgba(255,125,102,.28);transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .35s}
-#orcha-testimonials .ot-card:hover{border-color:#ff7d66;background:rgba(244,243,232,.09);transform:translateY(-4px) scale(1.035);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#orcha-testimonials .ot-card{font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:14px;padding:16px;margin:0;border-radius:20px;background:rgba(244,243,232,.05);border:1px solid rgba(235,252,114,.28);transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .35s}
+#orcha-testimonials .ot-card:hover{border-color:#ebfc72;background:rgba(244,243,232,.09);transform:translateY(-4px) scale(1.035);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 #orcha-testimonials .ot-logo{height:120px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
 #orcha-testimonials .ot-logo img{max-width:min(100%,280px);max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 #orcha-testimonials .ot-tease{font-style:italic;font-size:15.5px;line-height:1.55;color:#f4f3e8;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #orcha-testimonials .ot-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto}
-#orcha-testimonials .ot-who strong,#orcha-tlb .ot-who strong{display:block;font-family:"Sansita",sans-serif;font-weight:700;font-size:19px;line-height:1.2;color:#ff7d66}
+#orcha-testimonials .ot-who strong,#orcha-tlb .ot-who strong{display:block;font-family:"Sansita",sans-serif;font-weight:700;font-size:19px;line-height:1.2;color:#ebfc72}
 #orcha-testimonials .ot-who span,#orcha-tlb .ot-who span{font-size:13.5px;color:rgba(244,243,232,.75)}
-#orcha-testimonials .ot-more{flex:none;font-size:13.5px;font-weight:700;color:#212e21;background:#ff7d66;border-radius:999px;padding:7px 14px;white-space:nowrap}
+#orcha-testimonials .ot-more{flex:none;font-size:13.5px;font-weight:700;color:#212e21;background:#ebfc72;border-radius:999px;padding:7px 14px;white-space:nowrap}
 /* phones: the reviews sit in a row you swipe through, one card at a time with the next one peeking in */
 @media (max-width:640px){#orcha-testimonials .ot-grid{display:flex;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * clamp(18px,5vw,64px));padding:4px clamp(18px,5vw,64px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#orcha-testimonials .ot-grid::-webkit-scrollbar{display:none}#orcha-testimonials .ot-card{flex:0 0 86%;scroll-snap-align:center;padding:14px;gap:12px}#orcha-testimonials .ot-card:hover{transform:none}#orcha-testimonials .ot-logo{height:112px;padding:12px}#orcha-testimonials .ot-tease{font-size:14.5px}#orcha-testimonials .ot-who strong{font-size:16.5px}#orcha-testimonials .ot-more{padding:7px 13px;font-size:13px}#orcha-testimonials .ot-wrap .ot-sdots{display:flex}}
-#orcha-testimonials .ot-sdots{display:none;justify-content:center;gap:7px;margin-top:14px}#orcha-testimonials .ot-sdots i{width:7px;height:7px;border-radius:99px;background:rgba(244,243,232,.3);transition:width .3s,background .3s}#orcha-testimonials .ot-sdots i.on{width:20px;background:#ff7d66}
+#orcha-testimonials .ot-sdots{display:none;justify-content:center;gap:7px;margin-top:14px}#orcha-testimonials .ot-sdots i{width:7px;height:7px;border-radius:99px;background:rgba(244,243,232,.3);transition:width .3s,background .3s}#orcha-testimonials .ot-sdots i.on{width:20px;background:#ebfc72}
 #orcha-tlb{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Nunito Sans",sans-serif;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #orcha-tlb[hidden]{display:none}
-#orcha-tlb .ot-box{position:relative;width:min(680px,100%);max-height:min(86vh,86dvh);overflow:auto;-webkit-overflow-scrolling:touch;background:#212e21;border:1px solid rgba(255,125,102,.35);border-radius:22px;padding:clamp(20px,3.5vw,36px);color:#f4f3e8}
+#orcha-tlb .ot-box{position:relative;width:min(680px,100%);max-height:min(86vh,86dvh);overflow:auto;-webkit-overflow-scrolling:touch;background:#212e21;border:1px solid rgba(235,252,114,.35);border-radius:22px;padding:clamp(20px,3.5vw,36px);color:#f4f3e8}
 #orcha-tlb .ot-logo{height:110px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;margin:0 0 20px}
 #orcha-tlb .ot-logo img{max-width:min(100%,280px);max-height:100%;object-fit:contain;display:block}
-#orcha-tlb .ot-mark{font-family:"Sansita",sans-serif;font-size:60px;line-height:.7;color:#ff7d66;height:30px}
+#orcha-tlb .ot-mark{font-family:"Sansita",sans-serif;font-size:60px;line-height:.7;color:#ebfc72;height:30px}
 #orcha-tlb blockquote{margin:0;padding:0;border:0;font-style:italic;font-size:16.5px;line-height:1.65}
 #orcha-tlb blockquote p{margin:0 0 14px;font-size:inherit;line-height:inherit;color:#f4f3e8}
-#orcha-tlb .ot-who{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,125,102,.22)}
+#orcha-tlb .ot-who{margin-top:18px;padding-top:16px;border-top:1px solid rgba(235,252,114,.22)}
 #orcha-tlb button{font:inherit;cursor:pointer;border-radius:50%;display:grid;place-items:center;color:#f4f3e8;background:rgba(0,0,0,.45);border:1px solid rgba(244,243,232,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:0;transition:background .2s,border-color .2s}
-#orcha-tlb button:hover{background:rgba(255,125,102,.25);border-color:#ff7d66}
+#orcha-tlb button:hover{background:rgba(235,252,114,.25);border-color:#ebfc72}
 #orcha-tlb .ot-x{position:absolute;top:16px;right:18px;width:44px;height:44px;font-size:26px;line-height:1;z-index:2}
 #orcha-tlb .ot-arr{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;z-index:2}
 #orcha-tlb .ot-arr svg{width:22px;height:22px}
@@ -47,7 +45,7 @@
 @media (max-width:640px){#orcha-trusted .otb-row{gap:10px}#orcha-trusted .otb-t{width:138px;height:64px;padding:9px 13px;border-radius:12px}}
 /* Review viewer on phones: swipe between reviews (dots show where you are), no arrow buttons */
 #orcha-tlb .ot-dots{display:none}
-@media (max-width:820px){#orcha-tlb .ot-arr,#orcha-tlb .ot-count{display:none}#orcha-tlb{padding-bottom:52px}#orcha-tlb .ot-dots{display:flex;gap:8px;align-items:center;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:13px;color:rgba(244,243,232,.8)}#orcha-tlb .ot-dots i{width:8px;height:8px;border-radius:50%;background:rgba(244,243,232,.35)}#orcha-tlb .ot-dots i.on{background:#ff7d66;width:22px;border-radius:99px}#orcha-tlb .ot-dots span{margin-left:6px}}
+@media (max-width:820px){#orcha-tlb .ot-arr,#orcha-tlb .ot-count{display:none}#orcha-tlb{padding-bottom:52px}#orcha-tlb .ot-dots{display:flex;gap:8px;align-items:center;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:13px;color:rgba(244,243,232,.8)}#orcha-tlb .ot-dots i{width:8px;height:8px;border-radius:50%;background:rgba(244,243,232,.35)}#orcha-tlb .ot-dots i.on{background:#ebfc72;width:22px;border-radius:99px}#orcha-tlb .ot-dots span{margin-left:6px}}
 #orcha-tvp{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 14px 20px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:"Nunito Sans",sans-serif}
 #orcha-tvp[hidden]{display:none}
 #orcha-tvp{transition:background .45s ease}#orcha-tvp.ot-in{background:rgba(0,0,0,.05);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -57,16 +55,16 @@
 #orcha-tvp .ot-vrev.on{opacity:1}#orcha-tvp .ot-vrev[hidden]{display:none}
 #orcha-tvp .ot-vrin{max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;color:#f4f3e8;font-family:"Nunito Sans",sans-serif;transform:translateY(10px);transition:transform .35s ease}
 #orcha-tvp .ot-vrev.on .ot-vrin{transform:none}
-#orcha-tvp .ot-vrin .ot-mark{font-family:"Sansita",sans-serif;font-size:48px;line-height:.7;height:24px;color:#ff7d66}
+#orcha-tvp .ot-vrin .ot-mark{font-family:"Sansita",sans-serif;font-size:48px;line-height:.7;height:24px;color:#ebfc72}
 #orcha-tvp .ot-vrin p{margin:0 0 10px;font-style:italic;font-size:clamp(14px,1.6vw,16.5px);line-height:1.6;color:#f4f3e8}
-#orcha-tvp .ot-vrin strong{display:block;margin-top:12px;font-family:"Sansita",sans-serif;font-size:18px;color:#ff7d66}
+#orcha-tvp .ot-vrin strong{display:block;margin-top:12px;font-family:"Sansita",sans-serif;font-size:18px;color:#ebfc72}
 #orcha-tvp .ot-vrin span{font-size:13.5px;color:rgba(244,243,232,.75)}
 #orcha-tvp .ot-vx,#orcha-tvp .ot-vcap{transition:opacity .4s .25s}#orcha-tvp.ot-in .ot-vx,#orcha-tvp.ot-in .ot-vcap{opacity:0;transition:none}
 #orcha-tvp .ot-vx{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;color:#f4f3e8;background:rgba(0,0,0,.45);border:1px solid rgba(244,243,232,.35)}
-#orcha-tvp .ot-vx:hover{background:rgba(255,125,102,.25);border-color:#ff7d66}
+#orcha-tvp .ot-vx:hover{background:rgba(235,252,114,.25);border-color:#ebfc72}
 #orcha-tvp .ot-vcap{display:flex;align-items:center;gap:14px;color:#f4f3e8;font-size:14px}
-#orcha-tvp .ot-vcap strong{font-family:"Sansita",sans-serif;font-size:18px;color:#ff7d66}
-#orcha-tvp .ot-vcap button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;padding:7px 14px;border:0;background:#ff7d66;color:#212e21}
+#orcha-tvp .ot-vcap strong{font-family:"Sansita",sans-serif;font-size:18px;color:#ebfc72}
+#orcha-tvp .ot-vcap button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border-radius:999px;padding:7px 14px;border:0;background:#ebfc72;color:#212e21}
 #orcha-testimonials .ot-logo{position:relative}
 /* Video cards: the corner of the white logo panel curls back to show the event video playing underneath; it lifts further on hover */
 @property --c{syntax:'<length>';inherits:true;initial-value:0px}
@@ -76,17 +74,17 @@
 #orcha-testimonials .ot-paper img{max-width:min(100%,260px);max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 #orcha-testimonials .ot-foldw{position:absolute;top:0;left:0;width:var(--c);height:var(--c);filter:drop-shadow(4px 5px 5px rgba(0,0,0,.35));pointer-events:none}
 #orcha-testimonials .ot-fold{display:block;width:100%;height:100%;clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#cfcfc6 0%,#f4f4ef 22%,#e2e2da 60%,#b9b9ae 100%)}
-#orcha-testimonials .ot-cplay{position:absolute;top:9px;left:11px;width:13px;height:13px;color:#ff7d66;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));}
+#orcha-testimonials .ot-cplay{position:absolute;top:9px;left:11px;width:13px;height:13px;color:#ebfc72;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));}
 @media (max-width:640px){#orcha-testimonials .ot-card[data-play] .ot-logo{--c:44px}#orcha-testimonials .ot-paper{padding:12px}#orcha-testimonials .ot-cplay{top:7px;left:8px;width:11px;height:11px}}
 /* what we provided on the night */
 #orcha-testimonials .ot-gave,#orcha-tlb .ot-gave{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#f4f3e8;line-height:1.35}
-#orcha-testimonials .ot-gave svg,#orcha-tlb .ot-gave svg{flex:none;width:16px;height:16px;color:#ff7d66}
+#orcha-testimonials .ot-gave svg,#orcha-tlb .ot-gave svg{flex:none;width:16px;height:16px;color:#ebfc72}
 #orcha-testimonials .ot-gave em,#orcha-tlb .ot-gave em{font-style:normal;color:rgba(244,243,232,.45);margin:0 2px}
 #orcha-tlb .ot-gave{margin-top:4px}
 @media (max-width:640px){#orcha-testimonials .ot-gave{font-size:13.5px}}
 /* shimmering Orcha logo on the testimonial videos (the same mark the musician and venue videos carry) */
 .ot-wm{position:absolute;right:12px;bottom:66px;width:34px;height:35px;z-index:2;pointer-events:none;background:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;opacity:.9;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
-.ot-wm:after{content:"";position:absolute;inset:0;-webkit-mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;background:linear-gradient(115deg,transparent 34%,#ff7d66 50%,transparent 66%) 0 0/300% 100% no-repeat;filter:drop-shadow(0 0 3px rgba(255,125,102,.55));animation:otWmShine 10s ease-in-out infinite}
+.ot-wm:after{content:"";position:absolute;inset:0;-webkit-mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/conorclmurphy/Orcha-code@main/img/orcha-wm.png) center/contain no-repeat;background:linear-gradient(115deg,transparent 34%,#ebfc72 50%,transparent 66%) 0 0/300% 100% no-repeat;filter:drop-shadow(0 0 3px rgba(235,252,114,.55));animation:otWmShine 10s ease-in-out infinite}
 #orcha-testimonials .ot-logo .ot-wm{right:7px;bottom:7px;width:20px;height:21px;z-index:auto}
 @keyframes otWmShine{0%{background-position:100% 0}25%,100%{background-position:0 0}}@media (prefers-reduced-motion:reduce){.ot-wm:after{animation:none;opacity:0}}
 /* the four service cards: tall photo cards with a number, title, one line and an Explore row; they rise in one after another as the part scrolls into view */
@@ -100,9 +98,9 @@ section.page-section.orcha-svc .osv-n{position:absolute;left:clamp(14px,1.7vw,24
 section.page-section.orcha-svc .osv-t{font-family:"Sansita",sans-serif;font-weight:700;font-size:clamp(20px,2.15vw,31px);line-height:1.05;margin:0 0 10px;color:#f4f3e8;transition:color .3s}
 section.page-section.orcha-svc .osv-d{font-size:clamp(13px,1.05vw,15.5px);line-height:1.45;margin:0 0 clamp(12px,1.4vw,20px);color:rgba(244,243,232,.9)}
 section.page-section.orcha-svc .osv-x{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(244,243,232,.4);padding-top:12px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:color .25s,border-color .25s}section.page-section.orcha-svc .osv-x svg{width:20px;height:20px;transition:transform .3s}
-@media (hover:hover){section.page-section.orcha-svc .fe-block:hover{box-shadow:0 0 0 2px #ff7d66,0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block:hover img.osv-p{transform:scale(1.06)}section.page-section.orcha-svc .fe-block:hover .osv-x{color:#ff7d66;border-color:#ff7d66}section.page-section.orcha-svc .fe-block:hover .osv-t{color:#ff7d66}section.page-section.orcha-svc .fe-block:hover .osv-x svg{transform:translate(3px,-3px)}}
+@media (hover:hover){section.page-section.orcha-svc .fe-block:hover{box-shadow:0 0 0 2px #ebfc72,0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block:hover img.osv-p{transform:scale(1.06)}section.page-section.orcha-svc .fe-block:hover .osv-x{color:#ebfc72;border-color:#ebfc72}section.page-section.orcha-svc .fe-block:hover .osv-t{color:#ebfc72}section.page-section.orcha-svc .fe-block:hover .osv-x svg{transform:translate(3px,-3px)}}
 /* a tapped card lights up the same way (phones have no pointer to hover with) */
-section.page-section.orcha-svc .fe-block.osv-lit{box-shadow:0 0 0 2px #ff7d66,0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block.osv-lit img.osv-p{transform:scale(1.06)}section.page-section.orcha-svc .fe-block.osv-lit .osv-x{color:#ff7d66;border-color:#ff7d66}section.page-section.orcha-svc .fe-block.osv-lit .osv-x svg{transform:translate(3px,-3px)}section.page-section.orcha-svc .fe-block.osv-lit .osv-t{color:#ff7d66}
+section.page-section.orcha-svc .fe-block.osv-lit{box-shadow:0 0 0 2px #ebfc72,0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block.osv-lit img.osv-p{transform:scale(1.06)}section.page-section.orcha-svc .fe-block.osv-lit .osv-x{color:#ebfc72;border-color:#ebfc72}section.page-section.orcha-svc .fe-block.osv-lit .osv-x svg{transform:translate(3px,-3px)}section.page-section.orcha-svc .fe-block.osv-lit .osv-t{color:#ebfc72}
 @media (max-width:767px){section.page-section.orcha-svc .fluid-engine{display:flex!important;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:26px 5vw 22px!important;scroll-padding-left:5vw}section.page-section.orcha-svc .fluid-engine::-webkit-scrollbar{display:none}section.page-section.orcha-svc .fe-block{flex:0 0 64vw;aspect-ratio:3/4;scroll-snap-align:start}section.page-section.orcha-svc .osv-t{font-size:24px;margin-bottom:8px}section.page-section.orcha-svc .osv-d{font-size:13.5px;margin-bottom:12px}section.page-section.orcha-svc .osv-x{font-size:12px;padding-top:10px}section.page-section.orcha-svc .osv{padding:16px}}
 @media (prefers-reduced-motion:reduce){section.page-section.orcha-svc .fe-block{opacity:1;transform:none;transition:none}}
 /* the cards sit on the top video: this part has a see-through dark tint, so the video carries on behind it, and it has no lime line of its own */
@@ -111,6 +109,12 @@ html:not(.orcha-stack-on) section.page-section.orcha-svc .section-background{bac
 html.orcha-stack-on main#page{background:#05070f!important}
 @media (min-width:768px){html.orcha-stack-on main#page section.page-section:first-child{min-height:100svh!important}}
 section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
+/* 22 Dec 2026: each service card lights up in its own colour when pointed at or tapped (was all yellow), and the home page Contact us button is coral */
+section.page-section.orcha-svc .fe-block{--hc:#ff7d66}section.page-section.orcha-svc .fe-block:nth-child(2){--hc:#e3a23c}section.page-section.orcha-svc .fe-block:nth-child(3){--hc:#9ec1ff}section.page-section.orcha-svc .fe-block:nth-child(4){--hc:#8fd3c4}section.page-section.orcha-svc .fe-block:nth-child(5){--hc:#c7b5ff}
+@media (hover:hover){section.page-section.orcha-svc .fe-block:hover{box-shadow:0 0 0 2px var(--hc),0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block:hover .osv-x{color:var(--hc);border-color:var(--hc)}section.page-section.orcha-svc .fe-block:hover .osv-t{color:var(--hc)}}
+section.page-section.orcha-svc .fe-block.osv-lit{box-shadow:0 0 0 2px var(--hc),0 16px 34px rgba(0,0,0,.45)}section.page-section.orcha-svc .fe-block.osv-lit .osv-x{color:var(--hc);border-color:var(--hc)}section.page-section.orcha-svc .fe-block.osv-lit .osv-t{color:var(--hc)}
+section.page-section.orcha-hero-sec .sqs-block-button-element{color:#ff7d66!important;border-color:#ff7d66!important}
+@media (hover:hover){section.page-section.orcha-hero-sec .sqs-block-button-element:hover{background:#ff7d66!important;color:#10140f!important;opacity:1!important}}
 /* Trusted By: one still line of white logos under the Contact Us button in the top photo */
 #orcha-tline{grid-area:9/1/10/-1;position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:clamp(12px,1.8vw,26px);min-width:0}
 #orcha-tline .otl-l{font:700 11px/1 "Nunito Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,243,232,.85)}
@@ -128,7 +132,7 @@ section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 #orcha-testimonials .ot-card[data-play]:hover .ot-paper{background:rgba(8,12,8,.3)}
 #orcha-testimonials .ot-card[data-play] .ot-paper img{max-height:40%;max-width:min(46%,170px);opacity:0;transition:opacity .3s}
 #orcha-testimonials .ot-ev{font-family:"Nunito Sans",sans-serif;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#f4f3e8;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-#orcha-testimonials .ot-go{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#ff7d66;color:#212e21;display:grid;place-items:center;animation:otGo 2s ease-out infinite;transition:transform .25s}
+#orcha-testimonials .ot-go{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#ebfc72;color:#212e21;display:grid;place-items:center;animation:otGo 2s ease-out infinite;transition:transform .25s}
 #orcha-testimonials .ot-go svg{width:15px;height:15px;display:block}
 #orcha-testimonials .ot-card[data-play]:hover .ot-go{transform:scale(1.15)}
 #orcha-testimonials .ot-card[data-play] .ot-logo .ot-wm{display:none}
@@ -136,7 +140,7 @@ section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 #orcha-testimonials .ot-card:not([data-play]) .ot-logo img{max-height:40%;max-width:min(46%,170px);opacity:0;transition:opacity .3s}
 #orcha-testimonials .ot-card .ot-logo img.ot-white{opacity:1}
 #orcha-testimonials .ot-card .ot-logo img.ot-fb{opacity:1;filter:grayscale(1) invert(1) contrast(4);mix-blend-mode:screen}
-@keyframes otGo{0%{box-shadow:0 0 0 0 rgba(255,125,102,.6)}70%,100%{box-shadow:0 0 0 13px rgba(255,125,102,0)}}
+@keyframes otGo{0%{box-shadow:0 0 0 0 rgba(235,252,114,.6)}70%,100%{box-shadow:0 0 0 13px rgba(235,252,114,0)}}
 @media (prefers-reduced-motion:reduce){#orcha-testimonials .ot-go{animation:none}}
 /* testimonials in the site's off-white in place of lime (the curved lines stay lime, like the rest of the page) */
 #orcha-testimonials h2{color:#f4f3e8}
@@ -166,15 +170,6 @@ section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 #orcha-tvp .ot-vcap button{background:transparent;color:#f4f3e8;border:1.5px solid #f4f3e8}
 </style>
 <script>
-/* ORCHA_ACCENT start: repaints any yellow left in code blocks on any page with the trial coral */
-(function(){var A='#ff7d66',R='255,125,102',h=/#ebfc72/gi,g=/235,\s*252,\s*114/g,t=/#ebfc72|235,\s*252,\s*114/i;
-function fix(n){if(!n||n.nodeType!==1)return;if(n.tagName==='STYLE'){var x=n.textContent;if(t.test(x))n.textContent=x.replace(h,A).replace(g,R);return;}
-var l=n.querySelectorAll?[n].concat([].slice.call(n.querySelectorAll('style,[style],[stroke],[fill]'))):[n];for(var i=0;i<l.length;i++){var e=l[i];if(e.tagName==='STYLE'){if(e!==n)fix(e);continue;}
-['style','stroke','fill'].forEach(function(k){var v=e.getAttribute&&e.getAttribute(k);if(v&&t.test(v))e.setAttribute(k,v.replace(h,A).replace(g,R));});}}
-function all(){fix(document.documentElement);}
-all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
-if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var j=0;j<m[i].addedNodes.length;j++)fix(m[i].addedNodes[j]);}).observe(document.documentElement,{childList:true,subtree:true});})();
-/* ORCHA_ACCENT end */
 document.addEventListener('DOMContentLoaded',function(){
   if(location.pathname!=='/'&&location.pathname!=='/home')return;
   // The four service cards: a number, title, one line and an Explore row are laid over each photo (see the styles above). Each card keeps its own click.
@@ -200,7 +195,7 @@ document.addEventListener('DOMContentLoaded',function(){
   })();
   // The top photo gives way to the Yahoo night video (no sound, looping) under a dark overlay. Visitors who have asked their device for less motion keep the photo.
   (function(){
-    var hero=document.querySelector('main#page section.page-section'),bg=hero&&hero.querySelector('.section-background');if(!bg)return;
+    var hero=document.querySelector('main#page section.page-section'),bg=hero&&hero.querySelector('.section-background');if(hero)hero.classList.add('orcha-hero-sec');if(!bg)return;
     // the heading, button and logos fade out as the cards roll up over them, so they do not show through the tint
     (function(){var cw=hero.querySelector('.content-wrapper');if(!cw)return;var tk=false,last=-1,lh=-1;function up(){tk=false;var on=document.documentElement.classList.contains('orcha-stack-on'),o=on?Math.max(0,1-(window.pageYOffset||0)/(window.innerWidth<768?90:window.innerHeight*.3)):1;o=Math.round(o*50)/50;if(o!==last){last=o;cw.style.opacity=o;cw.style.pointerEvents=o<.3?'none':'';}var hd=document.querySelector('header#header'),ho=on?Math.max(0,Math.min(1,(hero.offsetHeight-40-(window.pageYOffset||0))/100)):1;ho=Math.round(ho*50)/50;if(hd&&ho!==lh){lh=ho;hd.style.opacity=ho;hd.style.pointerEvents=ho<.3?'none':'';}}window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up);}},{passive:true});window.addEventListener('resize',up);setTimeout(up,600);up();})();
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -237,7 +232,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var card='<button type="button" class="ot-card" data-i="'+i+'"'+(t.video?' data-play="'+i+'" aria-label="Watch the video from the '+esc(t.who)+' event"':' aria-label="Read the review from '+esc(t.who)+'"')+'>'+(t.video?'<div class="ot-logo"><video class="ot-lv" data-src="'+(t.preview||t.video)+'" poster="'+(t.poster||'')+'" muted loop playsinline preload="none" aria-hidden="true"></video><i class="ot-wm" aria-hidden="true"></i><div class="ot-paper"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div><span class="ot-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg></span></div>':'<div class="ot-logo"><img loading="lazy" src="'+t.logo+'" alt="'+esc(t.who)+'"></div>')+'<p class="ot-tease">“'+esc(t.p[0])+'</p>'+gave(t)+'<div class="ot-foot"><div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div><span class="ot-more" data-read="'+i+'">Read review</span></div></button>';
     return card;
   }).join('')+'</div><div class="ot-sdots" aria-hidden="true">'+T.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div></div>';
-  s.insertAdjacentHTML('beforeend','<svg class="ot-div" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 C0,0 .25,1 .5,1 S1,0 1,0 Z" fill="#131813"/><path d="M0,0 C0,0 .25,1 .5,1 S1,0 1,0" fill="none" stroke="#ff7d66" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>');
+  s.insertAdjacentHTML('beforeend','<svg class="ot-div" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 C0,0 .25,1 .5,1 S1,0 1,0 Z" fill="#131813"/><path d="M0,0 C0,0 .25,1 .5,1 S1,0 1,0" fill="none" stroke="#ebfc72" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>');
   e.parentNode.insertBefore(s,e);
   var AL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',AR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var lb=document.createElement('div');lb.id='orcha-tlb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Testimonial');
@@ -441,7 +436,7 @@ document.addEventListener('DOMContentLoaded',function(){
     } catch (e) { out = []; }
     lab.removeChild(tmp);
     var cs = window.getComputedStyle(stroke);
-    return out.length > 1 ? { pts: out, stroke: cs.stroke && cs.stroke !== 'none' ? cs.stroke : '#ff7d66', width: parseFloat(cs.strokeWidth) || 2 } : null;
+    return out.length > 1 ? { pts: out, stroke: cs.stroke && cs.stroke !== 'none' ? cs.stroke : '#ebfc72', width: parseFloat(cs.strokeWidth) || 2 } : null;
   }
   // keep only the stretch of the line between two sides
   function cut(p, a, b) {
