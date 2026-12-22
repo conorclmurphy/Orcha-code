@@ -44,7 +44,7 @@
   }
 
   var css = '\
-#wd2-venues-root{--ink:#f7f6ec;--cream:#212e21;--card:#2c3b2c;--sage:#a9c7a0;--sage-dark:#f3fdb0;--brass:#ffffff;--rose:#d9a394;--line:#3d503d;--radius:14px;\
+#wd2-venues-root{--ink:#f7f6ec;--cream:#212e21;--card:#2c3b2c;--sage:#ff7d66;--sage-dark:#f3fdb0;--brass:#ffffff;--rose:#d9a394;--line:#3d503d;--radius:14px;\
 font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--cream);padding:10px clamp(12px,2.5vw,32px) 56px;box-sizing:border-box;position:relative;overflow:hidden;border:0;border-radius:0}\
 #wd2-venues-root .wdvs-watermark{position:absolute;top:50%;left:50%;width:min(1100px,140vw);transform:translate(-50%,-50%);opacity:.05;filter:brightness(0) invert(1);pointer-events:none;z-index:0;user-select:none}\
 #wd2-venues-root>.wdvs-head,#wd2-venues-root>.wdvs-filters,#wd2-venues-root>.wdvs-reset,#wd2-venues-root>.wdvs-count,#wd2-venues-root>.wdvs-grid,#wd2-venues-root>.wdvs-empty{position:relative;z-index:1}\
@@ -73,7 +73,7 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
 #wd2-venues-root .wdvs-count{max-width:1600px;margin:0 auto 16px;font-size:13px;color:#b7b2a1}\
 #wd2-venues-root .wdvs-grid{max-width:1600px;margin:0 auto;display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}\
 #wd2-venues-root .wdvs-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease;aspect-ratio:auto;max-width:none;margin:0;min-height:0;width:auto;position:relative}\
-@media (hover:hover){#wd2-venues-root .wdvs-card.wdvs-live:hover{transform:translateY(-3px);border-color:#a9c7a0;box-shadow:0 0 0 2px #a9c7a0,0 12px 30px rgba(0,0,0,.45)}#wd2-venues-root .wdvs-card.wdvs-live:hover .wdvs-card-img{transform:scale(1.04)}}#wd2-venues-root .wdvs-card-img{transition:transform .5s}#wd2-venues-root .wdvs-card.wdvs-live:active,#wd2-venues-root .wdvs-card.wdvs-live.wdvs-tap{border-color:#a9c7a0;box-shadow:0 0 0 2px #a9c7a0,0 12px 30px rgba(0,0,0,.45);transform:scale(.99)}#wd2-venues-root .wdvs-card.wdvs-live:focus-visible{outline:none;box-shadow:0 0 0 3px #a9c7a0}\
+@media (hover:hover){#wd2-venues-root .wdvs-card.wdvs-live:hover{transform:translateY(-3px);border-color:#ff7d66;box-shadow:0 0 0 2px #ff7d66,0 12px 30px rgba(0,0,0,.45)}#wd2-venues-root .wdvs-card.wdvs-live:hover .wdvs-card-img{transform:scale(1.04)}}#wd2-venues-root .wdvs-card-img{transition:transform .5s}#wd2-venues-root .wdvs-card.wdvs-live:active,#wd2-venues-root .wdvs-card.wdvs-live.wdvs-tap{border-color:#ff7d66;box-shadow:0 0 0 2px #ff7d66,0 12px 30px rgba(0,0,0,.45);transform:scale(.99)}#wd2-venues-root .wdvs-card.wdvs-live:focus-visible{outline:none;box-shadow:0 0 0 3px #ff7d66}\
 #wd2-venues-root .wdvs-card.wdvs-soon{cursor:default;opacity:.82}\
 #wd2-venues-root .wdvs-card>*{flex-shrink:0}\
 #wd2-venues-root .wdvs-card-imgwrap{position:relative;width:100%;height:0;padding-top:75%;overflow:hidden;background:linear-gradient(135deg,var(--sage) 0%,var(--sage-dark) 100%)}\
@@ -85,7 +85,7 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
 #wd2-venues-root .wdvs-card-county{font-size:12.5px;color:#9a9484;letter-spacing:.02em}\
 #wd2-venues-root .wdvs-tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}\
 #wd2-venues-root .wdvs-tag{font-size:11px;padding:4px 9px;border-radius:999px;font-weight:600;letter-spacing:.02em;color:#f4f3e8!important;background:rgba(244,243,232,.1)!important;border:1px solid rgba(244,243,232,.3);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);white-space:nowrap}\
-#wd2-venues-root .wdvs-tag-cap{border-color:rgba(169,199,160,.55)}\
+#wd2-venues-root .wdvs-tag-cap{border-color:rgba(255,125,102,.55)}\
 #wd2-venues-root .wdvs-tag-sitdown{background:#f3e6e2;color:#9a5646}\
 #wd2-venues-root .wdvs-tag-casual{background:#e9eef5;color:#3f5c80}\
 #wd2-venues-root .wdvs-tag-both{background:#f6ecd9;color:#8a6a2d}\
@@ -282,7 +282,7 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
   }
 })();
 
-;(function(){if(document.getElementById('wd2-glass-venue-search'))return;var g=document.createElement('style');g.id='wd2-glass-venue-search';g.textContent='#wd2-venues-root .wdvs-chip[aria-pressed="true"]{background:linear-gradient(135deg,rgba(240,253,160,.13),rgba(169,199,160,.04)),rgba(33,46,33,.35)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(240,253,160,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 14px rgba(0,0,0,.18)!important;color:#eef3dc!important}#wd2-venues-root .wdvs-chip[aria-pressed="true"] svg{color:inherit!important}';document.head.appendChild(g);})();
+;(function(){if(document.getElementById('wd2-glass-venue-search'))return;var g=document.createElement('style');g.id='wd2-glass-venue-search';g.textContent='#wd2-venues-root .wdvs-chip[aria-pressed="true"]{background:linear-gradient(135deg,rgba(240,253,160,.13),rgba(255,125,102,.04)),rgba(33,46,33,.35)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(240,253,160,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 14px rgba(0,0,0,.18)!important;color:#eef3dc!important}#wd2-venues-root .wdvs-chip[aria-pressed="true"] svg{color:inherit!important}';document.head.appendChild(g);})();
 
 /* Hearts on the venue cards: tapping one saves that venue to the couple's venue enquiry (the same list the venue
    pages and the floating bubble use). Tap again to remove. */
@@ -295,8 +295,8 @@ font-family:"Nunito Sans","Work Sans",-apple-system,BlinkMacSystemFont,sans-seri
   st.textContent = '#wd2-venues-root .wdvs-heart{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(33,46,33,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(244,243,232,.35);box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .2s,border-color .25s,background .25s;-webkit-tap-highlight-color:transparent}'
     + '#wd2-venues-root .wdvs-heart svg{width:18px;height:18px;fill:none;stroke:#f4f3e8;stroke-width:2;stroke-linejoin:round;transition:fill .25s,stroke .25s}'
     + '#wd2-venues-root .wdvs-heart:hover{transform:scale(1.1);border-color:rgba(240,253,160,.7)}'
-    + '#wd2-venues-root .wdvs-heart.on{border-color:#a9c7a0;background:rgba(33,46,33,.7)}'
-    + '#wd2-venues-root .wdvs-heart.on svg{fill:#a9c7a0;stroke:#a9c7a0}'
+    + '#wd2-venues-root .wdvs-heart.on{border-color:#ff7d66;background:rgba(33,46,33,.7)}'
+    + '#wd2-venues-root .wdvs-heart.on svg{fill:#ff7d66;stroke:#ff7d66}'
     + '#wd2-venues-root .wdvs-heart.pop svg{animation:wdvsHeartPop .5s cubic-bezier(.3,1.6,.5,1)}'
     + '@keyframes wdvsHeartPop{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:scale(1)}}';
   document.head.appendChild(st);

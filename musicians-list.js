@@ -34,7 +34,7 @@
   }
   var st = document.createElement('style');
   st.textContent = [
-    '#musicians-list{--c-bg:#212e21;--c-surface:#2c3b2c;--c-line:#3d503d;--c-ink:#f4f3e8;--c-muted:#c4c3b2;--c-cyan:#a9c7a0;background:var(--c-bg);color:var(--c-ink);font-family:"Nunito Sans",Arial,sans-serif;padding:4px clamp(12px,2.5vw,32px) 56px}',
+    '#musicians-list{--c-bg:#212e21;--c-surface:#2c3b2c;--c-line:#3d503d;--c-ink:#f4f3e8;--c-muted:#c4c3b2;--c-cyan:#ff7d66;background:var(--c-bg);color:var(--c-ink);font-family:"Nunito Sans",Arial,sans-serif;padding:4px clamp(12px,2.5vw,32px) 56px}',
     '#musicians-list *{box-sizing:border-box}',
     '#musicians-list .ml-wrap{max-width:1600px;margin:0 auto}',
     '#musicians-list .ml-eye{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-cyan);margin:0 0 8px}',
@@ -54,7 +54,7 @@
     '#musicians-list .ml-tab strong{font-family:"Sansita",Georgia,serif;font-weight:400;font-size:21px;line-height:1.2}',
     '#musicians-list .ml-tab span{font-size:13.5px;color:var(--c-muted)}',
     '#musicians-list .ml-tab:hover{border-color:var(--c-cyan);transform:translateY(-2px)}',
-    '#musicians-list .ml-tab.ml-tab-on{border-color:var(--c-cyan);background:rgba(169,199,160,.12)}',
+    '#musicians-list .ml-tab.ml-tab-on{border-color:var(--c-cyan);background:rgba(255,125,102,.12)}',
     '#musicians-list .ml-tab.ml-tab-on span{color:var(--c-cyan)}',
     '#musicians-list.ml-anim .ml-tabs{animation:mlRise .7s cubic-bezier(.2,.7,.2,1) .2s both}',
     '@media (max-width:700px){#musicians-list .ml-tabs{gap:8px;margin-bottom:18px}#musicians-list .ml-tab{padding:10px 12px}#musicians-list .ml-tab strong{font-size:15.5px}#musicians-list .ml-tab span{font-size:11.5px;line-height:1.3}}',
@@ -83,14 +83,14 @@
     '#musicians-list .ml-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 0 auto;justify-content:flex-end}',
     '#musicians-list .ml-chip{font:inherit;font-size:13px;cursor:pointer;padding:6px 13px;border-radius:999px;color:#f4f3e8;background:rgba(244,243,232,.08);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(244,243,232,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background .2s,border-color .2s,color .2s}',
     '#musicians-list .ml-chip:hover{background:rgba(244,243,232,.16)}',
-    '#musicians-list .ml-chip.on{background:#a9c7a0;border-color:#a9c7a0;color:#212e21;font-weight:600;box-shadow:0 0 0 3px rgba(169,199,160,.25)}',
+    '#musicians-list .ml-chip.on{background:#ff7d66;border-color:#ff7d66;color:#212e21;font-weight:600;box-shadow:0 0 0 3px rgba(255,125,102,.25)}',
     '#musicians-list .ml-chip.on:before{content:"\\2713";margin-right:7px;font-weight:700}',
     '#musicians-list .ml-chip{font-size:15px;padding:9px 17px}',
     '#musicians-list .ml-pick{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}',
     '#musicians-list .ml-ask{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted)}',
     '#musicians-list .ml-count{margin:8px 0 0;font-size:15px;color:var(--c-muted)}#musicians-list .ml-count strong{color:var(--c-ink);font-weight:600}',
     '#musicians-list .ml-tag{transition:background .25s,color .25s,border-color .25s}',
-    '#musicians-list .ml-tag.ml-hit{background:#a9c7a0;border-color:#a9c7a0;color:#212e21;font-weight:600;-webkit-backdrop-filter:none;backdrop-filter:none}',
+    '#musicians-list .ml-tag.ml-hit{background:#ff7d66;border-color:#ff7d66;color:#212e21;font-weight:600;-webkit-backdrop-filter:none;backdrop-filter:none}',
     '@media (max-width:700px){#musicians-list .ml-pick{align-items:flex-start;margin-left:0;width:100%}#musicians-list .ml-chip{font-size:14px;padding:8px 14px}#musicians-list .ml-count{font-size:13.5px;margin-top:4px}}',
     '#musicians-list .ml-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}',
     '#musicians-list .ml-card,#musicians-list .ml-card.wd2-hover,#musicians-list .ml-card.wd2-hover:hover{display:grid;gap:8px;text-decoration:none!important;color:var(--c-ink)!important;box-shadow:none!important;transform:none!important;border-radius:0!important;overflow:visible!important}',
@@ -106,7 +106,7 @@
     '#musicians-list .ml-tags{position:absolute;top:9px;left:9px;right:9px;z-index:1;display:flex;flex-wrap:wrap;gap:4px}',
     '#musicians-list .ml-tag{font-size:10.5px;line-height:1;padding:4px 7px;border-radius:999px;color:#f4f3e8;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%);border:1px solid rgba(244,243,232,.3)}',
     '#musicians-list .ml-more{position:absolute;right:50px;bottom:12px;z-index:1;font-size:10px;letter-spacing:.04em;color:rgba(244,243,232,.8)}',
-    '#musicians-list .ml-card:hover .ml-more{color:#a9c7a0}',
+    '#musicians-list .ml-card:hover .ml-more{color:#ff7d66}',
     '#musicians-list .ml-about{margin-top:28px;border:1px solid var(--c-line);border-radius:14px;background:rgba(244,243,232,.04)}',
     '#musicians-list .ml-about summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-size:15px;font-weight:600;color:var(--c-ink)}',
     '#musicians-list .ml-about summary::-webkit-details-marker{display:none}',
@@ -117,18 +117,18 @@
     '#musicians-list .ml-more3 h2{font-family:"Sansita",Georgia,serif;font-weight:400;font-size:clamp(22px,2.6vw,30px);margin:0 0 16px;color:var(--c-ink)}',
     '#musicians-list .ml-x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#musicians-list .ml-more3>.ml-x{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){#musicians-list .ml-more3>.ml-x{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){#musicians-list .ml-more3>.ml-x{grid-template-columns:1fr}}',
     '#musicians-list .ml-xc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;padding:20px;border-radius:18px;overflow:hidden;text-decoration:none!important;color:#f4f3e8!important;font:inherit;text-align:left;cursor:pointer;border:1px solid rgba(244,243,232,.14);background:#212e21;transition:box-shadow .25s,transform .25s}',
-    '#musicians-list .ml-xc:hover{box-shadow:0 0 0 3px #a9c7a0,0 12px 30px rgba(0,0,0,.35);transform:translateY(-2px)}',
+    '#musicians-list .ml-xc:hover{box-shadow:0 0 0 3px #ff7d66,0 12px 30px rgba(0,0,0,.35);transform:translateY(-2px)}',
     '#musicians-list .ml-xc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}',
     '#musicians-list .ml-xc:hover img{transform:scale(1.04)}',
     '#musicians-list .ml-xc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%)}',
     '#musicians-list .ml-xc>span{position:relative;z-index:1;display:block}',
-    '#musicians-list .ml-xe{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a9c7a0;margin-bottom:4px}',
+    '#musicians-list .ml-xe{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ff7d66;margin-bottom:4px}',
     '#musicians-list .ml-xt{font-family:"Sansita",Georgia,serif;font-size:26px;line-height:1.1}',
     '#musicians-list .ml-xs{font-size:13.5px;color:rgba(244,243,232,.8);margin-top:4px}',
     '#musicians-list .ml-xk{display:grid;gap:6px;align-content:start;text-align:left;font:inherit;color:#f4f3e8!important;background:none;border:0;padding:0;cursor:pointer;text-decoration:none!important}',
     '#musicians-list .ml-xi{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#212e21;transition:box-shadow .25s}',
     '#musicians-list .ml-xi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}',
-    '#musicians-list .ml-xk:hover .ml-xi{box-shadow:0 0 0 3px #a9c7a0,0 8px 24px rgba(0,0,0,.35)}',
+    '#musicians-list .ml-xk:hover .ml-xi{box-shadow:0 0 0 3px #ff7d66,0 8px 24px rgba(0,0,0,.35)}',
     '#musicians-list .ml-xk:hover .ml-xi img:not(.ml-wm){transform:scale(1.04)}',
     '#musicians-list .ml-xk strong{font-family:"Sansita",Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;margin-top:8px}',
     '#musicians-list .ml-xp{font-size:15px;color:var(--c-muted)}',
@@ -136,7 +136,7 @@
     '#musicians-list .ml-more3 .ml-xg{min-height:0;aspect-ratio:4/3;align-self:start}',
     '#musicians-list .ml-xg{background:rgba(244,243,232,.08);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-color:rgba(244,243,232,.28);justify-content:center}',
     '#musicians-list .ml-xg:after{display:none}',
-    '#musicians-list .ml-xb{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;margin-top:14px;padding:9px 20px;border-radius:999px;background:#a9c7a0;color:#212e21;font-weight:600;font-size:14px;animation:mlBounce 2.6s ease-in-out infinite}',
+    '#musicians-list .ml-xb{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;margin-top:14px;padding:9px 20px;border-radius:999px;background:#ff7d66;color:#212e21;font-weight:600;font-size:14px;animation:mlBounce 2.6s ease-in-out infinite}',
     '@keyframes mlBounce{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(-5px)}80%{transform:translateY(0)}88%{transform:translateY(-2px)}}',
     '@media (prefers-reduced-motion:reduce){#musicians-list .ml-xb{animation:none}}',
     '#musicians-list .ml-pop{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}',
@@ -378,7 +378,7 @@
     .catch(function () { root.innerHTML = '<p style="padding:30px">Musicians could not be loaded. Please refresh the page.</p>'; });
 })();
 
-;(function(){if(document.getElementById('wd2-glass-musicians-list'))return;var g=document.createElement('style');g.id='wd2-glass-musicians-list';g.textContent='#musicians-list .ml-chip.on,#musicians-list .ml-tag.ml-hit,#musicians-list .ml-xb{background:linear-gradient(135deg,rgba(240,253,160,.13),rgba(169,199,160,.04)),rgba(33,46,33,.35)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(240,253,160,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 14px rgba(0,0,0,.18)!important;color:#eef3dc!important}#musicians-list .ml-xb:hover{background:linear-gradient(135deg,rgba(240,253,160,.22),rgba(169,199,160,.08)),rgba(33,46,33,.35)!important;border-color:rgba(240,253,160,.42)!important}#musicians-list .ml-chip.on svg,#musicians-list .ml-tag.ml-hit svg,#musicians-list .ml-xb svg{color:inherit!important}';document.head.appendChild(g);})();
+;(function(){if(document.getElementById('wd2-glass-musicians-list'))return;var g=document.createElement('style');g.id='wd2-glass-musicians-list';g.textContent='#musicians-list .ml-chip.on,#musicians-list .ml-tag.ml-hit,#musicians-list .ml-xb{background:linear-gradient(135deg,rgba(240,253,160,.13),rgba(255,125,102,.04)),rgba(33,46,33,.35)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(240,253,160,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.15),0 4px 14px rgba(0,0,0,.18)!important;color:#eef3dc!important}#musicians-list .ml-xb:hover{background:linear-gradient(135deg,rgba(240,253,160,.22),rgba(255,125,102,.08)),rgba(33,46,33,.35)!important;border-color:rgba(240,253,160,.42)!important}#musicians-list .ml-chip.on svg,#musicians-list .ml-tag.ml-hit svg,#musicians-list .ml-xb svg{color:inherit!important}';document.head.appendChild(g);})();
 ;(function(){var g=document.createElement('style');g.id='ml-chip-row';g.textContent='@media (max-width:520px){#musicians-list .ml-chips{flex-wrap:nowrap!important;gap:6px}#musicians-list .ml-chip{white-space:nowrap;font-size:13px!important;padding:8px 11px!important}#musicians-list .ml-chip.on:before{margin-right:5px}}';document.head.appendChild(g);})();
 
 /* Hearts on the musician cards: tapping one saves that musician to the couple's enquiry (the same list the
@@ -393,8 +393,8 @@
     + '#musicians-list .ml-heart{position:absolute;top:8px;right:8px;z-index:3;width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(33,46,33,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(244,243,232,.35);box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .2s,border-color .25s,background .25s;-webkit-tap-highlight-color:transparent}'
     + '#musicians-list .ml-heart svg{width:18px;height:18px;fill:none;stroke:#f4f3e8;stroke-width:2;stroke-linejoin:round;transition:fill .25s,stroke .25s}'
     + '#musicians-list .ml-heart:hover{transform:scale(1.1);border-color:rgba(240,253,160,.7)}'
-    + '#musicians-list .ml-heart.on{border-color:#a9c7a0;background:rgba(33,46,33,.7)}'
-    + '#musicians-list .ml-heart.on svg{fill:#a9c7a0;stroke:#a9c7a0}'
+    + '#musicians-list .ml-heart.on{border-color:#ff7d66;background:rgba(33,46,33,.7)}'
+    + '#musicians-list .ml-heart.on svg{fill:#ff7d66;stroke:#ff7d66}'
     + '#musicians-list .ml-heart.pop svg{animation:mlHeartPop .5s cubic-bezier(.3,1.6,.5,1)}'
     + '@keyframes mlHeartPop{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:scale(1)}}';
   document.head.appendChild(st);
