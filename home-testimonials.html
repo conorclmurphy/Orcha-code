@@ -1,5 +1,7 @@
 <!-- Orcha Events home page: Testimonials (compact logo cards above the enquiry form; tapping one opens the full review) and the slim Trusted By logo strip -->
 <style>
+/* Trial colour, 22 Dec 2026: coral instead of the bright yellow on every page. To go back to yellow, delete this line and the ORCHA_ACCENT lines at the top of the script below. */
+:root,html,body{--accent-hsl:9.02,100%,70%!important;--safeLightAccent-hsl:9.02,100%,70%!important}
 #orcha-testimonials{background:#131813;padding:clamp(24px,3vw,40px) clamp(18px,5vw,64px) clamp(26px,3.4vw,46px);font-family:"Nunito Sans",sans-serif;color:#f4f3e8;position:relative;z-index:3}
 /* lime curved divider under the section, the same shape as the other section dividers on the page */
 #orcha-testimonials .ot-div{position:absolute;left:0;top:100%;width:100%;height:2vw;min-height:14px;display:block;overflow:visible;pointer-events:none}
@@ -164,6 +166,15 @@ section.page-section.orcha-svc .fe-block{box-shadow:0 14px 34px rgba(0,0,0,.5)}
 #orcha-tvp .ot-vcap button{background:transparent;color:#f4f3e8;border:1.5px solid #f4f3e8}
 </style>
 <script>
+/* ORCHA_ACCENT start: repaints any yellow left in code blocks on any page with the trial coral */
+(function(){var A='#ff7d66',R='255,125,102',h=/#ebfc72/gi,g=/235,\s*252,\s*114/g,t=/#ebfc72|235,\s*252,\s*114/i;
+function fix(n){if(!n||n.nodeType!==1)return;if(n.tagName==='STYLE'){var x=n.textContent;if(t.test(x))n.textContent=x.replace(h,A).replace(g,R);return;}
+var l=n.querySelectorAll?[n].concat([].slice.call(n.querySelectorAll('style,[style],[stroke],[fill]'))):[n];for(var i=0;i<l.length;i++){var e=l[i];if(e.tagName==='STYLE'){if(e!==n)fix(e);continue;}
+['style','stroke','fill'].forEach(function(k){var v=e.getAttribute&&e.getAttribute(k);if(v&&t.test(v))e.setAttribute(k,v.replace(h,A).replace(g,R));});}}
+function all(){fix(document.documentElement);}
+all();document.addEventListener('DOMContentLoaded',all);window.addEventListener('load',all);
+if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var j=0;j<m[i].addedNodes.length;j++)fix(m[i].addedNodes[j]);}).observe(document.documentElement,{childList:true,subtree:true});})();
+/* ORCHA_ACCENT end */
 document.addEventListener('DOMContentLoaded',function(){
   if(location.pathname!=='/'&&location.pathname!=='/home')return;
   // The four service cards: a number, title, one line and an Explore row are laid over each photo (see the styles above). Each card keeps its own click.
