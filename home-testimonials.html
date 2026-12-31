@@ -168,6 +168,32 @@ section.page-section.orcha-hero-sec .sqs-block-button-element{color:#ff7d66!impo
 #orcha-tvp .ot-vbox{box-shadow:none;outline:1px solid #000;outline-offset:-1px}
 #orcha-tvp .ot-vcap strong,#orcha-tvp .ot-vrin strong,#orcha-tvp .ot-vrin .ot-mark{color:#f4f3e8}
 #orcha-tvp .ot-vcap button{background:transparent;color:#f4f3e8;border:1.5px solid #f4f3e8}
+/* 31 Dec 2026: the review pop-up in the same look as the testimonials (dark, square, off-white, no yellow box) */
+#orcha-tlb .ot-box{background:#131813;border:1px solid rgba(244,243,232,.3);border-radius:0}
+#orcha-tlb .ot-box.ot-wlogo .ot-logo{background:#0b0f0b;border:1px solid rgba(244,243,232,.14);height:120px}
+#orcha-tlb .ot-box.ot-wlogo .ot-logo img{max-height:46%;max-width:min(60%,220px)}
+#orcha-tlb .ot-mark{color:#ff7d66}
+#orcha-tlb .ot-who{border-top-color:rgba(244,243,232,.3)}
+#orcha-tlb .ot-who strong{color:#f4f3e8}
+#orcha-tlb button{border-radius:0}
+#orcha-tlb button:hover,#orcha-tvp .ot-vx:hover{background:rgba(255,125,102,.25);border-color:#ff7d66}
+#orcha-tlb .ot-dots i.on{background:#ff7d66}
+/* 31 Dec 2026: the pop-ups behind the home page cards (entertainment, AV, food and drinks, bands, DJs) in the same look as the cards: square, the site's own lettering, title bottom left, and a coral outline when pointed at in place of the yellow glow */
+.orcha-overlay .orcha-title{font-family:"Sansita",sans-serif;font-weight:700;color:#f4f3e8}
+.orcha-overlay .orcha-sub,.orcha-overlay .orcha-close,.orcha-overlay .orcha-back{font-family:"Nunito Sans",sans-serif}
+.orcha-overlay .orcha-back:hover{color:#ff7d66}
+.orcha-overlay .orcha-card,.orcha-overlay .orcha-flip-inner,.orcha-overlay .orcha-flip-face,.orcha-overlay .orcha-card-bg{border-radius:0!important}
+.orcha-overlay .orcha-card{border:0;background:#182218;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.orcha-overlay .orcha-card-bg{filter:none}
+.orcha-overlay .orcha-card-body{text-align:left;padding:clamp(16px,1.7vw,24px);background:linear-gradient(180deg,rgba(16,24,16,0) 0%,rgba(16,24,16,.55) 45%,rgba(16,24,16,.92) 100%);padding-top:70px}
+.orcha-overlay .orcha-card-label{font-family:"Sansita",sans-serif;font-weight:700;font-size:clamp(22px,2.15vw,31px);line-height:1.05;color:#f4f3e8;transition:color .3s}
+.orcha-overlay .orcha-card-tag{font-family:"Nunito Sans",sans-serif;color:#ff7d66;letter-spacing:.14em;margin-bottom:8px}
+.orcha-overlay .orcha-card.orcha-soon .orcha-card-tag{color:#c4c3b2}
+.orcha-overlay .orcha-card.orcha-soon.orcha-flip .orcha-card-tag{color:#ff7d66}
+.orcha-overlay .orcha-card:hover .orcha-card-bg{filter:none}
+@media (hover:hover) and (pointer:fine){.orcha-overlay .orcha-card:hover,.orcha-overlay .orcha-card.orcha-soon.orcha-flip:hover{transform:none;border-color:transparent;box-shadow:0 0 0 2px #ff7d66,0 16px 34px rgba(0,0,0,.45)}.orcha-overlay .orcha-card:hover .orcha-card-label{color:#ff7d66}.orcha-overlay .orcha-card.orcha-soon:not(.orcha-flip):hover{box-shadow:0 14px 34px rgba(0,0,0,.5)}.orcha-overlay .orcha-card.orcha-soon:not(.orcha-flip):hover .orcha-card-label{color:#f4f3e8}}
+.orcha-overlay .orcha-card:focus-visible{outline:2px solid #ff7d66;outline-offset:2px}
+@media (max-width:480px){.orcha-overlay .orcha-card{border-radius:0}.orcha-overlay .orcha-card-body{padding-top:40px}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -241,7 +267,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var box=lb.querySelector('.ot-box'),cnt=lb.querySelector('.ot-count'),dots=lb.querySelector('.ot-dots'),at=0;
   function show(i){at=(i+T.length)%T.length;var t=T[at];
     box.innerHTML='<div class="ot-logo"><img src="'+t.logo+'" alt="'+esc(t.who)+'"></div><div class="ot-mark" aria-hidden="true">“</div><blockquote>'+t.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</blockquote>'+gave(t,'ot-gave-lb')+'<div class="ot-who"><strong>'+esc(t.who)+'</strong><span>'+esc(t.sub)+'</span></div>';
-    box.scrollTop=0;cnt.textContent=(at+1)+' / '+T.length;dots.innerHTML=T.map(function(_,i){return '<i'+(i===at?' class="on"':'')+'></i>'}).join('')+'<span>Swipe for the next review</span>';lb.hidden=false;document.documentElement.style.overflow='hidden';}
+    (function(){var ci=document.querySelectorAll('#orcha-testimonials .ot-card')[at],wi=ci&&ci.querySelector('.ot-logo img.ot-white'),li=box.querySelector('.ot-logo img');if(wi&&li){li.src=wi.src;box.classList.add('ot-wlogo');}else box.classList.remove('ot-wlogo');})();box.scrollTop=0;cnt.textContent=(at+1)+' / '+T.length;dots.innerHTML=T.map(function(_,i){return '<i'+(i===at?' class="on"':'')+'></i>'}).join('')+'<span>Swipe for the next review</span>';lb.hidden=false;document.documentElement.style.overflow='hidden';}
   function hide(){lb.hidden=true;document.documentElement.style.overflow='';}
   // full player (like the musician pages): opens at the video's own shape, tall or wide, with sound
   var vp=document.createElement('div');vp.id='orcha-tvp';vp.hidden=true;vp.setAttribute('role','dialog');vp.setAttribute('aria-modal','true');vp.setAttribute('aria-label','Event video');
